@@ -70,7 +70,7 @@ const glyphs: Record<string, ReactNode> = {
     <>
       <circle cx="20" cy="20" r="14" fill={signColors.blue} />
       <path
-        d="M20 12 v16 M14 22 l6 6 6-6"
+        d="M12 20 h16 M22 14 l6 6 -6 6"
         fill="none"
         stroke={signColors.white}
         strokeWidth="3"
