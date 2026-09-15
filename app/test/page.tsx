@@ -14,9 +14,9 @@ import {
   ArrowRight,
   Check,
   X,
-  LockOpen,
 } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
+import UnlockCard from "@/components/layout/UnlockCard";
 import BadgeToast from "@/components/badges/BadgeToast";
 import QuestionCard from "@/components/questions/QuestionCard";
 import FeedbackPanel from "@/components/questions/FeedbackPanel";
@@ -28,7 +28,6 @@ import saveTestResult from "@/lib/mutations/saveTestResult";
 import { useQuestions } from "@/hooks/useQuestions";
 import { useUIStore } from "@/stores/uiStore";
 import { PREMIUM_ENABLED } from "@/lib/config";
-import { APP_PRICE, RED_LIGHT_FINE } from "@/data/constants";
 
 // ─── Free user FOMO screen ────────────────────────────────────────────────────
 
@@ -95,34 +94,13 @@ function FreeTestScreen() {
           </div>
         </div>
 
-        {/* Sticky bottom CTA */}
-        <div className="sticky bottom-0 text-center bg-gradient-to-b from-transparent to-[rgba(250,250,248,0.95)] pt-10 -mt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          <div className="inline-flex flex-col items-center gap-2.5 bg-white border border-stone-200 rounded-2xl px-5 py-[18px] shadow-lg min-w-[260px]">
-            <LockOpen size={24} className="text-stone-500" aria-hidden="true" />
-            <p className="font-display font-bold text-[15px] text-stone-900 tracking-tight leading-snug text-center">
-              {comingSoon
-                ? "The Test is coming soon"
-                : "Unlock to take the CycleDutch Test"}
-            </p>
-            <p className="font-mono text-[10px] text-stone-400 tracking-wide text-center">
-              {comingSoon
-                ? "We're putting the finishing touches on this."
-                : `Less than a red-light fine (${RED_LIGHT_FINE})`}
-            </p>
-            <button
-              onClick={comingSoon ? undefined : () => openGate()}
-              disabled={comingSoon}
-              aria-label={comingSoon ? "Test coming soon" : `Unlock for ${APP_PRICE}`}
-              className={
-                comingSoon
-                  ? "w-full bg-stone-200 text-stone-500 font-bold text-[14px] rounded-[10px] py-[11px] px-7 cursor-not-allowed"
-                  : "w-full bg-orange text-white font-bold text-[14px] rounded-[10px] py-[11px] px-7 cursor-pointer"
-              }
-            >
-              {comingSoon ? "Coming soon" : `Unlock for ${APP_PRICE}`}
-            </button>
-          </div>
-        </div>
+        <UnlockCard
+          feature="Test"
+          title="Unlock to take the CycleDutch Test"
+          comingSoonTitle="The Test is coming soon"
+          comingSoon={comingSoon}
+          onUnlock={() => openGate()}
+        />
       </main>
     </AppShell>
   );
