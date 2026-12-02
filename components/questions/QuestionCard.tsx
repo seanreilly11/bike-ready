@@ -62,7 +62,7 @@ export default function QuestionCard({
     <div className="animate-fade-up">
       {/* Metadata row */}
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+        <span className="font-mono text-xs text-stone-400">
           {question.skill}
         </span>
         <Badge variant={question.difficulty} label={question.difficulty} />

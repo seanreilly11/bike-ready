@@ -80,7 +80,7 @@ export default function SignsContent({
 
         {/* ── How to read signs ──────────────────────────────────────── */}
         <section id="how-to-read" className="mb-12 scroll-mt-40">
-          <h2 className="font-display font-bold text-stone-900 text-lg mb-4">
+          <h2 className="font-display font-semibold text-stone-900 text-lg mb-4">
             How to read any sign
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
@@ -107,7 +107,7 @@ export default function SignsContent({
         {/* ── Blue circles ───────────────────────────────────────────── */}
         {mandatory && (
           <section id="blue-circles" className="mb-12 scroll-mt-40">
-            <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+            <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
               Blue circles - mandatory
             </h2>
             <p className="text-stone-600 text-sm mb-4 leading-relaxed">
@@ -133,7 +133,7 @@ export default function SignsContent({
 
         {/* ── End-of pattern ─────────────────────────────────────────── */}
         <section id="end-of-pattern" className="mb-12 scroll-mt-40">
-          <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+          <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
             The end-of pattern
           </h2>
           <Card className="mb-3">
@@ -191,7 +191,7 @@ export default function SignsContent({
         {/* ── Red borders ────────────────────────────────────────────── */}
         {prohibition && (
           <section id="red-borders" className="mb-12 scroll-mt-40">
-            <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+            <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
               Red borders - prohibition
             </h2>
             <p className="text-stone-600 text-sm mb-4 leading-relaxed">
@@ -217,7 +217,7 @@ export default function SignsContent({
         {/* ── Sub-signs ──────────────────────────────────────────────── */}
         {subSignRule && (
           <section id="sub-signs" className="mb-12 scroll-mt-40">
-            <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+            <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
               Sub-signs
             </h2>
             <Card>
@@ -238,7 +238,7 @@ export default function SignsContent({
         {/* ── Priority signs ─────────────────────────────────────────── */}
         {prioritySigns && (
           <section id="priority-signs" className="mb-12 scroll-mt-40">
-            <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+            <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
               Priority signs &amp; markings
             </h2>
             <p className="text-stone-600 text-sm mb-4 leading-relaxed">
@@ -263,7 +263,7 @@ export default function SignsContent({
         {/* ── Traffic lights ─────────────────────────────────────────── */}
         {signals && (
           <section id="traffic-lights" className="mb-12 scroll-mt-40">
-            <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+            <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
               Your traffic light
             </h2>
             <p className="text-stone-600 text-sm mb-4 leading-relaxed">
@@ -289,7 +289,7 @@ export default function SignsContent({
         {/* ── Information signs ──────────────────────────────────────── */}
         {information && (
           <section id="information-signs" className="mb-12 scroll-mt-40">
-            <h2 className="font-display font-bold text-stone-900 text-lg mb-2">
+            <h2 className="font-display font-semibold text-stone-900 text-lg mb-2">
               Information signs
             </h2>
             <p className="text-stone-600 text-sm mb-4 leading-relaxed">
@@ -309,7 +309,7 @@ export default function SignsContent({
             </div>
             {/* Mandatory vs optional callout */}
             <Card variant="muted">
-              <h3 className="font-display font-bold text-stone-900 text-sm mb-3">
+              <h3 className="font-display font-semibold text-stone-900 text-sm mb-3">
                 Mandatory vs optional - the key distinction
               </h3>
               <div className="grid grid-cols-2 gap-3">
@@ -322,7 +322,7 @@ export default function SignsContent({
                   <p className="font-mono text-xs text-stone-400 mb-1 mt-2">
                     G11
                   </p>
-                  <p className="font-display font-bold text-sm text-stone-900 mb-0.5">
+                  <p className="font-display font-semibold text-sm text-stone-900 mb-0.5">
                     Round blue sign
                   </p>
                   <p className="text-xs text-orange font-medium">Must use</p>
@@ -336,10 +336,10 @@ export default function SignsContent({
                   <p className="font-mono text-xs text-stone-400 mb-1 mt-2">
                     G13
                   </p>
-                  <p className="font-display font-bold text-sm text-stone-900 mb-0.5">
+                  <p className="font-display font-semibold text-sm text-stone-900 mb-0.5">
                     White rectangle
                   </p>
-                  <p className="text-xs text-stone-500 font-medium">
+                  <p className="text-xs text-stone-600 font-medium">
                     Your choice
                   </p>
                 </div>

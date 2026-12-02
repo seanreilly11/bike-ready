@@ -65,36 +65,36 @@ function FreeReviewScreen() {
       <AppShell wrongCount={0}>
         <main className="min-h-dvh bg-stone-50 pb-40">
           <div className="max-w-2xl mx-auto px-5 pt-6 pb-0">
-            <p className="font-mono text-[11px] font-medium tracking-widest uppercase text-orange mb-1.5">
+            <p className="font-mono text-xs font-medium text-orange mb-2">
               Review
             </p>
-            <h1 className="font-display text-2xl font-extrabold tracking-tight text-stone-900 mb-2">
-              Fix your mistakes.
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-stone-900 mb-2">
+              Fix your mistakes
             </h1>
-            <p className="text-[13px] text-stone-600 leading-relaxed mb-5">
+            <p className="text-sm text-stone-600 leading-relaxed mb-5">
               Answer questions in the modules — anything you get wrong lands here to fix.
             </p>
 
             {comingSoon ? (
-              <div className="bg-orange rounded-xl px-4 py-3.5 flex items-center justify-center mb-6">
-                <p className="text-white font-bold text-sm leading-snug">
+              <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-center mb-6">
+                <p className="text-white font-semibold text-sm leading-snug">
                   Coming soon
                 </p>
               </div>
             ) : (
-              <div className="bg-orange rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 mb-6">
+              <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-between gap-3 mb-6">
                 <div>
-                  <p className="text-white font-bold text-sm leading-snug">
+                  <p className="text-white font-semibold text-sm leading-snug">
                     Your mistakes will appear here
                   </p>
-                  <p className="font-mono text-[11px] text-white/65 mt-0.5">
+                  <p className="font-mono text-xs text-white/65 mt-0.5">
                     Fix these before your next ride
                   </p>
                 </div>
                 <button
                   onClick={() => openGate()}
                   aria-label="Unlock Review"
-                  className="bg-white text-orange font-bold text-[13px] rounded-full py-1.5 px-3.5 cursor-pointer whitespace-nowrap hover:bg-orange-light transition-colors"
+                  className="bg-white text-orange font-semibold text-sm rounded-lg py-1.5 px-3 cursor-pointer whitespace-nowrap hover:bg-orange-light transition-colors"
                 >
                   Unlock{" "}
                   <ArrowRight size={14} aria-hidden="true" className="inline" />
@@ -106,10 +106,10 @@ function FreeReviewScreen() {
               {previewGroups.map(({ mod, qs }, groupIndex) => (
                 <div key={mod.id} style={{ opacity: groupIndex === 0 ? 1 : 0.7 }}>
                   <div className="flex items-center justify-between mb-2">
-                    <h2 className="font-display font-bold text-sm text-orange flex items-center gap-2">
+                    <h2 className="font-display font-semibold text-sm text-orange flex items-center gap-2">
                       {mod.title}
                     </h2>
-                    <span className="font-mono text-[11px] text-orange uppercase tracking-widest">
+                    <span className="font-mono text-xs text-orange">
                       {qs.length} to fix
                     </span>
                   </div>
@@ -118,16 +118,16 @@ function FreeReviewScreen() {
                       <div
                         key={q.id}
                         aria-hidden="true"
-                        className="bg-white border-[1.5px] border-red-mid border-l-[3px] border-l-red rounded-xl px-[15px] py-3 flex items-start gap-3 blur-sm pointer-events-none select-none"
+                        className="bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-start gap-3 blur-sm pointer-events-none select-none"
                         style={{ opacity: cardIndex === 1 ? 0.6 : 1 }}
                       >
                         <X size={14} className="text-red shrink-0 mt-px" aria-hidden="true" />
                         <div className="flex-1 min-w-0">
-                          <p className="text-[13px] text-stone-900 font-medium leading-snug mb-1">
+                          <p className="text-sm text-stone-900 font-medium leading-snug mb-1">
                             {q.prompt.length > 82 ? q.prompt.slice(0, 82) + "…" : q.prompt}
                           </p>
                           <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-[9px] text-stone-400 uppercase tracking-widest">
+                            <span className="font-mono text-xs text-stone-400">
                               {q.skill}
                             </span>
                             <Badge variant={q.difficulty} label={q.difficulty} />
@@ -159,15 +159,15 @@ function FreeReviewScreen() {
     <AppShell wrongCount={0}>
       <main className="min-h-dvh bg-stone-50 pb-40">
         <div className="max-w-2xl mx-auto px-5 pt-6 pb-0">
-          <p className="font-mono text-[11px] font-medium tracking-widest uppercase text-orange mb-1.5">
+          <p className="font-mono text-xs font-medium text-orange mb-2">
             Review
           </p>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-stone-900 mb-2">
-            Fix your mistakes.
+          <h1 className="font-display text-2xl font-semibold tracking-tight text-stone-900 mb-2">
+            Fix your mistakes
           </h1>
-          <p className="text-[13px] text-stone-600 leading-relaxed mb-5">
+          <p className="text-sm text-stone-600 leading-relaxed mb-5">
             You have{" "}
-            <span className="font-bold text-stone-900">
+            <span className="font-semibold text-stone-900">
               {total} question{total !== 1 ? "s" : ""}
             </span>{" "}
             waiting for review.{" "}
@@ -178,25 +178,25 @@ function FreeReviewScreen() {
 
           {/* Orange banner */}
           {comingSoon ? (
-            <div className="bg-orange rounded-xl px-4 py-3.5 flex items-center justify-center mb-6">
-              <p className="text-white font-bold text-sm leading-snug">
+            <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-center mb-6">
+              <p className="text-white font-semibold text-sm leading-snug">
                 Coming soon
               </p>
             </div>
           ) : (
-            <div className="bg-orange rounded-xl px-4 py-3.5 flex items-center justify-between gap-3 mb-6">
+            <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-between gap-3 mb-6">
               <div>
-                <p className="text-white font-bold text-sm leading-snug">
+                <p className="text-white font-semibold text-sm leading-snug">
                   {total} question{total !== 1 ? "s" : ""} waiting for you
                 </p>
-                <p className="font-mono text-[11px] text-white/65 mt-0.5">
+                <p className="font-mono text-xs text-white/65 mt-0.5">
                   Fix these before your next ride
                 </p>
               </div>
               <button
                 onClick={() => openGate()}
                 aria-label="Unlock Review"
-                className="bg-white text-orange font-bold text-[13px] rounded-full py-1.5 px-3.5 cursor-pointer whitespace-nowrap hover:bg-orange-light transition-colors"
+                className="bg-white text-orange font-semibold text-sm rounded-lg py-1.5 px-3 cursor-pointer whitespace-nowrap hover:bg-orange-light transition-colors"
               >
                 Unlock{" "}
                 <ArrowRight size={14} aria-hidden="true" className="inline" />
@@ -214,10 +214,10 @@ function FreeReviewScreen() {
                 <div key={mod.id} style={{ opacity: groupOpacity }}>
                   {/* Module header - NOT blurred */}
                   <div className="flex items-center justify-between mb-2">
-                    <h2 className="font-display font-bold text-sm text-orange flex items-center gap-2">
+                    <h2 className="font-display font-semibold text-sm text-orange flex items-center gap-2">
                       {mod.title}
                     </h2>
-                    <span className="font-mono text-[11px] text-orange uppercase tracking-widest">
+                    <span className="font-mono text-xs text-orange">
                       {qs.length} to fix
                     </span>
                   </div>
@@ -234,7 +234,7 @@ function FreeReviewScreen() {
                         <div
                           key={q.id}
                           aria-hidden="true"
-                          className="bg-white border-[1.5px] border-red-mid border-l-[3px] border-l-red rounded-xl px-[15px] py-3 flex items-start gap-3 blur-sm pointer-events-none select-none"
+                          className="bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-start gap-3 blur-sm pointer-events-none select-none"
                           style={{ opacity: cardOpacity }}
                         >
                           <X
@@ -243,13 +243,13 @@ function FreeReviewScreen() {
                             aria-hidden="true"
                           />
                           <div className="flex-1 min-w-0">
-                            <p className="text-[13px] text-stone-900 font-medium leading-snug mb-1">
+                            <p className="text-sm text-stone-900 font-medium leading-snug mb-1">
                               {q.prompt.length > 82
                                 ? q.prompt.slice(0, 82) + "…"
                                 : q.prompt}
                             </p>
                             <div className="flex items-center gap-1.5">
-                              <span className="font-mono text-[9px] text-stone-400 uppercase tracking-widest">
+                              <span className="font-mono text-xs text-stone-400">
                                 {q.skill}
                               </span>
                               <Badge
@@ -378,8 +378,8 @@ export default function ReviewPage() {
                   />
                 </span>
               </div>
-              <h1 className="font-display font-extrabold text-2xl text-stone-900 tracking-tight mb-2">
-                All cleared!
+              <h1 className="font-display font-semibold text-2xl text-stone-900 tracking-tight mb-2">
+                All cleared
               </h1>
               <p className="text-stone-600 text-sm leading-relaxed max-w-sm mx-auto mb-6">
                 No mistakes to fix right now. Answer more questions in the
@@ -487,7 +487,7 @@ export default function ReviewPage() {
                 title="Review"
                 subtitle="Fix your mistakes - answer one right and it leaves the list."
                 right={
-                  <span className="font-mono text-xs uppercase tracking-wide text-red-dark bg-red-light border border-red-mid rounded-full px-3 py-1.5">
+                  <span className="font-mono text-xs text-red-dark">
                     {queue.length} to fix
                   </span>
                 }
@@ -500,37 +500,35 @@ export default function ReviewPage() {
                   className="mb-6 animate-fade-up"
                   style={{ animationDelay: `${gi * 80}ms` }}
                 >
-                  <div className="flex items-center gap-2.5 mb-3">
+                  <div className="flex items-center gap-3 mb-3">
                     <ModuleIcon icon={mod.icon} size="sm" />
-                    <h2 className="font-display font-bold text-sm text-stone-900">
+                    <h2 className="font-display font-semibold text-sm text-stone-900">
                       {mod.title}
                     </h2>
-                    <span className="ml-auto font-mono text-xs uppercase tracking-wide text-red-dark">
+                    <span className="ml-auto font-mono text-xs text-red-dark">
                       {questions.length} to fix
                     </span>
                   </div>
-                  <div className="flex flex-col gap-2.5">
-                    {questions.map((q, qi) => (
+                  <div className="flex flex-col gap-3">
+                    {questions.map((q) => (
                       <button
                         key={q.id}
                         onClick={() => openQuestion(q.id, queue.indexOf(q))}
                         className={[
-                          "group w-full text-left bg-white border border-stone-200 border-l-[3px] border-l-red rounded-xl px-4 py-3 flex items-start gap-3 cursor-pointer",
-                          "hover:border-stone-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200",
+                          "group w-full text-left bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-start gap-3 cursor-pointer",
+                          "hover:border-stone-400 transition-colors duration-200",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
-                          "animate-fade-up",
                         ].join(" ")}
-                        style={{ animationDelay: `${gi * 80 + qi * 40}ms` }}
                       >
                         <span className="flex-none mt-0.5 size-7 rounded-full bg-red-light text-red-dark flex items-center justify-center">
-                          <X size={15} aria-hidden="true" />
+                          <X size={16} aria-hidden="true" />
                         </span>
                         <span className="flex-1 min-w-0">
                           <span className="block text-sm font-medium text-stone-900 leading-snug line-clamp-2">
                             {q.prompt}
                           </span>
-                          <span className="flex items-center gap-2 mt-1.5 flex-wrap">
-                            <span className="font-mono text-[10px] uppercase tracking-wide text-stone-400">
+                          <span className="flex items-center gap-2 mt-2 flex-wrap">
+                            <span className="font-mono text-xs text-stone-400">
                               {q.skill}
                             </span>
                             <Badge
@@ -540,8 +538,8 @@ export default function ReviewPage() {
                           </span>
                         </span>
                         <ChevronRight
-                          size={18}
-                          className="flex-none mt-1 text-stone-400 group-hover:text-orange group-hover:translate-x-0.5 transition-all duration-200"
+                          size={16}
+                          className="flex-none mt-1 text-stone-400 group-hover:text-orange transition-colors duration-200"
                           aria-hidden="true"
                         />
                       </button>

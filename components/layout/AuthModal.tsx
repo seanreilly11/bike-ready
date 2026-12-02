@@ -106,7 +106,7 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
           <EmailCodeForm email={email} reason={reason} onDone={onClose} />
         ) : (
           <>
-            <h2 id="auth-modal-title" className="font-display font-extrabold text-xl text-stone-900 mb-1">
+            <h2 id="auth-modal-title" className="font-display font-semibold text-xl text-stone-900 mb-1">
               {title}
             </h2>
             <p className="text-stone-600 text-sm mb-5">{body}</p>
@@ -125,7 +125,7 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
 
             <div className="flex items-center gap-3 my-4">
               <span className="h-px flex-1 bg-stone-200" />
-              <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+              <span className="font-mono text-xs text-stone-400">
                 or
               </span>
               <span className="h-px flex-1 bg-stone-200" />

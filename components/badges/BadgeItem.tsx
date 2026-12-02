@@ -35,7 +35,7 @@ export default function BadgeItem({ badge, earned, mastered, size = 'md' }: Badg
         {earned ? (
           <Icon size={classes.icon} strokeWidth={1.75} style={{ color: iconColor }} aria-hidden="true" />
         ) : (
-          <Lock size={classes.lock} className="text-stone-500" aria-hidden="true" />
+          <Lock size={classes.lock} className="text-stone-600" aria-hidden="true" />
         )}
       </div>
 

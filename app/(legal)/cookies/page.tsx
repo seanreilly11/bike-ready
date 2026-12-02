@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function CookiesPage() {
   return (
     <>
-      <h1 className="font-display font-bold text-2xl text-stone-900 mb-2">
+      <h1 className="font-display font-semibold text-2xl text-stone-900 mb-2">
         Cookie policy
       </h1>
       <p className="text-xs text-stone-400 font-mono mb-10">
@@ -18,7 +18,7 @@ export default function CookiesPage() {
 
       {/* What are cookies */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           What are cookies
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -30,7 +30,7 @@ export default function CookiesPage() {
 
       {/* Cookies we use */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-5">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-5">
           Cookies we use
         </h2>
 
@@ -157,7 +157,7 @@ export default function CookiesPage() {
 
       {/* Cookie consent */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Cookie consent
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -174,7 +174,7 @@ export default function CookiesPage() {
 
       {/* Managing cookies in your browser */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Managing cookies in your browser
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -212,7 +212,7 @@ export default function CookiesPage() {
 
       {/* Third-party cookies */}
       <section>
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Third-party cookies
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">

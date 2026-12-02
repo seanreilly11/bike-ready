@@ -58,7 +58,7 @@ export default function ModuleLoading() {
               <div className="h-5 w-32 bg-stone-200 rounded mb-2" />
               <div className="h-5 w-16 bg-stone-100 rounded-full mb-4" />
               <div className="h-4 w-24 bg-stone-200 rounded mb-2" />
-              <div className="space-y-1.5 mb-4">
+              <div className="space-y-2 mb-4">
                 <div className="h-3 w-full bg-stone-100 rounded" />
                 <div className="h-3 w-full bg-stone-100 rounded" />
                 <div className="h-3 w-3/4 bg-stone-100 rounded" />

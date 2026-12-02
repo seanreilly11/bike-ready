@@ -61,12 +61,12 @@ export default function GateModal({
       >
         {/* Trust line */}
         <div className="flex justify-center mb-4">
-          <span className="font-mono text-xs uppercase tracking-wide bg-orange-light text-orange border border-orange-mid rounded-full px-3 py-1">
+          <span className="font-mono text-xs text-stone-400">
             {TRUST_LINE}
           </span>
         </div>
 
-        <h2 id="gate-modal-title" className="font-display font-extrabold text-2xl text-stone-900 text-center mb-2">
+        <h2 id="gate-modal-title" className="font-display font-semibold text-2xl text-stone-900 text-center mb-2">
           {moduleName ? `Want to finish ${moduleName}?` : "Want the full course?"}
         </h2>
         <p className="text-stone-600 text-sm text-center mb-5">
@@ -79,7 +79,7 @@ export default function GateModal({
           {features.map((f) => (
             <li
               key={f}
-              className="flex items-center gap-2 text-sm text-stone-700"
+              className="flex items-center gap-2 text-sm text-stone-600"
             >
               <Check size={16} className="text-green shrink-0" aria-hidden="true" />
               {f}
@@ -93,17 +93,17 @@ export default function GateModal({
             <div className="flex items-center gap-3 min-w-0">
               <ModuleIcon icon={nextModule.icon} size="sm" />
               <div>
-                <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-0.5">
+                <p className="font-mono text-xs text-stone-400 mb-0.5">
                   Or try next
                 </p>
-                <p className="font-display font-bold text-stone-900">
+                <p className="font-display font-semibold text-stone-900">
                   {nextModule.title}
                 </p>
               </div>
             </div>
             <button
               onClick={() => { track('gate_next_module_clicked', { from_module: moduleId, to_module: nextModule.id as ModuleId }); onNextModule(nextModule.id); }}
-              className="text-sm font-display font-bold text-orange hover:underline whitespace-nowrap focus-visible:outline-none"
+              className="text-sm font-display font-semibold text-orange hover:underline whitespace-nowrap focus-visible:outline-none"
             >
               Try it <ArrowRight size={14} aria-hidden="true" className="inline" />
             </button>
@@ -123,7 +123,7 @@ export default function GateModal({
         <p className="text-center text-xs text-stone-400 mt-3">
           * No time limit on your access, for as long as CycleDutch is
           available. See{" "}
-          <Link href="/terms" className="underline hover:text-stone-500">
+          <Link href="/terms" className="underline hover:text-stone-600">
             Terms
           </Link>
           .

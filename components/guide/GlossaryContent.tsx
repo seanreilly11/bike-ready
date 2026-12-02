@@ -58,7 +58,7 @@ export default function GlossaryContent() {
         title="Dutch cycling glossary"
         subtitle="Dutch cycling words you'll see on signs, roads, and paths - translated with pronunciation."
         right={
-          <span className="font-mono text-xs uppercase tracking-wide text-orange bg-white border border-orange-mid rounded-full px-3 py-1.5">
+          <span className="font-mono text-xs text-orange bg-white border border-orange-mid rounded-full px-3 py-1.5">
             {allTerms.length} terms
           </span>
         }
@@ -137,7 +137,7 @@ export default function GlossaryContent() {
               className="animate-fade-up"
             >
               <div className="flex items-start justify-between gap-4 mb-1">
-                <h2 className="font-display font-bold text-stone-900 text-sm">
+                <h2 className="font-display font-semibold text-stone-900 text-sm">
                   {term.term}
                 </h2>
                 <span className="font-mono text-xs text-stone-400 flex-shrink-0 mt-0.5">
@@ -147,7 +147,7 @@ export default function GlossaryContent() {
               <p className="text-sm text-orange font-medium mb-1">
                 {term.translation}
               </p>
-              <p className="text-xs text-stone-500 leading-relaxed">
+              <p className="text-xs text-stone-600 leading-relaxed">
                 {term.context}
               </p>
             </Card>

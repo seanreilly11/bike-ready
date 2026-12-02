@@ -19,8 +19,8 @@ export default function ReturnBanner({
   return (
     <div className="bg-orange-light border-b border-orange-mid">
       <div className="max-w-5xl mx-auto px-5 py-2.5 flex items-center justify-between gap-3 text-sm">
-        <p className="text-stone-700">
-          <span className="font-bold text-stone-900">
+        <p className="text-stone-600">
+          <span className="font-semibold text-stone-900">
             {seenCount} answer{seenCount === 1 ? "" : "s"}
           </span>{" "}
           saved only on this device -{" "}
@@ -29,7 +29,7 @@ export default function ReturnBanner({
               track("return_banner_clicked", {});
               openAuth("save_progress");
             }}
-            className="font-bold text-orange underline underline-offset-2 hover:no-underline focus-visible:outline-none cursor-pointer"
+            className="font-semibold text-orange underline underline-offset-2 hover:no-underline focus-visible:outline-none cursor-pointer"
           >
             sign in
           </button>{" "}

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <h1 className="font-display font-bold text-2xl text-stone-900 mb-2">
+      <h1 className="font-display font-semibold text-2xl text-stone-900 mb-2">
         Terms of service
       </h1>
       <p className="text-xs text-stone-400 font-mono mb-10">
@@ -20,7 +20,7 @@ export default function TermsPage() {
 
       {/* Parties */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Parties
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -33,7 +33,7 @@ export default function TermsPage() {
 
       {/* The product */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           The product
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -54,7 +54,7 @@ export default function TermsPage() {
 
       {/* Free access */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Free access
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -67,7 +67,7 @@ export default function TermsPage() {
 
       {/* Premium access and payment */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Premium access and payment
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -92,7 +92,7 @@ export default function TermsPage() {
 
       {/* Refunds */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Refunds
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -119,7 +119,7 @@ export default function TermsPage() {
 
       {/* Your account */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Your account
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -131,7 +131,7 @@ export default function TermsPage() {
 
       {/* Intellectual property */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Intellectual property
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -145,7 +145,7 @@ export default function TermsPage() {
 
       {/* Limitation of liability */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Limitation of liability
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -177,7 +177,7 @@ export default function TermsPage() {
 
       {/* Governing law */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Governing law
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -190,7 +190,7 @@ export default function TermsPage() {
 
       {/* Changes to these terms */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Changes to these terms
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -202,7 +202,7 @@ export default function TermsPage() {
 
       {/* Contact */}
       <section>
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Contact
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">

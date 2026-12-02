@@ -19,7 +19,7 @@ const PremiumLocked = ({ title, body }: Props) => {
       <main className="min-h-screen bg-stone-50 flex items-center justify-center mt-[-60px]">
         <div className="max-w-2xl px-5 text-center">
           <div className="mb-3 flex justify-center"><Lock size={40} className="text-stone-400" aria-hidden="true" /></div>
-          <h1 className="font-display font-bold text-xl text-stone-900 mb-2">
+          <h1 className="font-display font-semibold text-xl text-stone-900 mb-2">
             {title}
           </h1>
           <p className="text-stone-600 text-sm mb-6">{body}</p>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <>
-      <h1 className="font-display font-bold text-2xl text-stone-900 mb-2">
+      <h1 className="font-display font-semibold text-2xl text-stone-900 mb-2">
         Privacy policy
       </h1>
       <p className="text-xs text-stone-400 font-mono mb-10">
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
 
       {/* Who we are */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Who we are
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 
       {/* What personal data we collect */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-4">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-4">
           What personal data we collect
         </h2>
 
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
 
       {/* Why we use your data */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-4">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-4">
           Why we use your data
         </h2>
         <div className="overflow-x-auto rounded-xl border border-stone-200 mb-4">
@@ -162,7 +162,7 @@ export default function PrivacyPage() {
 
       {/* Third-party services */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Third-party services
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -224,7 +224,7 @@ export default function PrivacyPage() {
 
       {/* Data retention */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Data retention
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -238,7 +238,7 @@ export default function PrivacyPage() {
 
       {/* Account deletion */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Account deletion
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -258,7 +258,7 @@ export default function PrivacyPage() {
 
       {/* Your rights under GDPR */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Your rights under GDPR
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
@@ -322,7 +322,7 @@ export default function PrivacyPage() {
 
       {/* Changes to this policy */}
       <section>
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Changes to this policy
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">

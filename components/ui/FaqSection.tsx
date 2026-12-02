@@ -24,7 +24,7 @@ export default function FaqSection({
       className="mt-12 pt-8 border-t border-stone-200 animate-fade-up"
       aria-labelledby={id}
     >
-      <h2 id={id} className="font-display font-bold text-stone-900 text-lg mb-4">
+      <h2 id={id} className="font-display font-semibold text-stone-900 text-lg mb-4">
         {heading}
       </h2>
       <div className="flex flex-col gap-2">
@@ -32,7 +32,7 @@ export default function FaqSection({
           <details
             key={faq.q}
             open={i === 0}
-            className="group bg-white border border-stone-200 rounded-xl open:border-stone-300 transition-colors duration-150"
+            className="group bg-white border border-stone-200 rounded-xl open:border-stone-200 transition-colors duration-150"
           >
             <summary
               className={[

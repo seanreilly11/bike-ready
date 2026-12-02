@@ -57,11 +57,8 @@
 
   @keyframes pop {
     0% {
-      transform: scale(0.94);
+      transform: scale(0.98);
       opacity: 0;
-    }
-    60% {
-      transform: scale(1.03);
     }
     100% {
       transform: scale(1);

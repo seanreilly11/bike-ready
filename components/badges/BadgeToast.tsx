@@ -42,10 +42,10 @@ export default function BadgeToast({ badge, mastered, onDismiss }: BadgeToastPro
     >
       <BadgeItem badge={badge} earned={true} mastered={mastered} size="sm" />
       <div className="flex-1 min-w-0">
-        <p className="font-mono text-xs uppercase tracking-wide text-yellow-dark mb-0.5">
+        <p className="font-mono text-xs text-yellow-dark mb-0.5">
           Badge earned
         </p>
-        <p className="font-display font-bold text-stone-900 text-sm truncate">
+        <p className="font-display font-semibold text-stone-900 text-sm truncate">
           {badge.name}
         </p>
       </div>

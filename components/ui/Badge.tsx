@@ -22,7 +22,7 @@ export default function Badge({ variant, label, emoji }: BadgeProps) {
     <span
       className={[
         "inline-flex items-center gap-1",
-        "font-mono text-xs uppercase tracking-wide",
+        "font-mono text-xs capitalize",
         "rounded-full px-2 py-0.5",
         "border",
         variantClasses[variant],

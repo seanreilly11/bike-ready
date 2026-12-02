@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, Suspense } from "react";
-import { Bike } from "lucide-react";
+import { Bike, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { ModuleId } from "@/types";
@@ -49,10 +49,10 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
       <div className="min-h-dvh bg-stone-900">
         {/* Dark hero */}
         <div className="px-5 pt-12 pb-10 max-w-2xl mx-auto text-center">
-          <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-3">
+          <p className="font-mono text-xs text-stone-400 mb-3">
             You&apos;re {pct}% of the way there
           </p>
-          <h1 className="font-display font-extrabold text-3xl text-white tracking-tight mb-3">
+          <h1 className="font-display font-semibold text-3xl text-white tracking-tight mb-3">
             Don&apos;t leave it unfinished
           </h1>
           <p className="text-stone-400 text-sm mb-6">
@@ -73,7 +73,7 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
           >
             Unlock full course - {APP_PRICE}
           </Button>
-          <p className="text-stone-500 text-xs mt-2">
+          <p className="text-stone-400 text-xs mt-2">
             Less than a red-light fine ({RED_LIGHT_FINE}). One-time, no
             subscription.
           </p>
@@ -87,11 +87,11 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
               return (
                 <div
                   key={mod.id}
-                  className="bg-stone-800 border border-stone-700 rounded-xl p-4 opacity-80"
+                  className="bg-white/5 border border-white/10 rounded-xl p-4 opacity-80"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <ModuleIcon icon={mod.icon} size="sm" />
-                    <p className="font-display font-bold text-white text-sm">
+                    <p className="font-display font-semibold text-white text-sm">
                       {mod.title}
                     </p>
                   </div>
@@ -115,19 +115,19 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
 
         {/* Free escape hatches - this screen must never be a dead end */}
         <div className="px-5 pb-10 max-w-md mx-auto text-center">
-          <p className="font-mono text-xs uppercase tracking-wide text-stone-500 mb-3">
+          <p className="font-mono text-xs text-stone-400 mb-3">
             Keep practicing free
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               href="/learn/fundamentals"
-              className="text-sm font-display font-bold text-white underline underline-offset-4 hover:text-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange rounded"
+              className="text-sm font-display font-semibold text-white underline underline-offset-4 hover:text-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange rounded"
             >
               Fundamentals - always free
             </Link>
             <Link
               href="/guide"
-              className="text-sm font-display font-bold text-white underline underline-offset-4 hover:text-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange rounded"
+              className="text-sm font-display font-semibold text-white underline underline-offset-4 hover:text-orange transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange rounded"
             >
               Read the Guide
             </Link>
@@ -194,7 +194,7 @@ function UpgradeHandler() {
         className="text-red-dark/70 hover:text-red-dark text-sm font-display shrink-0 focus-visible:outline-none"
         aria-label="Dismiss"
       >
-        ✕
+        <X size={16} aria-hidden="true" />
       </button>
     </div>
   );
@@ -295,7 +295,7 @@ export default function LearnIndexPage() {
           title="Practice"
           subtitle="Work through real Dutch cycling scenarios, one question at a time."
           right={
-            <span className="font-mono text-xs uppercase tracking-wide text-orange bg-white border border-orange-mid rounded-full px-3 py-1.5">
+            <span className="font-mono text-xs text-stone-400 tabular-nums">
               {modules.length} modules · {completionPct}% done
             </span>
           }

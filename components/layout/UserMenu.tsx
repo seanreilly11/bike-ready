@@ -55,7 +55,7 @@ export default function UserMenu({ user, isPremium, onUnlock, onSignOut }: UserM
         aria-expanded={isOpen}
         className={[
           "relative w-8 h-8 rounded-full border flex items-center justify-center",
-          "text-sm font-display font-bold text-stone-900",
+          "text-sm font-display font-semibold text-stone-900",
           "cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
           PREMIUM_ENABLED && isPremium
             ? "bg-gold-light border-gold hover:bg-gold/25"

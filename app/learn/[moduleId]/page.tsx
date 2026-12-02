@@ -176,10 +176,10 @@ export default function ModuleSessionPage() {
             >
               <ArrowLeft size={16} aria-hidden="true" />
             </button>
-            <span className="font-display font-bold text-orange flex-1">
+            <span className="font-display font-semibold text-orange flex-1">
               {mod.title}
             </span>
-            <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+            <span className="font-mono text-xs text-stone-400">
               {seenInModule} / {moduleQuestions.length}
             </span>
           </div>
@@ -220,7 +220,7 @@ export default function ModuleSessionPage() {
                 <div className="flex justify-center mb-3">
                   <ModuleIcon icon={mod.icon} size="lg" />
                 </div>
-                <h2 className="font-display font-bold text-xl text-stone-900 mb-2">
+                <h2 className="font-display font-semibold text-xl text-stone-900 mb-2">
                   Module complete
                 </h2>
                 <p className="text-stone-600 text-sm mb-6">
@@ -228,13 +228,13 @@ export default function ModuleSessionPage() {
                   {mod.title}.
                 </p>
                 {!user && (
-                  <div className="bg-orange-light border border-orange-mid rounded-xl p-4 mb-6 text-sm text-stone-700">
+                  <div className="bg-orange-light border border-orange-mid rounded-xl p-4 mb-6 text-sm text-stone-600">
                     You&apos;ve answered {progress.getTotalSeen()} question
                     {progress.getTotalSeen() === 1 ? "" : "s"} - saved only on
                     this device.{" "}
                     <button
                       onClick={() => openAuth("save_progress")}
-                      className="font-bold text-orange underline underline-offset-2"
+                      className="font-semibold text-orange underline underline-offset-2"
                     >
                       Sign in
                     </button>{" "}
@@ -274,7 +274,7 @@ export default function ModuleSessionPage() {
             ) : (
               /* End of free preview */
               <div className="animate-fade-up text-center">
-                <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-6">
+                <p className="font-mono text-xs text-stone-400 mb-6">
                   Free preview complete
                 </p>
 

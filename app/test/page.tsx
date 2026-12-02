@@ -52,11 +52,11 @@ function FreeTestScreen() {
               <div className="flex justify-center mb-4">
                 <Trophy
                   size={48}
-                  className="text-yellow-500"
+                  className="text-gold"
                   aria-hidden="true"
                 />
               </div>
-              <h1 className="font-display font-extrabold text-3xl text-stone-900 tracking-tight mb-3">
+              <h1 className="font-display font-semibold text-3xl text-stone-900 tracking-tight mb-3">
                 CycleDutch Test
               </h1>
               <p className="text-stone-600 text-base leading-relaxed max-w-md mx-auto">
@@ -79,7 +79,7 @@ function FreeTestScreen() {
                   key={row.label}
                   className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3"
                 >
-                  <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+                  <span className="font-mono text-xs text-stone-400">
                     {row.label}
                   </span>
                   <span className="font-display text-sm text-stone-900">
@@ -192,11 +192,11 @@ export default function TestPage() {
               <div className="flex justify-center mb-4">
                 <Trophy
                   size={48}
-                  className="text-yellow-500"
+                  className="text-gold"
                   aria-hidden="true"
                 />
               </div>
-              <h1 className="font-display font-extrabold text-3xl text-stone-900 tracking-tight mb-3">
+              <h1 className="font-display font-semibold text-3xl text-stone-900 tracking-tight mb-3">
                 CycleDutch Test
               </h1>
               <p className="text-stone-600 text-base leading-relaxed max-w-md mx-auto">
@@ -230,7 +230,7 @@ export default function TestPage() {
                   className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3 animate-fade-up"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+                  <span className="font-mono text-xs text-stone-400">
                     {row.label}
                   </span>
                   <span className="font-display text-sm text-stone-900">
@@ -319,11 +319,11 @@ export default function TestPage() {
           {/* Progress header */}
           <div className="sticky top-14 z-30 bg-white border-b border-stone-200 px-5 py-3">
             <div className="max-w-2xl mx-auto">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-xs text-stone-400">
                   Question {index + 1} / {testSet.length}
                 </span>
-                <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+                <span className="font-mono text-xs text-stone-400">
                   {pct}%
                 </span>
               </div>
@@ -433,27 +433,27 @@ export default function TestPage() {
               {passed ? (
                 <Trophy
                   size={48}
-                  className="text-yellow-500"
+                  className="text-gold"
                   aria-hidden="true"
                 />
               ) : (
                 <RotateCcw
                   size={48}
-                  className="text-stone-500"
+                  className="text-stone-600"
                   aria-hidden="true"
                 />
               )}
             </div>
-            <p className="font-display font-extrabold text-4xl sm:text-5xl text-stone-900 mb-1">
+            <p className="font-display font-semibold text-4xl sm:text-5xl text-stone-900 tabular-nums mb-1">
               {scorePct}%
             </p>
             <h2
               className={[
-                "font-display font-bold text-lg mb-2",
+                "font-display font-semibold text-lg mb-2",
                 passed ? "text-green-dark" : "text-red-dark",
               ].join(" ")}
             >
-              {passed ? "CycleDutch!" : "Not quite there yet"}
+              {passed ? "Passed" : "Not quite there yet"}
             </h2>
             <p className="text-stone-600 text-sm">
               {correctCount} of {answers.length} correct
@@ -463,7 +463,7 @@ export default function TestPage() {
             {passed && (
               <button
                 onClick={handleShare}
-                className="mt-4 inline-flex items-center gap-2 bg-white border border-green-mid text-green-dark rounded-xl px-4 py-2 text-sm font-display font-bold hover:bg-green-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green"
+                className="mt-4 inline-flex items-center gap-2 bg-white border border-green-mid text-green-dark rounded-xl px-4 py-2 text-sm font-display font-semibold hover:bg-green-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green"
               >
                 Share result <ArrowRight size={14} aria-hidden="true" />
               </button>
@@ -472,7 +472,7 @@ export default function TestPage() {
 
           {/* Module breakdown */}
           <div className="mb-8">
-            <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+            <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
               By module
             </h2>
             <div className="space-y-3">
@@ -506,7 +506,7 @@ export default function TestPage() {
           {/* Wrong answer review */}
           {wrongAnswers.length > 0 && (
             <div className="mb-8">
-              <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+              <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
                 Review - {wrongAnswers.length} wrong
               </h2>
               <div className="space-y-4">
@@ -519,7 +519,7 @@ export default function TestPage() {
                     <p className="text-sm text-stone-900 leading-relaxed mb-3">
                       {question.prompt}
                     </p>
-                    <div className="space-y-1.5 mb-3">
+                    <div className="space-y-2 mb-3">
                       {question.options.map((opt) => (
                         <div
                           key={opt.id}

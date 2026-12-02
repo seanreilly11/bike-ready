@@ -103,7 +103,7 @@ export default async function LandingPage() {
 
         {/* How it works */}
         <section className="px-5 py-12 max-w-5xl mx-auto">
-          <h2 className="font-display font-bold text-xl text-stone-900 mb-6 lg:text-2xl">
+          <h2 className="font-display font-semibold text-xl text-stone-900 mb-6 lg:text-2xl">
             How it works
           </h2>
           <div className="grid gap-3 md:grid-cols-3">
@@ -112,10 +112,10 @@ export default async function LandingPage() {
                 key={item.step}
                 className="bg-white border border-stone-200 rounded-xl p-4"
               >
-                <span className="font-mono text-xs uppercase tracking-wide text-stone-400 block mb-2">
+                <span className="font-mono text-xs text-stone-400 block mb-2">
                   Step {item.step}
                 </span>
-                <h3 className="font-display font-bold text-sm text-stone-900 mb-1">
+                <h3 className="font-display font-semibold text-sm text-stone-900 mb-1">
                   {item.title}
                 </h3>
                 <p className="text-sm text-stone-600 leading-relaxed">
@@ -128,7 +128,7 @@ export default async function LandingPage() {
 
         {/* Module grid */}
         <section className="px-5 pb-12 max-w-5xl mx-auto">
-          <h2 className="font-display font-bold text-xl text-stone-900 mb-4 lg:text-2xl">
+          <h2 className="font-display font-semibold text-xl text-stone-900 mb-4 lg:text-2xl">
             {modules.length} modules
           </h2>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -138,29 +138,29 @@ export default async function LandingPage() {
                 href={`/learn/${mod.id}`}
                 className={[
                   "bg-white border border-stone-200 rounded-xl p-4",
-                  "hover:border-stone-400 hover:shadow-md transition-all duration-200",
+                  "hover:border-stone-400 transition duration-200",
                   "flex flex-col justify-between",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
                 ].join(" ")}
               >
                 <div>
-                  <div className="flex items-center gap-2 mb-1.5">
+                  <div className="flex items-center gap-2 mb-2">
                     <ModuleIcon icon={mod.icon} size="sm" />
-                    <p className="font-display font-bold text-sm text-orange">
+                    <p className="font-display font-semibold text-sm text-stone-900">
                       {mod.title}
                     </p>
                   </div>
-                  <p className="text-xs text-stone-500 leading-relaxed mb-2">
+                  <p className="text-xs text-stone-600 leading-relaxed mb-2">
                     {mod.description}
                   </p>
                 </div>
                 {PREMIUM_ENABLED &&
                   (mod.alwaysFree ? (
-                    <p className="text-xs text-green font-mono uppercase tracking-wide">
+                    <p className="text-xs text-green font-mono">
                       Entire module free
                     </p>
                   ) : (
-                    <p className="text-xs text-stone-400 font-mono uppercase tracking-wide">
+                    <p className="text-xs text-stone-400 font-mono">
                       {FREE_PER_MODULE} free questions
                     </p>
                   ))}
@@ -171,10 +171,10 @@ export default async function LandingPage() {
 
         {/* Foreigner callout */}
         <section className="bg-transparent border border-orange px-5 py-10 mx-5 mb-12 rounded-2xl max-w-5xl lg:mx-auto">
-          <h2 className="font-display font-extrabold text-2xl text-orange tracking-tight mb-2">
+          <h2 className="font-display font-semibold text-2xl text-orange tracking-tight mb-2">
             Built for foreigners, not Dutch people
           </h2>
-          <p className="text-orange/90 text-sm leading-relaxed max-w-lg">
+          <p className="text-stone-600 text-sm leading-relaxed max-w-lg">
             Dutch cyclists learn this stuff as kids. You didn&apos;t. CycleDutch
             targets exactly the rules that differ from what you already know -
             so you recalibrate fast and stay safe.
@@ -190,7 +190,7 @@ export default async function LandingPage() {
         <section className="px-5 pt-16 pb-16 max-w-2xl mx-auto text-center">
           <LandingButton variant="bottom" />
           {PREMIUM_ENABLED && (
-            <p className="text-stone-400 text-xs mt-2 font-mono uppercase tracking-wide">
+            <p className="text-stone-400 text-xs mt-2 font-mono">
               Full course {APP_PRICE}, once · Less than a red-light fine (
               {RED_LIGHT_FINE})
             </p>

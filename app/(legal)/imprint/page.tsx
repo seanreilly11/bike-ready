@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 export default function ImprintPage() {
   return (
     <>
-      <h1 className="font-display font-bold text-2xl text-stone-900 mb-10">
+      <h1 className="font-display font-semibold text-2xl text-stone-900 mb-10">
         Imprint
       </h1>
 
       {/* Operator */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Operator
         </h2>
         <address className="not-italic text-sm text-stone-600 leading-relaxed space-y-0.5">
@@ -29,10 +29,10 @@ export default function ImprintPage() {
 
       {/* Registration */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Registration
         </h2>
-        <dl className="space-y-1.5">
+        <dl className="space-y-2">
           {[
             {
               term: "KvK (Chamber of Commerce)",
@@ -55,10 +55,10 @@ export default function ImprintPage() {
 
       {/* Contact */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Contact
         </h2>
-        <dl className="space-y-1.5">
+        <dl className="space-y-2">
           {[
             { term: "Email", detail: "dovedaledev@gmail.com" },
             {
@@ -78,7 +78,7 @@ export default function ImprintPage() {
 
       {/* Responsible for content */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Responsible for content
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -88,7 +88,7 @@ export default function ImprintPage() {
 
       {/* Dispute resolution */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Dispute resolution
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -110,7 +110,7 @@ export default function ImprintPage() {
 
       {/* Liability for content */}
       <section className="mb-8">
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Liability for content
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
@@ -124,7 +124,7 @@ export default function ImprintPage() {
 
       {/* Copyright */}
       <section>
-        <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+        <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
           Copyright
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">

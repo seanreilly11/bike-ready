@@ -83,10 +83,10 @@ export default async function ModuleGuidePage({
       />
 
       <main className="min-h-dvh bg-stone-50 px-5 py-6 lg:py-10 max-w-5xl mx-auto">
-        <h1 className="font-display font-extrabold text-2xl text-stone-900 tracking-tight mb-2 lg:text-3xl">
+        <h1 className="font-display font-semibold text-2xl text-stone-900 tracking-tight mb-2 lg:text-3xl">
           {guide.h1 ?? guide.title}
         </h1>
-        <p className="text-stone-500 text-sm mb-6">{guide.subtitle}</p>
+        <p className="text-stone-600 text-sm mb-6">{guide.subtitle}</p>
 
         <div className="flex flex-col gap-10">
           {guide.sections.map((section, i) => (
@@ -97,7 +97,7 @@ export default async function ModuleGuidePage({
             >
               <h2
                 id={`section-${i}`}
-                className="font-display font-bold text-stone-900 text-base mb-3 scroll-mt-40"
+                className="font-display font-semibold text-stone-900 text-base mb-3 scroll-mt-40"
               >
                 {section.heading}
               </h2>

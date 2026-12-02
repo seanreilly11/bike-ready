@@ -88,7 +88,7 @@ export default function EmailCodeForm({
       </div>
       <h2
         id="auth-modal-title"
-        className="font-display font-extrabold text-xl text-stone-900 mb-2"
+        className="font-display font-semibold text-xl text-stone-900 mb-2"
       >
         Check your email
       </h2>
@@ -117,7 +117,7 @@ export default function EmailCodeForm({
           className={[
             "w-full rounded-xl border px-4 py-3",
             "font-mono text-center text-2xl tracking-[0.3em] text-stone-900",
-            "placeholder:text-stone-300 placeholder:text-base placeholder:tracking-normal",
+            "placeholder:text-stone-400 placeholder:text-base placeholder:tracking-normal",
             "border-stone-200 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/30",
             "transition-colors duration-150",
           ].join(" ")}

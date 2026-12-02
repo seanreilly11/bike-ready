@@ -25,12 +25,12 @@ export default function UnlockCard({
 }: UnlockCardProps) {
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center px-5 pb-[12vh] pointer-events-none">
-      <div className="pointer-events-auto inline-flex flex-col items-center gap-2.5 bg-white border border-stone-200 rounded-2xl px-5 py-[18px] shadow-lg min-w-[260px]">
-        <LockOpen size={24} className="text-stone-500" aria-hidden="true" />
-        <p className="font-display font-bold text-[15px] text-stone-900 tracking-tight leading-snug text-center">
+      <div className="pointer-events-auto inline-flex flex-col items-center gap-3 bg-white border border-stone-200 rounded-2xl px-5 py-5 shadow-lg min-w-[260px]">
+        <LockOpen size={24} className="text-stone-600" aria-hidden="true" />
+        <p className="font-display font-semibold text-base text-stone-900 leading-snug text-center">
           {comingSoon ? comingSoonTitle : title}
         </p>
-        <p className="font-mono text-[10px] text-stone-400 tracking-wide text-center">
+        <p className="font-mono text-xs text-stone-400 text-center">
           {comingSoon
             ? "We're putting the finishing touches on this."
             : `Less than a red-light fine (${RED_LIGHT_FINE})`}
@@ -45,8 +45,8 @@ export default function UnlockCard({
           }
           className={
             comingSoon
-              ? "w-full bg-stone-200 text-stone-500 font-bold text-[14px] rounded-[10px] py-[11px] px-7 cursor-not-allowed"
-              : "w-full bg-orange text-white font-bold text-[14px] rounded-[10px] py-[11px] px-7 cursor-pointer"
+              ? "w-full bg-stone-200 text-stone-600 font-semibold text-sm rounded-[10px] py-3 px-7 cursor-not-allowed"
+              : "w-full bg-orange text-white font-semibold text-sm rounded-[10px] py-3 px-7 cursor-pointer"
           }
         >
           {comingSoon ? "Coming soon" : `Unlock for ${APP_PRICE}`}

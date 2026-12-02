@@ -62,7 +62,7 @@ export default function ModuleCard({ module, onClick }: ModuleCardProps) {
       onClick={onClick}
       className={[
         "w-full h-full flex flex-col text-left border border-stone-200 rounded-xl p-4 cursor-pointer",
-        "hover:border-stone-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200",
+        "hover:border-stone-400 transition duration-200",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
         "active:scale-[0.99]",
       ].join(" ")}
@@ -70,9 +70,9 @@ export default function ModuleCard({ module, onClick }: ModuleCardProps) {
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
           <ModuleIcon icon={module.icon} size="sm" />
-          <h3 className="font-display font-bold text-orange">{module.title}</h3>
+          <h3 className="font-display font-semibold text-orange">{module.title}</h3>
         </div>
         <Badge
           variant={statusBadge[status].variant}
@@ -101,7 +101,7 @@ export default function ModuleCard({ module, onClick }: ModuleCardProps) {
       </div>
 
       {/* Count */}
-      <p className="font-mono text-xs uppercase tracking-wide text-stone-400">
+      <p className="font-mono text-xs text-stone-400">
         {seen} / {questions.length} seen
       </p>
     </button>

@@ -66,11 +66,11 @@ export default function GuideLandingPage() {
               <Card hover>
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <h2 className="font-display font-bold text-stone-900 text-sm group-hover:text-orange transition-colors duration-150">
+                    <h2 className="font-display font-semibold text-stone-900 text-sm group-hover:text-orange transition-colors duration-150">
                       {guide.title}
                     </h2>
                     <p
-                      className="text-stone-500 text-xs mt-0.5 line-clamp-1"
+                      className="text-stone-600 text-xs mt-0.5 line-clamp-1"
                       title={guide.subtitle}
                     >
                       {guide.subtitle}

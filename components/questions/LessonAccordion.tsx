@@ -50,7 +50,7 @@ export default function LessonAccordion({ skill, difficulty, question }: LessonA
         aria-expanded={open}
       >
         <span className="flex items-center gap-2">
-          <span className="font-mono text-xs uppercase tracking-wide text-stone-400">Lesson</span>
+          <span className="font-mono text-xs text-stone-400">Lesson</span>
           <span>{lesson.title}</span>
         </span>
         <span className="shrink-0 text-stone-400" aria-hidden>
@@ -63,8 +63,8 @@ export default function LessonAccordion({ skill, difficulty, question }: LessonA
         style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
       >
         <div className="overflow-hidden">
-          <div className="mt-1.5 bg-orange-light border border-orange-mid rounded-xl px-4 py-3">
-            <p className="text-base text-stone-700 leading-relaxed">{lesson.body}</p>
+          <div className="mt-2 bg-orange-light border border-orange-mid rounded-xl px-4 py-3">
+            <p className="text-base text-stone-600 leading-relaxed">{lesson.body}</p>
           </div>
         </div>
       </div>

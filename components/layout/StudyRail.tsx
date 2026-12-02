@@ -36,10 +36,10 @@ export default function StudyRail({
 
   return (
     <div className="bg-white border border-stone-200 rounded-2xl p-5">
-      <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-1.5">
+      <p className="font-mono text-xs text-stone-400 mb-2">
         What you&apos;re learning
       </p>
-      <h2 className="font-display font-extrabold text-lg text-stone-900 leading-tight">
+      <h2 className="font-display font-semibold text-lg text-stone-900 leading-tight">
         {question.skill}
       </h2>
       <div className="mt-2">
@@ -48,7 +48,7 @@ export default function StudyRail({
 
       {lesson && (
         <div className="mt-4">
-          <h3 className="font-display font-bold text-sm text-orange mb-1">
+          <h3 className="font-display font-semibold text-sm text-orange mb-1">
             {lesson.title}
           </h3>
           <p className="text-sm text-stone-600 leading-relaxed">{lesson.body}</p>
@@ -57,7 +57,7 @@ export default function StudyRail({
 
       <div className="border-t border-stone-200 my-4" />
 
-      <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-2">
+      <p className="font-mono text-xs text-stone-400 mb-2">
         Module progress
       </p>
       <DotMap
@@ -72,7 +72,7 @@ export default function StudyRail({
       {question.sign && (
         <>
           <div className="border-t border-stone-200 my-4" />
-          <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-2">
+          <p className="font-mono text-xs text-stone-400 mb-2">
             Sign in this question
           </p>
           <SignDisplay signId={question.sign} />
