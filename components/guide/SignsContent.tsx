@@ -307,44 +307,6 @@ export default function SignsContent({
                 </div>
               ))}
             </div>
-            {/* Mandatory vs optional callout */}
-            <Card variant="muted">
-              <h3 className="font-display font-semibold text-stone-900 text-sm mb-3">
-                Mandatory vs optional - the key distinction
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="bg-white rounded-lg px-3 py-3 text-center flex flex-col items-center justify-center">
-                  <SignThumb
-                    image={SIGN_IMAGES.mandatory_cycle}
-                    alt="Mandatory cycle path sign (G11)"
-                    size="md"
-                  />
-                  <p className="font-mono text-xs text-stone-400 mb-1 mt-2">
-                    G11
-                  </p>
-                  <p className="font-display font-semibold text-sm text-stone-900 mb-0.5">
-                    Round blue sign
-                  </p>
-                  <p className="text-xs text-orange font-medium">Must use</p>
-                </div>
-                <div className="bg-white rounded-lg px-3 py-3 text-center flex flex-col items-center justify-center">
-                  <SignThumb
-                    component="fietspad_optional"
-                    alt="Optional cycle path sign (G13)"
-                    size="md"
-                  />
-                  <p className="font-mono text-xs text-stone-400 mb-1 mt-2">
-                    G13
-                  </p>
-                  <p className="font-display font-semibold text-sm text-stone-900 mb-0.5">
-                    White rectangle
-                  </p>
-                  <p className="text-xs text-stone-600 font-medium">
-                    Your choice
-                  </p>
-                </div>
-              </div>
-            </Card>
           </section>
         )}
       </main>
