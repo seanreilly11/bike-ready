@@ -1,7 +1,7 @@
 "use client";
 
 import type { Question, ModuleId } from "@/types";
-import { FREE_PER_MODULE, TEST_PER_MODULE } from "@/types";
+import { TEST_PER_MODULE } from "@/types";
 import questionsData from "@/data/questions.json";
 import modules from "@/data/modules";
 
@@ -12,19 +12,6 @@ export const activeQuestions: Question[] = (questionsData as Question[]).filter(
   (q) => q.status === "active",
 );
 
-// Free content: every question in an alwaysFree module, plus the first
-// FREE_PER_MODULE of each gated module (same rule as the inline gate and
-// DotMap). Review of these stays free; only paid questions need premium.
-const freeQuestionIds: ReadonlySet<string> = new Set(
-  modules.flatMap((mod) => {
-    const qs = activeQuestions.filter((q) => q.module === mod.id);
-    return (mod.alwaysFree ? qs : qs.slice(0, FREE_PER_MODULE)).map((q) => q.id);
-  }),
-);
-
-export function isFreeQuestion(question: Question): boolean {
-  return freeQuestionIds.has(question.id);
-}
 
 // Fisher-Yates on a copy - the source array is build-time constant.
 function shuffle<T>(items: T[]): T[] {

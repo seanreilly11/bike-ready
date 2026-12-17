@@ -19,7 +19,7 @@ interface GateModalProps {
 
 const features = [
   "All questions in every module",
-  "Review for every mistake, not just free questions",
+  "Review: retry every question you got wrong",
   "Final Test with results breakdown",
   "Module completion badges",
   "Progress saved across devices",

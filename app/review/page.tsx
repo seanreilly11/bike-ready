@@ -8,45 +8,74 @@ import { useProgress } from "@/hooks/useProgress";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useScrollToTopOn } from "@/hooks/useScrollToTopOn";
 import { useUIStore } from "@/stores/uiStore";
-import { X, Check, ChevronRight, ArrowLeft, Lock } from "lucide-react";
+import { X, Check, ChevronRight, ArrowLeft } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
 import QuestionCard from "@/components/questions/QuestionCard";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import PageBanner from "@/components/layout/PageBanner";
+import UnlockCard from "@/components/layout/UnlockCard";
 import modules from "@/data/modules";
-import { APP_PRICE, PRICE_TERMS } from "@/data/constants";
-import { useQuestions, isFreeQuestion } from "@/hooks/useQuestions";
+import { useQuestions } from "@/hooks/useQuestions";
 import { PREMIUM_ENABLED } from "@/lib/config";
 
 function plural(n: number, one: string, many: string) {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-// Mistakes on paid questions, shown to free users as one quiet row. Only
-// reachable when someone answered paid questions without premium (another
-// device, a refund), since free users can't open paid questions otherwise.
-function LockedMistakes({ count }: { count: number }) {
+// Review is premium. Free users see what is waiting for them (counts per
+// module, no question text) and the unlock card; nothing is blurred.
+function FreeReviewScreen() {
+  const progress = useProgress();
   const openGate = useUIStore((s) => s.openGate);
+  const mistakes = progress.getReviewQueue();
+  const byModule = modules
+    .map((mod) => ({ mod, count: mistakes.filter((q) => q.module === mod.id).length }))
+    .filter((g) => g.count > 0);
+
   return (
-    <div className="border-t border-stone-200 pt-4 mt-2">
-      <p className="flex items-center gap-2 text-sm text-stone-900 mb-1">
-        <Lock size={16} className="text-stone-400" aria-hidden="true" />
-        {plural(count, "mistake", "mistakes")} in paid questions
-      </p>
-      {PREMIUM_ENABLED ? (
-        <>
-          <p className="text-sm text-stone-600 mb-3">{PRICE_TERMS}</p>
-          <Button variant="secondary" size="sm" onClick={() => openGate()}>
-            Unlock for {APP_PRICE}
-          </Button>
-        </>
-      ) : (
-        <p className="text-sm text-stone-600">
-          Review of paid questions is coming soon
-        </p>
-      )}
-    </div>
+    <AppShell wrongCount={mistakes.length}>
+      <main className="min-h-dvh bg-stone-50">
+        <div className="max-w-2xl mx-auto px-5 py-6 lg:py-10">
+          <PageBanner
+            title="Review"
+            subtitle="Every question you get wrong lands here. Answer it right and it leaves the list."
+          />
+          {byModule.length > 0 ? (
+            <>
+              <p className="text-sm text-stone-900 mb-3">
+                {plural(mistakes.length, "mistake", "mistakes")} waiting for you
+              </p>
+              <ul className="border-t border-stone-200 mb-8 [&>li:last-child]:border-b-0">
+                {byModule.map(({ mod, count }) => (
+                  <li
+                    key={mod.id}
+                    className="flex items-center justify-between py-3 border-b border-stone-200 text-sm"
+                  >
+                    <span className="text-stone-900">{mod.title}</span>
+                    <span className="font-mono text-xs text-red-dark tabular-nums">
+                      {count} to fix
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="text-sm text-stone-600 mb-8">
+              No mistakes yet. Answer questions in the modules and anything you
+              get wrong will wait here.
+            </p>
+          )}
+          <UnlockCard
+            feature="Review"
+            title="Review is part of the full course"
+            comingSoonTitle="Review is coming soon"
+            comingSoon={!PREMIUM_ENABLED}
+            onUnlock={() => openGate()}
+          />
+        </div>
+      </main>
+    </AppShell>
   );
 }
 
@@ -60,10 +89,7 @@ export default function ReviewPage() {
   const [hasAnswered, setHasAnswered] = useState(false);
   const topRef = useScrollToTopOn(activeId);
 
-  // Free users review mistakes on free questions; paid ones stay locked.
-  const allMistakes = progress.getReviewQueue();
-  const queue = isPremium ? allMistakes : allMistakes.filter(isFreeQuestion);
-  const lockedCount = allMistakes.length - queue.length;
+  const queue = progress.getReviewQueue();
 
   const hadItemsRef = useRef(queue.length > 0);
   const questionShownAt = useRef<number>(0);
@@ -90,6 +116,9 @@ export default function ReviewPage() {
         <main className="min-h-dvh bg-stone-50" />
       </AppShell>
     );
+  }
+  if (!PREMIUM_ENABLED || !isPremium) {
+    return <FreeReviewScreen />;
   }
 
   // Look up from allQuestions (not queue) so the card stays mounted after a correct
@@ -157,7 +186,6 @@ export default function ReviewPage() {
                 </Button>
               </div>
             </div>
-            {lockedCount > 0 && <LockedMistakes count={lockedCount} />}
           </div>
         </main>
       </AppShell>
@@ -274,7 +302,6 @@ export default function ReviewPage() {
                 </div>
               ))}
 
-              {lockedCount > 0 && <LockedMistakes count={lockedCount} />}
             </>
           )}
         </div>
