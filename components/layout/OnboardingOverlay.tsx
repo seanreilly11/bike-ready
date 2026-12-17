@@ -184,7 +184,7 @@ export default function OnboardingOverlay({
 
         {step === 3 && (
           <div className="text-center mb-6">
-            <p className="font-mono text-xs text-stone-400 mb-2">
+            <p className="font-mono text-xs text-stone-600 mb-2">
               Your plan
             </p>
             <h2

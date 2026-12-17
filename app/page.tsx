@@ -5,7 +5,7 @@ import Nav from "@/components/layout/Nav";
 import LandingButton from "@/components/layout/LandingButton";
 import HeroSection from "@/components/layout/HeroSection";
 import FaqSection from "@/components/ui/FaqSection";
-import SharkTeethJunction from "@/components/guide/SharkTeethJunction";
+import SignStrip from "@/components/guide/SignStrip";
 import JsonLd from "@/components/seo/JsonLd";
 import {
   OG_DEFAULTS,
@@ -175,14 +175,10 @@ export default async function LandingPage() {
               </p>
             </div>
             <figure>
-              <SharkTeethJunction />
+              <SignStrip ids={["mandatory_cycle", "priority_road", "no_cycling"]} />
               <figcaption className="text-sm text-stone-600 leading-relaxed mt-3">
-                <span className="font-semibold text-stone-900">
-                  Who goes first?
-                </span>{" "}
-                With no markings, the car from your left gives way to you (right
-                before left). The white triangles on your path, haaientanden,
-                flip that: you give way.
+                Three of the signs you&apos;ll meet in your first week. The
+                course covers what each one means for you on a bike.
               </figcaption>
             </figure>
           </div>
