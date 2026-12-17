@@ -290,6 +290,7 @@ export default function ModuleSessionPage() {
                 {/* The guide is free: the fallback for anyone not buying today */}
                 <Link
                   href={guideHref}
+                  onClick={() => track("paywall_guide_clicked", { module: moduleId })}
                   className="inline-block mt-6 text-sm font-display font-medium text-stone-600 underline underline-offset-4 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange rounded"
                 >
                   Read the free {mod.title} guide

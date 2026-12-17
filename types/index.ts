@@ -216,6 +216,8 @@ export interface AnalyticsEvents {
   // --- conversion funnel ---
   gate_dismissed: { module: ModuleId | null };
   gate_next_module_clicked: { from_module: ModuleId | null; to_module: ModuleId };
+  // Free user left the inline paywall for that module's free guide
+  paywall_guide_clicked: { module: ModuleId };
   upgrade_cta_clicked: {
     source:
       | "preview_complete"
