@@ -60,7 +60,7 @@ export default function GuideLandingPage() {
             <Link
               key={guide.moduleId}
               href={`/guide/${guide.moduleId}`}
-              className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl animate-fade-up"
+              className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg animate-fade-up"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <Card hover>

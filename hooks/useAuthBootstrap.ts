@@ -13,6 +13,7 @@ import persistBadge from "@/lib/mutations/persistBadge";
 import verifyPremiumStatus from "@/lib/mutations/verifyPremium";
 import { progressToUpload } from "@/lib/utils/progress";
 import { isFreshSignup } from "@/hooks/useAuth";
+import { markSignedIn } from "@/lib/localFlags";
 import type { LocalProgress } from "@/types";
 
 const LEGACY_STORAGE_KEY = "progress";
@@ -121,6 +122,8 @@ export function useAuthBootstrap(): void {
         const premium = await fetchProfile(sessionUser.id);
         useAppStore.getState().setUser(sessionUser);
         useAppStore.getState().setPremium(premium);
+        // Lets the account dialog tell a returning user to reuse their email.
+        markSignedIn();
 
         // Link the anonymous PostHog person to the authenticated user so
         // pre-signup events (cta_clicked, ab_variant_assigned) join the account.

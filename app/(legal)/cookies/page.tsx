@@ -6,6 +6,101 @@ export const metadata: Metadata = {
   alternates: { canonical: "/cookies" },
 };
 
+interface CookieRow {
+  name: string;
+  purpose: string;
+  duration: string;
+  /** localStorage entry rather than a cookie */
+  local?: boolean;
+}
+
+const NECESSARY: CookieRow[] = [
+  {
+    name: "sb-[project]-auth-token",
+    purpose: "Supabase authentication session. Keeps you logged in between visits.",
+    // TODO(Sean): CLAUDE.md says sessions last 30 days; confirm which is right.
+    duration: "Until sign-out or 7 days",
+  },
+  {
+    name: "store",
+    purpose: "Stores your question progress and earned badges on this device. Synced to your account once you sign in.",
+    duration: "Until account created or cleared",
+    local: true,
+  },
+  {
+    name: "onboarding_done",
+    purpose: "Remembers whether you have completed the onboarding overlay.",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
+  {
+    name: "return_banner_dismissed",
+    purpose: "Remembers that you closed the \"save your progress\" banner, so it stays closed.",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
+  {
+    name: "signed_in_before",
+    purpose: "Remembers that this device has signed in before, so the sign-in dialog shows the right instructions.",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
+];
+
+const ANALYTICS: CookieRow[] = [
+  {
+    name: "ph_[project]_posthog",
+    purpose: "PostHog analytics. Tracks anonymised usage patterns - which modules are opened, question completion rates. No personally identifiable data is collected.",
+    duration: "1 year",
+  },
+  {
+    name: "posthog_anonymous_id",
+    purpose: "Anonymous identifier used by PostHog before account creation. Cannot be linked to a real identity.",
+    duration: "1 year",
+  },
+];
+
+// Stacked list on phones (a 3-column table overflows at 390px), table from sm up.
+function CookieTable({ rows, className = "" }: { rows: CookieRow[]; className?: string }) {
+  return (
+    <div className={`rounded-lg border border-stone-200 text-sm ${className}`}>
+      <ul className="divide-y divide-stone-200 sm:hidden">
+        {rows.map((row) => (
+          <li key={row.name} className="px-4 py-3">
+            <p className="font-mono text-xs text-stone-900 break-all mb-1">{row.name}</p>
+            <p className="text-stone-600">
+              {row.purpose}
+              {row.local && <span className="text-stone-400"> Not a cookie - localStorage data.</span>}
+            </p>
+            <p className="text-stone-400 text-xs mt-1">Duration: {row.duration}</p>
+          </li>
+        ))}
+      </ul>
+      <table className="hidden sm:table w-full">
+        <thead>
+          <tr className="bg-stone-100 text-left">
+            <th className="font-display font-semibold text-stone-900 px-4 py-3 whitespace-nowrap">Cookie</th>
+            <th className="font-display font-semibold text-stone-900 px-4 py-3">Purpose</th>
+            <th className="font-display font-semibold text-stone-900 px-4 py-3 whitespace-nowrap">Duration</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-stone-200">
+          {rows.map((row) => (
+            <tr key={row.name}>
+              <td className="px-4 py-3 text-stone-600 align-top font-mono text-xs">{row.name}</td>
+              <td className="px-4 py-3 text-stone-600 align-top">
+                {row.purpose}
+                {row.local && <span className="text-stone-400"> Not a cookie - localStorage data.</span>}
+              </td>
+              <td className="px-4 py-3 text-stone-600 align-top">{row.duration}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export default function CookiesPage() {
   return (
     <>
@@ -13,7 +108,7 @@ export default function CookiesPage() {
         Cookie policy
       </h1>
       <p className="text-xs text-stone-400 font-mono mb-10">
-        Last updated: May 2026 · Applies to cycledutch.com
+        Last updated: December 2026 · Applies to cycledutch.com
       </p>
 
       {/* What are cookies */}
@@ -41,66 +136,7 @@ export default function CookiesPage() {
             no consent required
           </span>
         </h3>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 mb-7">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-stone-100 text-left">
-                <th className="font-display font-semibold text-stone-900 px-4 py-3 whitespace-nowrap">
-                  Cookie
-                </th>
-                <th className="font-display font-semibold text-stone-900 px-4 py-3">
-                  Purpose
-                </th>
-                <th className="font-display font-semibold text-stone-900 px-4 py-3 whitespace-nowrap">
-                  Duration
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-200">
-              <tr>
-                <td className="px-4 py-3 text-stone-600 align-top font-mono text-xs">
-                  sb-[project]-auth-token
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top">
-                  Supabase authentication session. Keeps you logged in between
-                  visits.
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top whitespace-nowrap">
-                  Until sign-out or 7 days
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 text-stone-600 align-top font-mono text-xs">
-                  progress
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top">
-                  Stores your question progress in localStorage before you
-                  create an account.{" "}
-                  <span className="text-stone-400">
-                    Not a cookie - localStorage data.
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top whitespace-nowrap">
-                  Until account created or cleared
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 text-stone-600 align-top font-mono text-xs">
-                  onboarding_done
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top">
-                  Remembers whether you have completed the onboarding overlay.{" "}
-                  <span className="text-stone-400">
-                    Not a cookie - localStorage data.
-                  </span>
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top whitespace-nowrap">
-                  Permanent (localStorage)
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <CookieTable rows={NECESSARY} className="mb-7" />
 
         {/* Analytics */}
         <h3 className="font-display font-semibold text-base text-stone-900 mb-3">
@@ -109,50 +145,7 @@ export default function CookiesPage() {
             requires consent
           </span>
         </h3>
-        <div className="overflow-x-auto rounded-xl border border-stone-200">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-stone-100 text-left">
-                <th className="font-display font-semibold text-stone-900 px-4 py-3 whitespace-nowrap">
-                  Cookie
-                </th>
-                <th className="font-display font-semibold text-stone-900 px-4 py-3">
-                  Purpose
-                </th>
-                <th className="font-display font-semibold text-stone-900 px-4 py-3 whitespace-nowrap">
-                  Duration
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-stone-200">
-              <tr>
-                <td className="px-4 py-3 text-stone-600 align-top font-mono text-xs">
-                  ph_[project]_posthog
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top">
-                  PostHog analytics. Tracks anonymised usage patterns - which
-                  modules are opened, question completion rates. No personally
-                  identifiable data is collected.
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top whitespace-nowrap">
-                  1 year
-                </td>
-              </tr>
-              <tr>
-                <td className="px-4 py-3 text-stone-600 align-top font-mono text-xs">
-                  posthog_anonymous_id
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top">
-                  Anonymous identifier used by PostHog before account creation.
-                  Cannot be linked to a real identity.
-                </td>
-                <td className="px-4 py-3 text-stone-600 align-top whitespace-nowrap">
-                  1 year
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <CookieTable rows={ANALYTICS} />
       </section>
 
       {/* Cookie consent */}

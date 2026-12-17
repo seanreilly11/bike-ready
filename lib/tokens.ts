@@ -54,3 +54,12 @@ export const fonts = {
   display: ["Bricolage Grotesque", "sans-serif"],
   mono: ["DM Mono", "monospace"],
 } as const;
+
+// Road surfaces for the junction diagrams. Like signColors, these describe
+// real Dutch roads (grey asphalt, red fietspad, white paint), not the UI.
+export const roadColors = {
+  asphalt: "#6B6763",
+  cyclePath: "#B5483B",
+  paint: "#FFFFFF",
+  verge: "#E8E4DC",
+} as const;

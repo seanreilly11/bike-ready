@@ -2,15 +2,13 @@
 
 import { useABTest } from "@/hooks/useABTest";
 import LandingButton from "@/components/layout/LandingButton";
-import QuestionPreview from "@/components/questions/QuestionPreview";
-import { FREE_PER_MODULE } from "@/types";
 import { PREMIUM_ENABLED } from "@/lib/config";
 import {
   HERO_COPY_TEST,
   HERO_COPY_VARIANTS,
   type HeroCopyVariant,
 } from "@/lib/abTest";
-import { TRUST_LINE } from "@/data/constants";
+import { APP_PRICE, FREE_OFFER, TRUST_LINE } from "@/data/constants";
 
 const heroContent: Record<
   HeroCopyVariant,
@@ -19,7 +17,7 @@ const heroContent: Record<
   control: {
     eyebrow: "For expats cycling in the Netherlands",
     heading: "Go from uncertain to confident cycling on Dutch roads",
-    body: "Dutch cycling is one of life's great joys - once you know how it works. CycleDutch teaches you the rules before the road does, so every ride feels safe, natural, and yours.",
+    body: "Priority junctions, shark teeth, trams, roundabouts, signs and the fines that go with them - practised in real scenarios before you meet them on the road.",
   },
   variant_a: {
     eyebrow: "Don't learn Dutch cycling rules the hard way",
@@ -33,6 +31,8 @@ const heroContent: Record<
   },
 };
 
+// Above the fold carries only the offer: what's free, the price, the source.
+// No testimonials, counts or demos here (decision 17 Dec 2026).
 export default function HeroSection({
   initialVariant,
 }: {
@@ -42,17 +42,16 @@ export default function HeroSection({
   const content = heroContent[variant ?? "control"];
 
   return (
-    <section className="bg-orange pt-12 pb-12 md:pt-20 md:pb-20">
-      <div className="max-w-2xl lg:max-w-5xl mx-auto px-5 grid gap-10 lg:grid-cols-2 lg:gap-12 lg:items-center">
-        {/* Text */}
-        <div>
+    <section className="bg-orange pt-10 pb-12 md:pt-20 md:pb-20">
+      <div className="max-w-5xl mx-auto px-5">
+        <div className="max-w-2xl">
           <p className="font-mono text-xs text-white/80 mb-3">
             {content.eyebrow}
           </p>
           <h1 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight mb-4">
             {content.heading}
           </h1>
-          <p className="text-white/90 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
+          <p className="text-white text-base md:text-lg leading-relaxed mb-8">
             {content.body}
           </p>
 
@@ -61,16 +60,13 @@ export default function HeroSection({
             className="bg-white! text-orange! hover:bg-white/90!"
           />
 
-          <p className="text-white/80 text-sm mt-4">
-            {PREMIUM_ENABLED &&
-              `${FREE_PER_MODULE} free questions per module, no account needed · `}
-            {TRUST_LINE}
-          </p>
-        </div>
-
-        {/* Visual - a real, answered question from the course */}
-        <div className="animate-fade-up">
-          <QuestionPreview />
+          <ul className="mt-6 space-y-1 text-sm text-white">
+            <li>{FREE_OFFER}, no account needed</li>
+            {PREMIUM_ENABLED && (
+              <li>Full course {APP_PRICE} one-off, no subscription</li>
+            )}
+            <li>{TRUST_LINE}</li>
+          </ul>
         </div>
       </div>
     </section>

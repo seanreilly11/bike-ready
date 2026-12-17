@@ -35,7 +35,7 @@ export default function StudyRail({
   )[question.skill]?.[question.difficulty]
 
   return (
-    <div className="bg-white border border-stone-200 rounded-2xl p-5">
+    <div className="bg-white border border-stone-200 rounded-lg p-5">
       <p className="font-mono text-xs text-stone-400 mb-2">
         What you&apos;re learning
       </p>
@@ -48,7 +48,7 @@ export default function StudyRail({
 
       {lesson && (
         <div className="mt-4">
-          <h3 className="font-display font-semibold text-sm text-orange mb-1">
+          <h3 className="font-display font-semibold text-sm text-stone-900 mb-1">
             {lesson.title}
           </h3>
           <p className="text-sm text-stone-600 leading-relaxed">{lesson.body}</p>

@@ -341,5 +341,7 @@ export interface SignsCategory {
 // ---------------------------------------------------------------------------
 
 export const FREE_PER_MODULE = 3;
+// Questions sampled from each module for the final Test.
+export const TEST_PER_MODULE = 3;
 export const TEST_PASS_PCT = 80;
 export const RETURN_BANNER_MIN = 3;

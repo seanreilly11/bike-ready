@@ -9,26 +9,44 @@ import { useAuth } from "@/hooks/useAuth";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useModalFocus } from "@/hooks/useModalFocus";
 import type { AuthModalReason } from "@/stores/uiStore";
+import { hasSignedInBefore } from "@/lib/localFlags";
+import { PRICE_TERMS } from "@/data/constants";
+import { PREMIUM_ENABLED } from "@/lib/config";
 
 interface AuthModalProps {
   reason: AuthModalReason;
   onClose: () => void;
 }
 
-const copy: Record<
-  AuthModalReason,
-  { title: string; body: string; note?: string }
-> = {
+type Copy = { title: string; body: string; note?: string };
+
+const copy: Record<AuthModalReason, { newUser: Copy; returning: Copy }> = {
   save_progress: {
-    title: "Save your progress",
-    body: "Sign in so your answers follow you to any device. No password needed.",
+    newUser: {
+      title: "Save your progress",
+      body: "Sign in so your answers follow you to any device. No password needed.",
+    },
+    returning: {
+      title: "Save your progress",
+      body: "Sign in so your answers follow you to any device. No password needed.",
+    },
   },
   upgrade: {
-    title: "Create a free account to unlock",
-    body: "Your purchase needs an account to unlock against. Takes 30 seconds.",
-    note: "Use the same email you've been using on this device.",
+    newUser: {
+      title: "Create your account",
+      body: "Your purchase is tied to an account so it works on any device. The answers you've given on this device come with you. Checkout opens next.",
+    },
+    returning: {
+      title: "Sign in to unlock",
+      body: "Checkout opens after you sign in.",
+      note: "Use the email you signed in with before, so the purchase lands on the same account.",
+    },
   },
 };
+
+// Basic shape check before we ask Supabase to send a code; the server is
+// still the real validator.
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthModal({ reason, onClose }: AuthModalProps) {
   const [email, setEmail] = useState("");
@@ -36,9 +54,11 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [returning] = useState(hasSignedInBefore);
   const { sendMagicLink, signInWithGoogle } = useAuth();
   const { track } = useAnalytics();
-  const { title, body, note } = copy[reason];
+  const { title, body, note } = copy[reason][returning ? "returning" : "newUser"];
   const { dialogRef, trapFocus } = useModalFocus(onClose);
 
   useEffect(() => {
@@ -47,8 +67,13 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setLoading(true);
     setError(null);
+    if (!EMAIL_PATTERN.test(email.trim())) {
+      setEmailError("Enter a valid email address, like name@example.com");
+      return;
+    }
+    setEmailError(null);
+    setLoading(true);
     try {
       await sendMagicLink(email, reason);
       track("magic_link_sent", { reason });
@@ -92,7 +117,7 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-modal-title"
-        className="relative bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 animate-fade-up focus-visible:outline-none"
+        className="relative bg-white rounded-lg shadow-xl w-full max-w-sm p-6 animate-fade-up focus-visible:outline-none"
       >
         <button
           onClick={onClose}
@@ -106,10 +131,16 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
           <EmailCodeForm email={email} reason={reason} onDone={onClose} />
         ) : (
           <>
-            <h2 id="auth-modal-title" className="font-display font-semibold text-xl text-stone-900 mb-1">
+            {/* pr-10 keeps the title clear of the close button */}
+            <h2 id="auth-modal-title" className="font-display font-semibold text-xl text-stone-900 mb-1 pr-10">
               {title}
             </h2>
             <p className="text-stone-600 text-sm mb-5">{body}</p>
+            {reason === "upgrade" && PREMIUM_ENABLED && (
+              <p className="text-sm text-stone-900 bg-stone-100 rounded-lg px-3 py-2 mb-5">
+                {PRICE_TERMS}
+              </p>
+            )}
 
             <Button
               type="button"
@@ -131,21 +162,40 @@ export default function AuthModal({ reason, onClose }: AuthModalProps) {
               <span className="h-px flex-1 bg-stone-200" />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-3">
+            {/* noValidate: the browser's bubble is silent on some mobile
+                browsers, so invalid input gets an inline message instead */}
+            <form onSubmit={handleSubmit} noValidate className="space-y-3">
+              <label htmlFor="auth-email" className="sr-only">
+                Email address
+              </label>
               <input
+                id="auth-email"
                 type="email"
-                required
+                inputMode="email"
+                autoComplete="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (emailError) setEmailError(null);
+                }}
                 placeholder="your@email.com"
+                aria-invalid={emailError ? true : undefined}
+                aria-describedby={emailError ? "auth-email-error" : undefined}
                 className={[
-                  "w-full rounded-xl border px-4 py-3 text-sm font-display text-stone-900",
+                  "w-full rounded-lg border px-4 py-3 text-base font-display text-stone-900",
                   "placeholder:text-stone-400",
-                  "border-stone-200 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/30",
-                  "transition-colors duration-150",
+                  emailError
+                    ? "border-red focus:border-red focus:ring-red/30"
+                    : "border-stone-200 focus:border-orange focus:ring-orange/30",
+                  "focus:outline-none focus:ring-2 transition-colors duration-150",
                 ].join(" ")}
               />
-              {note && <p className="text-xs text-stone-400">{note}</p>}
+              {emailError && (
+                <p id="auth-email-error" role="alert" className="text-red-dark text-sm">
+                  {emailError}
+                </p>
+              )}
+              {note && <p className="text-xs text-stone-600">{note}</p>}
               {error && <p className="text-red-dark text-xs">{error}</p>}
               <Button
                 type="submit"

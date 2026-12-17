@@ -43,7 +43,7 @@ export default function Button({
       aria-busy={loading}
       className={[
         'inline-flex items-center justify-center gap-2',
-        'rounded-xl font-display font-semibold',
+        'rounded-lg font-display font-semibold',
         'transition duration-150',
         'active:scale-[0.98]',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2',

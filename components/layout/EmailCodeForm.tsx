@@ -7,6 +7,8 @@ import Button from "@/components/ui/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import type { AuthModalReason } from "@/stores/uiStore";
+import { PRICE_TERMS } from "@/data/constants";
+import { PREMIUM_ENABLED } from "@/lib/config";
 
 // Supabase's Email OTP Length is a per-project setting (Auth -> Sign In /
 // Providers -> Email), any value from 6 to 10. Accept the whole range rather
@@ -95,6 +97,11 @@ export default function EmailCodeForm({
       <p className="text-stone-600 text-sm mb-5">
         We sent a code to <strong>{email}</strong>. Enter it below to sign in.
       </p>
+      {reason === "upgrade" && PREMIUM_ENABLED && (
+        <p className="text-sm text-stone-900 bg-stone-100 rounded-lg px-3 py-2 mb-5">
+          {PRICE_TERMS}. Checkout opens after you sign in.
+        </p>
+      )}
 
       <form onSubmit={handleVerify} className="space-y-3">
         <label htmlFor="login-code" className="sr-only">
@@ -115,7 +122,7 @@ export default function EmailCodeForm({
           }
           placeholder="Code from email"
           className={[
-            "w-full rounded-xl border px-4 py-3",
+            "w-full rounded-lg border px-4 py-3",
             "font-mono text-center text-2xl tracking-[0.3em] text-stone-900",
             "placeholder:text-stone-400 placeholder:text-base placeholder:tracking-normal",
             "border-stone-200 focus:border-orange focus:outline-none focus:ring-2 focus:ring-orange/30",

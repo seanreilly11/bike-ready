@@ -114,7 +114,7 @@
     "Intersections": {
       "easy": {
         "title": "Cyclist traffic lights",
-        "body": "The small traffic light at handlebar height with a bicycle symbol is your signal - not the large car light. Cyclist lights are legally binding. Running a red cyclist light carries a €160 fine."
+        "body": "The small traffic light at handlebar height with a bicycle symbol is your signal - not the large car light. Cyclist lights are legally binding. Running a red cyclist light carries a €120 fine (2026 amount)."
       },
       "medium": {
         "title": "Junctions and signals",
@@ -184,15 +184,15 @@
     "Legal": {
       "easy": {
         "title": "Dutch cycling law - basics",
-        "body": "You need active front and rear lights after dark (reflectors alone are not enough). A working bell is compulsory. Using a handheld phone while cycling is illegal at any speed - €160 fine. The blood alcohol limit is 0.5‰, the same as for drivers."
+        "body": "You need active front and rear lights after dark (reflectors alone are not enough). A working bell is compulsory. Holding a phone while cycling is illegal at any speed - €170 fine (2026 amount). The blood alcohol limit is 0.5‰, the same as for drivers."
       },
       "medium": {
         "title": "Dutch cycling law - specifics",
-        "body": "Cycling two abreast is legal on all roads. Both earbuds in is illegal - one ear is allowed. Cycling on the pavement (voetpad) is illegal unless a sign permits it. Reflectors are required at all times; lights are additionally required after dark."
+        "body": "Cycling two abreast is legal on all roads. Earbuds are legal; holding a phone is not. Cycling on the pavement (voetpad) is illegal unless a sign permits it. Reflectors are required at all times; lights are additionally required after dark."
       },
       "hard": {
         "title": "Dutch cycling law - the specific rules",
-        "body": "Active front and rear lights are required after dark (not just reflectors). A bell is compulsory. Both earbuds in is illegal - one ear is allowed. Cycling on the pavement is illegal unless signed. Two abreast is permitted, three is not. The blood alcohol limit is 0.5‰, the same as for drivers - but it only applies while you are riding, so walking your bike home puts you outside it. Handheld phone use carries a €160 fine. Running a red light is €160. No lights is €55 per light."
+        "body": "Active front and rear lights are required after dark (not just reflectors). A bell is compulsory. Earbuds and headphones are legal, but holding a phone is banned. Cycling on the pavement is illegal unless signed. Two abreast is permitted, three is not. The blood alcohol limit is 0.5‰, the same as for drivers - but it only applies while you are riding, so walking your bike home puts you outside it. 2026 fines, plus €9 admin costs: handheld phone €170, red light €120, no lights €75 per light."
       }
     },
     "Dutch Words": {

@@ -90,7 +90,7 @@ export default function PrivacyPage() {
         <h2 className="font-display font-semibold text-lg text-stone-900 mb-4">
           Why we use your data
         </h2>
-        <div className="overflow-x-auto rounded-xl border border-stone-200 mb-4">
+        <div className="overflow-x-auto rounded-lg border border-stone-200 mb-4">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-stone-100 text-left">

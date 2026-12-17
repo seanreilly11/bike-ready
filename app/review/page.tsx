@@ -6,286 +6,49 @@ import type { Question } from "@/types";
 import { useAuth } from "@/hooks/useAuth";
 import { useProgress } from "@/hooks/useProgress";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { useScrollToTopOn } from "@/hooks/useScrollToTopOn";
 import { useUIStore } from "@/stores/uiStore";
-import {
-  X,
-  Check,
-  ChevronRight,
-  ArrowLeft,
-  ArrowRight,
-} from "lucide-react";
+import { X, Check, ChevronRight, ArrowLeft, Lock } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
-import UnlockCard from "@/components/layout/UnlockCard";
 import QuestionCard from "@/components/questions/QuestionCard";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
-import ModuleIcon from "@/components/ui/ModuleIcon";
 import PageBanner from "@/components/layout/PageBanner";
 import modules from "@/data/modules";
-import { useQuestions } from "@/hooks/useQuestions";
+import { APP_PRICE, PRICE_TERMS } from "@/data/constants";
+import { useQuestions, isFreeQuestion } from "@/hooks/useQuestions";
 import { PREMIUM_ENABLED } from "@/lib/config";
 
-// ─── Free user FOMO screen ────────────────────────────────────────────────────
-
-function FreeReviewScreen() {
-  const progress = useProgress();
-  const openGate = useUIStore((s) => s.openGate);
-  const { allQuestions } = useQuestions();
-
-  // Premium not launched yet: same screen, "coming soon" copy, inert CTAs.
-  const comingSoon = !PREMIUM_ENABLED;
-
-  const rawProgress = progress.progress;
-
-  const wrongQuestions = Object.entries(rawProgress)
-    .filter(([, v]) => v.seen && !v.correct)
-    .map(([id]) => allQuestions.find((q) => q.id === id))
-    .filter((q): q is Question => q !== undefined);
-
-  const total = wrongQuestions.length;
-
-  const blurredByModule = modules
-    .map((mod) => ({
-      mod,
-      qs: wrongQuestions.filter((q) => q.module === mod.id),
-    }))
-    .filter((g) => g.qs.length > 0);
-
-  // ── State 1: no wrong answers yet ──────────────────────────────────────────
-  if (total === 0) {
-    const previewGroups = modules
-      .map((mod) => ({
-        mod,
-        qs: allQuestions.filter((q) => q.module === mod.id).slice(0, 2),
-      }))
-      .filter((g) => g.qs.length > 0)
-      .slice(0, 2);
-
-    return (
-      <AppShell wrongCount={0}>
-        <main className="min-h-dvh bg-stone-50 pb-40">
-          <div className="max-w-2xl mx-auto px-5 pt-6 pb-0">
-            <p className="font-mono text-xs font-medium text-orange mb-2">
-              Review
-            </p>
-            <h1 className="font-display text-2xl font-semibold tracking-tight text-stone-900 mb-2">
-              Fix your mistakes
-            </h1>
-            <p className="text-sm text-stone-600 leading-relaxed mb-5">
-              Answer questions in the modules — anything you get wrong lands here to fix.
-            </p>
-
-            {comingSoon ? (
-              <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-center mb-6">
-                <p className="text-white font-semibold text-sm leading-snug">
-                  Coming soon
-                </p>
-              </div>
-            ) : (
-              <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-between gap-3 mb-6">
-                <div>
-                  <p className="text-white font-semibold text-sm leading-snug">
-                    Your mistakes will appear here
-                  </p>
-                  <p className="font-mono text-xs text-white/65 mt-0.5">
-                    Fix these before your next ride
-                  </p>
-                </div>
-                <button
-                  onClick={() => openGate()}
-                  aria-label="Unlock Review"
-                  className="bg-white text-orange font-semibold text-sm rounded-lg py-1.5 px-3 cursor-pointer whitespace-nowrap hover:bg-orange-light transition-colors"
-                >
-                  Unlock{" "}
-                  <ArrowRight size={14} aria-hidden="true" className="inline" />
-                </button>
-              </div>
-            )}
-
-            <div className="flex flex-col gap-4">
-              {previewGroups.map(({ mod, qs }, groupIndex) => (
-                <div key={mod.id} style={{ opacity: groupIndex === 0 ? 1 : 0.7 }}>
-                  <div className="flex items-center justify-between mb-2">
-                    <h2 className="font-display font-semibold text-sm text-orange flex items-center gap-2">
-                      {mod.title}
-                    </h2>
-                    <span className="font-mono text-xs text-orange">
-                      {qs.length} to fix
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-2">
-                    {qs.map((q, cardIndex) => (
-                      <div
-                        key={q.id}
-                        aria-hidden="true"
-                        className="bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-start gap-3 blur-sm pointer-events-none select-none"
-                        style={{ opacity: cardIndex === 1 ? 0.6 : 1 }}
-                      >
-                        <X size={14} className="text-red shrink-0 mt-px" aria-hidden="true" />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm text-stone-900 font-medium leading-snug mb-1">
-                            {q.prompt.length > 82 ? q.prompt.slice(0, 82) + "…" : q.prompt}
-                          </p>
-                          <div className="flex items-center gap-1.5">
-                            <span className="font-mono text-xs text-stone-400">
-                              {q.skill}
-                            </span>
-                            <Badge variant={q.difficulty} label={q.difficulty} />
-                          </div>
-                        </div>
-                        <ChevronRight size={16} className="text-stone-400 shrink-0 mt-px" aria-hidden="true" />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <UnlockCard
-            feature="Review"
-            title="Unlock to fix your mistakes"
-            comingSoonTitle="Review is coming soon"
-            comingSoon={comingSoon}
-            onUnlock={() => openGate()}
-          />
-        </main>
-      </AppShell>
-    );
-  }
-
-  // ── State 2: has wrong answers ─────────────────────────────────────────────
-  return (
-    <AppShell wrongCount={0}>
-      <main className="min-h-dvh bg-stone-50 pb-40">
-        <div className="max-w-2xl mx-auto px-5 pt-6 pb-0">
-          <p className="font-mono text-xs font-medium text-orange mb-2">
-            Review
-          </p>
-          <h1 className="font-display text-2xl font-semibold tracking-tight text-stone-900 mb-2">
-            Fix your mistakes
-          </h1>
-          <p className="text-sm text-stone-600 leading-relaxed mb-5">
-            You have{" "}
-            <span className="font-semibold text-stone-900">
-              {total} question{total !== 1 ? "s" : ""}
-            </span>{" "}
-            waiting for review.{" "}
-            {comingSoon
-              ? "Review is coming soon - you'll be able to fix them shortly."
-              : "Go premium now to fix them before your next ride."}
-          </p>
-
-          {/* Orange banner */}
-          {comingSoon ? (
-            <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-center mb-6">
-              <p className="text-white font-semibold text-sm leading-snug">
-                Coming soon
-              </p>
-            </div>
-          ) : (
-            <div className="bg-orange rounded-xl px-4 py-4 flex items-center justify-between gap-3 mb-6">
-              <div>
-                <p className="text-white font-semibold text-sm leading-snug">
-                  {total} question{total !== 1 ? "s" : ""} waiting for you
-                </p>
-                <p className="font-mono text-xs text-white/65 mt-0.5">
-                  Fix these before your next ride
-                </p>
-              </div>
-              <button
-                onClick={() => openGate()}
-                aria-label="Unlock Review"
-                className="bg-white text-orange font-semibold text-sm rounded-lg py-1.5 px-3 cursor-pointer whitespace-nowrap hover:bg-orange-light transition-colors"
-              >
-                Unlock{" "}
-                <ArrowRight size={14} aria-hidden="true" className="inline" />
-              </button>
-            </div>
-          )}
-
-          {/* Blurred question groups */}
-          <div className="flex flex-col gap-4 relative">
-            {blurredByModule.map(({ mod, qs }, groupIndex) => {
-              const groupOpacity =
-                groupIndex === 0 ? 1 : groupIndex === 1 ? 0.7 : 0.45;
-
-              return (
-                <div key={mod.id} style={{ opacity: groupOpacity }}>
-                  {/* Module header - NOT blurred */}
-                  <div className="flex items-center justify-between mb-2">
-                    <h2 className="font-display font-semibold text-sm text-orange flex items-center gap-2">
-                      {mod.title}
-                    </h2>
-                    <span className="font-mono text-xs text-orange">
-                      {qs.length} to fix
-                    </span>
-                  </div>
-
-                  {/* Question cards - blurred */}
-                  <div className="flex flex-col gap-2">
-                    {qs.map((q, cardIndex) => {
-                      const cardOpacity =
-                        cardIndex >= 2
-                          ? Math.max(0.25, 1 - (cardIndex - 1) * 0.3)
-                          : 1;
-
-                      return (
-                        <div
-                          key={q.id}
-                          aria-hidden="true"
-                          className="bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-start gap-3 blur-sm pointer-events-none select-none"
-                          style={{ opacity: cardOpacity }}
-                        >
-                          <X
-                            size={14}
-                            className="text-red shrink-0 mt-px"
-                            aria-hidden="true"
-                          />
-                          <div className="flex-1 min-w-0">
-                            <p className="text-sm text-stone-900 font-medium leading-snug mb-1">
-                              {q.prompt.length > 82
-                                ? q.prompt.slice(0, 82) + "…"
-                                : q.prompt}
-                            </p>
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-mono text-xs text-stone-400">
-                                {q.skill}
-                              </span>
-                              <Badge
-                                variant={q.difficulty}
-                                label={q.difficulty}
-                              />
-                            </div>
-                          </div>
-                          <ChevronRight
-                            size={16}
-                            className="text-stone-400 shrink-0 mt-px"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        <UnlockCard
-          feature="Review"
-          title={`Unlock to fix ${total} mistake${total !== 1 ? "s" : ""}`}
-          comingSoonTitle="Review is coming soon"
-          comingSoon={comingSoon}
-          onUnlock={() => openGate()}
-        />
-      </main>
-    </AppShell>
-  );
+function plural(n: number, one: string, many: string) {
+  return `${n} ${n === 1 ? one : many}`;
 }
 
-// ─── Premium review screen (unchanged) ───────────────────────────────────────
+// Mistakes on paid questions, shown to free users as one quiet row. Only
+// reachable when someone answered paid questions without premium (another
+// device, a refund), since free users can't open paid questions otherwise.
+function LockedMistakes({ count }: { count: number }) {
+  const openGate = useUIStore((s) => s.openGate);
+  return (
+    <div className="border-t border-stone-200 pt-4 mt-2">
+      <p className="flex items-center gap-2 text-sm text-stone-900 mb-1">
+        <Lock size={16} className="text-stone-400" aria-hidden="true" />
+        {plural(count, "mistake", "mistakes")} in paid questions
+      </p>
+      {PREMIUM_ENABLED ? (
+        <>
+          <p className="text-sm text-stone-600 mb-3">{PRICE_TERMS}</p>
+          <Button variant="secondary" size="sm" onClick={() => openGate()}>
+            Unlock for {APP_PRICE}
+          </Button>
+        </>
+      ) : (
+        <p className="text-sm text-stone-600">
+          Review of paid questions is coming soon
+        </p>
+      )}
+    </div>
+  );
+}
 
 export default function ReviewPage() {
   const router = useRouter();
@@ -295,8 +58,13 @@ export default function ReviewPage() {
   const { allQuestions } = useQuestions();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [hasAnswered, setHasAnswered] = useState(false);
+  const topRef = useScrollToTopOn(activeId);
 
-  const queue = progress.getReviewQueue();
+  // Free users review mistakes on free questions; paid ones stay locked.
+  const allMistakes = progress.getReviewQueue();
+  const queue = isPremium ? allMistakes : allMistakes.filter(isFreeQuestion);
+  const lockedCount = allMistakes.length - queue.length;
+
   const hadItemsRef = useRef(queue.length > 0);
   const questionShownAt = useRef<number>(0);
 
@@ -316,18 +84,12 @@ export default function ReviewPage() {
     questionShownAt.current = Date.now();
   }, [activeId]);
 
-  if (!PREMIUM_ENABLED) {
-    return <FreeReviewScreen />;
-  }
   if (isAuthLoading) {
     return (
       <AppShell wrongCount={0}>
         <main className="min-h-dvh bg-stone-50" />
       </AppShell>
     );
-  }
-  if (!isPremium) {
-    return <FreeReviewScreen />;
   }
 
   // Look up from allQuestions (not queue) so the card stays mounted after a correct
@@ -346,6 +108,11 @@ export default function ReviewPage() {
       });
     }
     setActiveId(id);
+    setHasAnswered(false);
+  }
+
+  function backToList() {
+    setActiveId(null);
     setHasAnswered(false);
   }
 
@@ -368,47 +135,35 @@ export default function ReviewPage() {
       <AppShell wrongCount={0}>
         <main className="min-h-dvh bg-stone-50">
           <div className="max-w-2xl mx-auto px-5 py-10 lg:py-16">
-            <div className="bg-green-light border border-green-mid rounded-2xl p-8 sm:p-10 text-center animate-fade-up">
+            <div className="text-center animate-fade-up">
               <div className="flex justify-center mb-4">
-                <span className="size-16 rounded-full bg-green-mid/60 flex items-center justify-center">
-                  <Check
-                    size={34}
-                    className="text-green-dark"
-                    aria-hidden="true"
-                  />
+                <span className="size-12 rounded-full bg-green-light flex items-center justify-center">
+                  <Check size={24} className="text-green-dark" aria-hidden="true" />
                 </span>
               </div>
               <h1 className="font-display font-semibold text-2xl text-stone-900 tracking-tight mb-2">
-                All cleared
+                {progress.getTotalSeen() > 0 ? "All cleared" : "Nothing to review yet"}
               </h1>
               <p className="text-stone-600 text-sm leading-relaxed max-w-sm mx-auto mb-6">
-                No mistakes to fix right now. Answer more questions in the
-                modules - anything you miss lands here.
+                Any question you get wrong in the modules lands here, so you can
+                try it again until it sticks.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={() => router.push("/learn")}
-                >
-                  Back to practice <ArrowRight size={16} aria-hidden="true" />
+                <Button variant="primary" size="lg" onClick={() => router.push("/learn")}>
+                  Back to practice
                 </Button>
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  onClick={() => router.push("/test")}
-                >
+                <Button variant="secondary" size="lg" onClick={() => router.push("/test")}>
                   Take the test
                 </Button>
               </div>
             </div>
+            {lockedCount > 0 && <LockedMistakes count={lockedCount} />}
           </div>
         </main>
       </AppShell>
     );
   }
 
-  // Group by module
   const byModule = modules
     .map((mod) => ({
       mod,
@@ -416,84 +171,61 @@ export default function ReviewPage() {
     }))
     .filter((g) => g.questions.length > 0);
 
+  const nextInModule = activeQ
+    ? (queue.find((q) => q.module === activeQ.module && q.id !== activeQ.id) ?? null)
+    : null;
+
   return (
     <AppShell wrongCount={queue.length}>
       <main className="min-h-dvh bg-stone-50">
-        <div className="max-w-2xl mx-auto px-5 py-6 lg:py-10">
+        {/* Clears the 56px nav when opening a question scrolls here */}
+        <div ref={topRef} className="max-w-2xl mx-auto px-5 py-6 lg:py-10 scroll-mt-20">
           {activeQ ? (
             <div>
               <button
-                onClick={() => {
-                  setActiveId(null);
-                  setHasAnswered(false);
-                }}
+                onClick={backToList}
                 className="text-sm text-stone-400 hover:text-stone-900 mb-4 focus-visible:outline-none cursor-pointer py-2 -my-2 inline-flex items-center gap-1"
               >
-                <ArrowLeft size={14} aria-hidden="true" /> Back to list
+                <ArrowLeft size={16} aria-hidden="true" /> Back to list
               </button>
               <QuestionCard
                 key={activeQ.id}
                 question={activeQ}
-                onAnswer={(_optionId, correct) =>
-                  handleAnswer(activeQ, correct)
-                }
+                onAnswer={(_optionId, correct) => handleAnswer(activeQ, correct)}
                 answered={false}
                 selectedId={null}
                 hideCorrect={false}
               />
-              {hasAnswered &&
-                (() => {
-                  const nextInModule =
-                    queue.find(
-                      (q) => q.module === activeQ.module && q.id !== activeQ.id,
-                    ) ?? null;
-                  return (
-                    <div className="mt-4 flex flex-col gap-3">
-                      {nextInModule && (
-                        <Button
-                          variant="primary"
-                          size="lg"
-                          full
-                          onClick={() =>
-                            openQuestion(
-                              nextInModule.id,
-                              queue.indexOf(nextInModule),
-                            )
-                          }
-                        >
-                          Next question{" "}
-                          <ArrowRight size={16} aria-hidden="true" />
-                        </Button>
-                      )}
-                      <Button
-                        variant="secondary"
-                        size="lg"
-                        full
-                        onClick={() => {
-                          setActiveId(null);
-                          setHasAnswered(false);
-                        }}
-                      >
-                        Back to review
-                      </Button>
-                    </div>
-                  );
-                })()}
+              {hasAnswered && (
+                <div className="mt-4 flex flex-col gap-3">
+                  {nextInModule && (
+                    <Button
+                      variant="primary"
+                      size="lg"
+                      full
+                      onClick={() => openQuestion(nextInModule.id, queue.indexOf(nextInModule))}
+                    >
+                      Next question
+                    </Button>
+                  )}
+                  <Button variant="secondary" size="lg" full onClick={backToList}>
+                    Back to review
+                  </Button>
+                </div>
+              )}
             </div>
           ) : (
             <>
-              {/* Header band */}
               <PageBanner
                 title="Review"
-                subtitle="Fix your mistakes - answer one right and it leaves the list."
+                subtitle="Answer a question right and it leaves the list."
                 right={
-                  <span className="font-mono text-xs text-red-dark">
-                    {queue.length} to fix
+                  <span className="font-mono text-xs text-red-dark tabular-nums">
+                    {plural(queue.length, "mistake", "mistakes")} to fix
                   </span>
                 }
               />
 
-              {/* Grouped by module */}
               {byModule.map(({ mod, questions }, gi) => (
                 <div
                   key={mod.id}
@@ -501,11 +233,10 @@ export default function ReviewPage() {
                   style={{ animationDelay: `${gi * 80}ms` }}
                 >
                   <div className="flex items-center gap-3 mb-3">
-                    <ModuleIcon icon={mod.icon} size="sm" />
                     <h2 className="font-display font-semibold text-sm text-stone-900">
                       {mod.title}
                     </h2>
-                    <span className="ml-auto font-mono text-xs text-red-dark">
+                    <span className="ml-auto font-mono text-xs text-red-dark tabular-nums">
                       {questions.length} to fix
                     </span>
                   </div>
@@ -515,7 +246,7 @@ export default function ReviewPage() {
                         key={q.id}
                         onClick={() => openQuestion(q.id, queue.indexOf(q))}
                         className={[
-                          "group w-full text-left bg-white border border-stone-200 rounded-xl px-4 py-3 flex items-start gap-3 cursor-pointer",
+                          "group w-full text-left bg-white border border-stone-200 rounded-lg px-4 py-3 flex items-start gap-3 cursor-pointer",
                           "hover:border-stone-400 transition-colors duration-200",
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
                         ].join(" ")}
@@ -528,13 +259,8 @@ export default function ReviewPage() {
                             {q.prompt}
                           </span>
                           <span className="flex items-center gap-2 mt-2 flex-wrap">
-                            <span className="font-mono text-xs text-stone-400">
-                              {q.skill}
-                            </span>
-                            <Badge
-                              variant={q.difficulty}
-                              label={q.difficulty}
-                            />
+                            <span className="font-mono text-xs text-stone-400">{q.skill}</span>
+                            <Badge variant={q.difficulty} label={q.difficulty} />
                           </span>
                         </span>
                         <ChevronRight
@@ -547,6 +273,8 @@ export default function ReviewPage() {
                   </div>
                 </div>
               ))}
+
+              {lockedCount > 0 && <LockedMistakes count={lockedCount} />}
             </>
           )}
         </div>

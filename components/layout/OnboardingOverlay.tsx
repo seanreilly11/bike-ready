@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Bike, ArrowRight, ArrowLeft } from "lucide-react";
 import type { ModuleId, RiderProfile, RidingTimeline } from "@/types";
+import { FREE_PER_MODULE } from "@/types";
 import Button from "@/components/ui/Button";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useModalFocus } from "@/hooks/useModalFocus";
@@ -69,7 +70,7 @@ export default function OnboardingOverlay({
 
   const pillClass = (selected: boolean) =>
     [
-      "w-full text-left rounded-xl border px-4 py-3 text-sm font-display transition-colors",
+      "w-full text-left rounded-lg border px-4 py-3 text-sm font-display transition-colors",
       "min-h-[44px] cursor-pointer",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
       selected
@@ -93,7 +94,7 @@ export default function OnboardingOverlay({
         aria-modal="true"
         aria-labelledby="onboarding-title"
         onKeyDown={trapFocus}
-        className="relative bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 pb-8 animate-fade-up focus-visible:outline-none"
+        className="relative bg-white rounded-lg shadow-xl w-full max-w-sm p-6 pb-8 animate-fade-up focus-visible:outline-none"
       >
         {/* Progress dots */}
         <div className="flex justify-center gap-1.5 mb-5" aria-hidden="true">
@@ -183,7 +184,7 @@ export default function OnboardingOverlay({
 
         {step === 3 && (
           <div className="text-center mb-6">
-            <p className="font-mono text-xs text-orange mb-2">
+            <p className="font-mono text-xs text-stone-400 mb-2">
               Your plan
             </p>
             <h2
@@ -195,7 +196,7 @@ export default function OnboardingOverlay({
             <p className="text-stone-600 text-sm">
               {targetModule?.alwaysFree
                 ? "The essentials, all free. No account needed."
-                : "3 free questions, no account needed."}
+                : `${FREE_PER_MODULE} free questions here, no account needed.`}
             </p>
           </div>
         )}

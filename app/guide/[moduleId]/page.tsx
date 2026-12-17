@@ -116,7 +116,7 @@ export default async function ModuleGuidePage({
         <section className="mt-12 pt-8 border-t border-stone-200 animate-fade-up">
           <Link
             href={`/learn/${guide.moduleId}`}
-            className="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl"
+            className="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg"
           >
             <Card hover>
               <span className="text-xs text-stone-400">Ready to practise?</span>
@@ -137,7 +137,7 @@ export default async function ModuleGuidePage({
           {prev ? (
             <Link
               href={`/guide/${prev.moduleId}`}
-              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl"
+              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg"
             >
               <Card hover>
                 <span className="text-xs text-stone-400 flex items-center gap-1">
@@ -155,7 +155,7 @@ export default async function ModuleGuidePage({
           {next ? (
             <Link
               href={`/guide/${next.moduleId}`}
-              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl"
+              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg"
             >
               <Card hover className="text-right">
                 <span className="text-xs text-stone-400 flex items-center gap-1 justify-end">

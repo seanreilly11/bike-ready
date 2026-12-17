@@ -7,7 +7,7 @@ export default function LearnLoading() {
       <div className="h-4 w-64 bg-stone-100 rounded mb-8" />
       <div className="space-y-3">
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="border border-stone-200 rounded-xl p-4">
+          <div key={i} className="border border-stone-200 rounded-lg p-4">
             <div className="h-5 w-32 bg-stone-200 rounded mb-3" />
             <div className="h-4 w-full bg-stone-100 rounded mb-3" />
             <div className="flex gap-1.5">

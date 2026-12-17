@@ -10,41 +10,41 @@ const SignImage = ({ src, alt }: { src: StaticImageData; alt: string }) => (
 const BothDirectionsSign = () => (
   <SignImage
     src={SIGN_IMAGES.both_directions}
-    alt="Two-way cyclists and mopeds sign"
+    alt="White sign: a bicycle and a moped above two arrows pointing towards each other"
   />
 );
 const FietsstraatSign = () => (
-  <SignImage src={SIGN_IMAGES.fietsstraat} alt="Fietsstraat sign" />
+  <SignImage src={SIGN_IMAGES.fietsstraat} alt="Blue sign reading &quot;fietsstraat&quot; and &quot;auto te gast&quot;, a cyclist in front of a red car" />
 );
 const LetOpSign = () => (
-  <SignImage src={SIGN_IMAGES.let_op} alt="Let op warning sign" />
+  <SignImage src={SIGN_IMAGES.let_op} alt="Blue sign reading &quot;LET OP&quot;: a right-turn arrow, a crossing and a red exclamation mark" />
 );
 const MandatoryCycleSign = () => (
-  <SignImage src={SIGN_IMAGES.mandatory_cycle} alt="Mandatory cycle path (G11)" />
+  <SignImage src={SIGN_IMAGES.mandatory_cycle} alt="Round blue sign with a white bicycle" />
 );
 const MotorizedOnlySign = () => (
-  <SignImage src={SIGN_IMAGES.motorized_only} alt="Motorized vehicles only sign" />
+  <SignImage src={SIGN_IMAGES.motorized_only} alt="Square blue sign with a white car" />
 );
 const NoCyclingSign = () => (
-  <SignImage src={SIGN_IMAGES.no_cycling} alt="No cycling sign" />
+  <SignImage src={SIGN_IMAGES.no_cycling} alt="Round white sign with a red border and a black bicycle" />
 );
 const NoParkingSign = () => (
-  <SignImage src={SIGN_IMAGES.no_parking} alt="No parking sign" />
+  <SignImage src={SIGN_IMAGES.no_parking} alt="Round blue sign with a red border and red diagonal line, over a bicycle and a moped" />
 );
 const PriorityEndsSign = () => (
-  <SignImage src={SIGN_IMAGES.priority_end} alt="Priority ends sign" />
+  <SignImage src={SIGN_IMAGES.priority_end} alt="Yellow diamond sign with a white border, crossed by black diagonal lines" />
 );
 const PriorityRoadSign = () => (
-  <SignImage src={SIGN_IMAGES.priority_road} alt="Priority road sign" />
+  <SignImage src={SIGN_IMAGES.priority_road} alt="Yellow diamond sign with a white border" />
 );
 const UitgezonderdEntrySign = () => (
   <SignImage
     src={SIGN_IMAGES.uitgezonderd_entry}
-    alt="No entry except cyclists sign"
+    alt="Round red sign with a white bar, above a plate reading &quot;uitgezonderd&quot; with a bicycle and a moped"
   />
 );
 const UitgezonderdSign = () => (
-  <SignImage src={SIGN_IMAGES.uitgezonderd} alt="Cyclists excepted sign" />
+  <SignImage src={SIGN_IMAGES.uitgezonderd} alt="White plate reading &quot;uitgezonderd&quot; with a bicycle" />
 );
 
 // ---------------------------------------------------------------------------

@@ -4,8 +4,7 @@ import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import type { Module, ModuleId } from "@/types";
 import Button from "@/components/ui/Button";
-import ModuleIcon from "@/components/ui/ModuleIcon";
-import { APP_PRICE, TRUST_LINE, RED_LIGHT_FINE } from "@/data/constants";
+import { APP_PRICE, TRUST_LINE, PRICE_TERMS, FINE_ANCHOR } from "@/data/constants";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useModalFocus } from "@/hooks/useModalFocus";
 
@@ -20,7 +19,7 @@ interface GateModalProps {
 
 const features = [
   "All questions in every module",
-  "Shrinking Review queue",
+  "Review for every mistake, not just free questions",
   "Final Test with results breakdown",
   "Module completion badges",
   "Progress saved across devices",
@@ -57,7 +56,7 @@ export default function GateModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="gate-modal-title"
-        className="relative bg-white rounded-t-3xl sm:rounded-2xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 pb-8 animate-fade-up focus-visible:outline-none"
+        className="relative bg-white rounded-t-lg sm:rounded-lg shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 pb-8 animate-fade-up focus-visible:outline-none"
       >
         {/* Trust line */}
         <div className="flex justify-center mb-4">
@@ -89,9 +88,8 @@ export default function GateModal({
 
         {/* Next module nudge */}
         {nextModule && (
-          <div className="bg-stone-100 border border-stone-200 rounded-xl p-4 mb-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <ModuleIcon icon={nextModule.icon} size="sm" />
+          <div className="bg-stone-100 border border-stone-200 rounded-lg p-4 mb-4 flex items-center justify-between gap-3">
+            <div className="min-w-0">
               <div>
                 <p className="font-mono text-xs text-stone-400 mb-0.5">
                   Or try next
@@ -113,9 +111,9 @@ export default function GateModal({
         <Button variant="primary" size="lg" full onClick={() => { track('upgrade_cta_clicked', { source: 'gate_modal' }); onUnlock(); }}>
           Unlock for {APP_PRICE}
         </Button>
-        <p className="text-center text-xs text-stone-400 mt-2">
-          Less than a red-light fine ({RED_LIGHT_FINE}). Pay once, no
-          subscription.
+        <p className="text-center text-sm text-stone-600 mt-3">{PRICE_TERMS}</p>
+        <p className="text-center text-xs text-stone-400 mt-1">
+          {FINE_ANCHOR}
         </p>
         {/* Qualifies the "forever" claim above: access has no time limit, but it
             cannot outlast the service itself. Unqualified lifetime claims are a

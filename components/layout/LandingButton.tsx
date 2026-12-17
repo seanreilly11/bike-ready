@@ -2,7 +2,6 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { ArrowRight } from 'lucide-react'
 import Button from '@/components/ui/Button'
 import OnboardingOverlay from '@/components/layout/OnboardingOverlay'
 import { useAnalytics } from '@/hooks/useAnalytics'
@@ -49,7 +48,7 @@ export default function LandingButton({
         onClick={handleStart}
         className={className}
       >
-        {label} <ArrowRight size={16} aria-hidden="true" />
+        {label}
       </Button>
       {showOnboarding && (
         <OnboardingOverlay

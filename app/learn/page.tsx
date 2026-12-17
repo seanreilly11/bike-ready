@@ -19,13 +19,13 @@ import ModuleCard from "@/components/modules/ModuleCard";
 import BadgeGrid from "@/components/badges/BadgeGrid";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
-import ModuleIcon from "@/components/ui/ModuleIcon";
 import PageBanner from "@/components/layout/PageBanner";
 import modules from "@/data/modules";
 import badges from "@/data/badges";
-import { APP_PRICE, RED_LIGHT_FINE } from "@/data/constants";
+import { APP_PRICE, PRICE_TERMS, FINE_ANCHOR } from "@/data/constants";
 import { isMastered } from "@/lib/utils/progress";
 import verifyPremium from "@/lib/mutations/verifyPremium";
+import { isReturnBannerDismissed } from "@/lib/localFlags";
 import { useUIStore } from "@/stores/uiStore";
 
 function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
@@ -49,15 +49,13 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
       <div className="min-h-dvh bg-stone-900">
         {/* Dark hero */}
         <div className="px-5 pt-12 pb-10 max-w-2xl mx-auto text-center">
-          <p className="font-mono text-xs text-stone-400 mb-3">
-            You&apos;re {pct}% of the way there
-          </p>
           <h1 className="font-display font-semibold text-3xl text-white tracking-tight mb-3">
             Don&apos;t leave it unfinished
           </h1>
           <p className="text-stone-400 text-sm mb-6">
-            You&apos;ve seen all {gatedModules.length} previews. The full
-            course has {totalAll} questions.
+            You&apos;re {pct}% of the way there. You&apos;ve seen all{" "}
+            {gatedModules.length} previews; the full course has {totalAll}{" "}
+            questions.
           </p>
           <div className="mb-6">
             <ProgressBar value={pct} color="orange" height={6} />
@@ -74,8 +72,7 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
             Unlock full course - {APP_PRICE}
           </Button>
           <p className="text-stone-400 text-xs mt-2">
-            Less than a red-light fine ({RED_LIGHT_FINE}). One-time, no
-            subscription.
+            {PRICE_TERMS}. {FINE_ANCHOR}.
           </p>
         </div>
 
@@ -87,10 +84,12 @@ function PreviewCompleteScreen({ onUnlock }: { onUnlock: () => void }) {
               return (
                 <div
                   key={mod.id}
-                  className="bg-white/5 border border-white/10 rounded-xl p-4 opacity-80"
+                  className="bg-white/5 border border-white/10 rounded-lg p-4 opacity-80"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <ModuleIcon icon={mod.icon} size="sm" />
+                    <span className="font-mono text-xs text-orange tabular-nums">
+                      {String(modules.indexOf(mod) + 1).padStart(2, "0")}
+                    </span>
                     <p className="font-display font-semibold text-white text-sm">
                       {mod.title}
                     </p>
@@ -283,6 +282,7 @@ export default function LearnIndexPage() {
       {!isAuthLoading &&
         !user &&
         showReturnBanner &&
+        !isReturnBannerDismissed() &&
         progress.getTotalSeen() >= RETURN_BANNER_MIN && (
           <ReturnBanner
             onDismiss={dismissReturnBanner}
@@ -311,6 +311,7 @@ export default function LearnIndexPage() {
             >
               <ModuleCard
                 module={mod}
+                number={i + 1}
                 onClick={() => router.push(`/learn/${mod.id}`)}
               />
             </div>

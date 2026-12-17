@@ -26,7 +26,7 @@ export default function FeedbackPanel({ feedback, correct, question }: FeedbackP
   return (
     <div
       className={[
-        'rounded-xl border p-4 mt-4 animate-fade-up',
+        'rounded-lg border p-4 mt-4 animate-fade-up',
         correct
           ? 'bg-green-light border-green-mid'
           : 'bg-red-light border-red-mid',

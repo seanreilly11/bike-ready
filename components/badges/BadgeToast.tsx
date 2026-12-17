@@ -35,7 +35,7 @@ export default function BadgeToast({ badge, mastered, onDismiss }: BadgeToastPro
         'fixed bottom-6 right-6 sm:bottom-6 sm:right-6',
         'left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0',
         'w-[calc(100vw-3rem)] sm:w-auto sm:max-w-xs',
-        'bg-yellow-light border border-yellow rounded-2xl shadow-xl px-4 py-3',
+        'bg-yellow-light border border-yellow rounded-lg shadow-xl px-4 py-3',
         'flex items-center gap-3 animate-pop',
         'z-50',
       ].join(' ')}

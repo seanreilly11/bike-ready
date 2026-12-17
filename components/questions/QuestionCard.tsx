@@ -74,7 +74,7 @@ export default function QuestionCard({
       </div>
 
       {/* Prompt card */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4 mb-3">
+      <div className="bg-white border border-stone-200 rounded-lg p-4 mb-3">
         {question.sign && <SignDisplay signId={question.sign} />}
         <p className="font-display text-base text-stone-900 leading-relaxed">
           {question.prompt}

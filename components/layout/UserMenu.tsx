@@ -74,7 +74,7 @@ export default function UserMenu({ user, isPremium, onUnlock, onSignOut }: UserM
 
       {/* Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-stone-200 rounded-xl shadow-lg z-50">
+        <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-stone-200 rounded-lg shadow-lg z-50">
           {/* Email */}
           <div className="px-3 py-2.5">
             <p className="text-xs text-stone-400 truncate">{user.email}</p>
@@ -113,7 +113,7 @@ export default function UserMenu({ user, isPremium, onUnlock, onSignOut }: UserM
           <button
             onClick={handleSignOut}
             disabled={signingOut}
-            className="w-full text-left px-3 py-2 text-sm text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-b-xl transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full text-left px-3 py-2 text-sm text-stone-600 hover:text-stone-900 hover:bg-stone-50 rounded-b-lg transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {signingOut ? "Signing out…" : "Sign out"}
           </button>

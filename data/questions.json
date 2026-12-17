@@ -76,9 +76,9 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "There is no Dutch law banning headphones or earbuds while cycling - wearing both is legal. But you are still responsible for cycling safely: if not hearing traffic causes a dangerous situation, you can be fined for that. Police strongly advise keeping one ear free.",
+      "body": "There is no Dutch law banning headphones or earbuds while cycling - wearing both is legal. What is banned is holding a phone while you ride (€170 fine in 2026). You are still responsible for riding safely, so keep the volume low or use one earbud so you can hear traffic.",
       "rule": "No RVV 1990 article prohibits headphones. The phone ban (Art. 61a) covers holding a device, not listening through earbuds.",
-      "tip": "Legal, but risky - leave one ear open so you can hear bells and sirens."
+      "tip": "Legal, but keep the volume low or use one earbud so you can hear bells and sirens."
     },
     "status": "active"
   },

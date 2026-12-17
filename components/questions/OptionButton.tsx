@@ -40,7 +40,7 @@ export default function OptionButton({ option, state, onClick, disabled }: Optio
       aria-disabled={disabled}
       onAnimationEnd={() => setBurst(null)}
       className={[
-        'w-full flex items-center gap-3 rounded-xl border px-4 py-3 min-h-[44px]',
+        'w-full flex items-center gap-3 rounded-lg border px-4 py-3 min-h-[44px]',
         'text-left font-display text-base leading-relaxed',
         'transition duration-150',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2',
