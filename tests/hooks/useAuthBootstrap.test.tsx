@@ -49,8 +49,12 @@ vi.mock("@/lib/supabase", () => ({
   }),
 }));
 
+// setPremium is a no-op with the flag off; premium tests need it on.
+vi.mock("@/lib/config", () => ({ PREMIUM_ENABLED: true }));
+
 import { useAuthBootstrap } from "@/hooks/useAuthBootstrap";
 import { useAuth } from "@/hooks/useAuth";
+import { useAppStore } from "@/stores/appStore";
 
 const session = {
   user: { id: "user-1", email: "rider@example.com" },
@@ -103,6 +107,64 @@ describe("useAuthBootstrap", () => {
     expect(profileFetches).toBe(1);
 
     releaseDataCalls();
+  });
+
+  // The repeat event used to clear authLoading while the first sync was still
+  // awaiting the profile, so a hard refresh showed "Sign in" for a beat.
+  it("never reports signed-out while a restored session is still syncing", async () => {
+    useAppStore.setState({ user: null, authLoading: true });
+    renderHook(() => useAuthBootstrap());
+    await waitFor(() => expect(capturedCallback).not.toBeNull());
+
+    capturedCallback!("INITIAL_SESSION", session);
+    capturedCallback!("SIGNED_IN", session);
+    await flush();
+
+    const { user, authLoading } = useAppStore.getState();
+    expect(user?.id).toBe("user-1");
+    expect(authLoading).toBe(true);
+
+    releaseDataCalls();
+    await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
+  });
+
+  // Screens gate on authLoading. It used to wait for the whole progress and
+  // badge sync, uploads included, so sign-in sat on a spinner for seconds.
+  it("starts the data sync alongside the profile and doesn't wait for it", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(() => new Promise<Response>(() => {}));
+    useAppStore.setState({ user: null, authLoading: true });
+    renderHook(() => useAuthBootstrap());
+    await waitFor(() => expect(capturedCallback).not.toBeNull());
+
+    capturedCallback!("SIGNED_IN", session);
+    await flush();
+
+    // Progress and badges are requested before the profile has resolved.
+    const urls = fetchSpy.mock.calls.map(([url]) => String(url));
+    expect(urls).toContain("/api/progress");
+    expect(urls).toContain("/api/badges");
+
+    releaseDataCalls();
+    await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
+    fetchSpy.mockRestore();
+  });
+
+  // Post-checkout reload: /api/premium/verify grants while the profile read is
+  // in flight, and that read's stale `false` used to undo the grant.
+  it("doesn't let a stale profile read revoke premium granted meanwhile", async () => {
+    useAppStore.setState({ user: null, isPremium: false, authLoading: true });
+    renderHook(() => useAuthBootstrap());
+    await waitFor(() => expect(capturedCallback).not.toBeNull());
+
+    capturedCallback!("SIGNED_IN", session);
+    await flush();
+    useAppStore.getState().setPremium(true); // verify lands first
+
+    releaseDataCalls(); // profile read resolves is_premium: false
+    await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
+    expect(useAppStore.getState().isPremium).toBe(true);
   });
 
   // Nine components call useAuth() - one only wants isPremium. Each extra

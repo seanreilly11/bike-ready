@@ -33,6 +33,7 @@ vi.mock("@/hooks/useAuth", () => ({
     sendMagicLink: vi.fn(),
     signOut: vi.fn(),
     refreshPremiumStatus: vi.fn(),
+    confirmPurchase: () => verifyPremium(),
   }),
 }));
 const unlock = vi.fn();

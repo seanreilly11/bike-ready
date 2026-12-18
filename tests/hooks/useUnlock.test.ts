@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook } from "@testing-library/react";
 import { useUIStore } from "@/stores/uiStore";
 
-const { getUser, track, refreshPremiumStatus, logError, startCheckoutAction, openAuth, checkoutOpen } =
+const { getUser, track, refreshPremiumStatus, logError, startCheckoutAction, openAuth, checkoutOpen, auth } =
   vi.hoisted(() => ({
     getUser: vi.fn(),
     track: vi.fn(),
@@ -11,10 +11,11 @@ const { getUser, track, refreshPremiumStatus, logError, startCheckoutAction, ope
     startCheckoutAction: vi.fn(),
     openAuth: vi.fn(),
     checkoutOpen: vi.fn(),
+    auth: { user: null as { id: string } | null },
   }));
 
 vi.mock("@/lib/supabase", () => ({ createClient: () => ({ auth: { getUser } }) }));
-vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ refreshPremiumStatus }) }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: auth.user, refreshPremiumStatus }) }));
 vi.mock("@/hooks/useAnalytics", () => ({ useAnalytics: () => ({ track }) }));
 vi.mock("@/hooks/usePaddle", () => ({ usePaddle: () => ({ Checkout: { open: checkoutOpen } }) }));
 vi.mock("@/lib/actions/billing", () => ({ startCheckoutAction }));
@@ -31,7 +32,8 @@ describe("useUnlock", () => {
     startCheckoutAction.mockReset();
     openAuth.mockReset();
     checkoutOpen.mockReset();
-    useUIStore.setState({ checkoutError: null, openAuth });
+    auth.user = null;
+    useUIStore.setState({ checkoutError: null, checkoutPending: false, openAuth });
   });
 
   it("opens the auth modal when there is no user", async () => {
@@ -74,5 +76,28 @@ describe("useUnlock", () => {
     await result.current();
     expect(useUIStore.getState().checkoutError).toMatch(/checkout/i);
     expect(logError).toHaveBeenCalled();
+    expect(useUIStore.getState().checkoutPending).toBe(false);
+  });
+
+  it("skips the Supabase round trip when the store already has the user", async () => {
+    auth.user = { id: "u1" };
+    startCheckoutAction.mockResolvedValue({ customerId: "ctm_1", priceId: "pri_1" });
+    const { result } = renderHook(() => useUnlock());
+    await result.current();
+    expect(getUser).not.toHaveBeenCalled();
+    expect(checkoutOpen).toHaveBeenCalled();
+  });
+
+  it("shows the pending state while the checkout is being prepared", async () => {
+    auth.user = { id: "u1" };
+    let resolveIntent: (v: { customerId: string; priceId: string }) => void = () => {};
+    startCheckoutAction.mockReturnValue(new Promise((r) => { resolveIntent = r; }));
+    const { result } = renderHook(() => useUnlock());
+    const done = result.current();
+    await Promise.resolve();
+    expect(useUIStore.getState().checkoutPending).toBe(true);
+    resolveIntent({ customerId: "ctm_1", priceId: "pri_1" });
+    await done;
+    expect(checkoutOpen).toHaveBeenCalled();
   });
 });

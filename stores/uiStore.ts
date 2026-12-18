@@ -21,6 +21,9 @@ interface UIState {
   ridingTimeline: RidingTimeline | null
   showReturnBanner: boolean
   checkoutError: string | null
+  // True from the unlock click until Paddle's overlay reports it has loaded,
+  // so the wait for the server action + iframe has visible feedback.
+  checkoutPending: boolean
 
   openGate: (moduleId?: ModuleId) => void
   closeGate: () => void
@@ -32,6 +35,7 @@ interface UIState {
   completeOnboarding: (choices?: { profile: RiderProfile; timeline: RidingTimeline }) => void
   dismissReturnBanner: () => void
   setCheckoutError: (message: string | null) => void
+  setCheckoutPending: (pending: boolean) => void
 }
 
 export const useUIStore = create<UIState>()((set) => ({
@@ -46,6 +50,7 @@ export const useUIStore = create<UIState>()((set) => ({
   ridingTimeline: null,
   showReturnBanner: true,
   checkoutError: null,
+  checkoutPending: false,
 
   openGate: (moduleId) => set({ showGate: true, gateModuleId: moduleId ?? null }),
   closeGate: () => set({ showGate: false, gateModuleId: null }),
@@ -73,4 +78,5 @@ export const useUIStore = create<UIState>()((set) => ({
     set({ showReturnBanner: false })
   },
   setCheckoutError: (message) => set({ checkoutError: message }),
+  setCheckoutPending: (pending) => set({ checkoutPending: pending }),
 }))

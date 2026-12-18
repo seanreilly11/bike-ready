@@ -31,6 +31,7 @@ export default function AppShell({
   const closeGate = useUIStore((s) => s.closeGate);
   const checkoutError = useUIStore((s) => s.checkoutError);
   const setCheckoutError = useUIStore((s) => s.setCheckoutError);
+  const checkoutPending = useUIStore((s) => s.checkoutPending);
   const handleUnlock = useUnlock(closeGate);
 
   const gateModuleIndex = modules.findIndex((m) => m.id === gateModuleId);
@@ -50,6 +51,14 @@ export default function AppShell({
         wrongCount={wrongCount}
         logoOnly={logoOnly}
       />
+      {checkoutPending && !checkoutError && (
+        <div
+          role="status"
+          className="bg-stone-100 border-b border-stone-200 text-stone-600 px-5 py-3 text-sm font-display font-medium animate-fade-up"
+        >
+          Opening secure checkout…
+        </div>
+      )}
       {checkoutError && (
         <div className="bg-red-light border-b border-red text-red-dark px-5 py-3 flex items-center justify-between gap-3 animate-fade-up">
           <span className="text-sm font-display font-medium">

@@ -41,6 +41,11 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Stops `next dev` writing its generic agent rules into AGENTS.md. CLAUDE.md
+  // is the project's agent instructions and points at the bundled Next docs.
+  // experimental.agentUpgrade stays on (it carries security-patch reminders);
+  // the file it still writes is gitignored.
+  agentRules: false,
   async headers() {
     return [
       {

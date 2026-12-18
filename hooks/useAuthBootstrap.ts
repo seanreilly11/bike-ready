@@ -19,9 +19,9 @@ import type { LocalProgress } from "@/types";
 const LEGACY_STORAGE_KEY = "progress";
 const SIGNUP_TRACKED_KEY = "signup_tracked";
 
-// Two-way sync with Supabase: upload local answers the server doesn't have
-// (progress made before this sign-in), then hydrate the store with the server
-// rows. hydrateProgress merges, so neither side's answers are lost.
+// Two-way sync with Supabase: hydrate the store with the server rows, then
+// upload local answers the server doesn't have (progress made before this
+// sign-in). hydrateProgress merges, so neither side's answers are lost.
 // Returns how many local answers were uploaded.
 async function syncProgressWithServer(): Promise<number> {
   const data = await fetchProgress();
@@ -32,6 +32,9 @@ async function syncProgressWithServer(): Promise<number> {
   }
   const local = useAppStore.getState().progress;
   const uploads = progressToUpload(local, server);
+  // Hydrate first: the server rows are what the user is waiting to see, and
+  // the uploads only send answers the store already has.
+  useAppStore.getState().hydrateProgress(server);
   if (uploads.length > 0) {
     // Best-effort: a failed upload keeps its answer in the local store and is
     // retried on the next sync.
@@ -41,7 +44,6 @@ async function syncProgressWithServer(): Promise<number> {
       ),
     );
   }
-  useAppStore.getState().hydrateProgress(server);
   return uploads.length;
 }
 
@@ -117,15 +119,67 @@ export function useAuthBootstrap(): void {
     let mounted = true;
     const setAuthLoading = useAppStore.getState().setAuthLoading;
 
-    // Post-sign-in work. Runs under try/finally: this resolving is what clears
-    // authLoading, and every screen gates on that. Any throw in here (blocked
-    // localStorage in private browsing, a failed upload) would otherwise leave
-    // the whole app stuck on its loading state.
-    const handleSignedIn = async (sessionUser: User) => {
+    // Data sync: legacy migration, then progress and badges in parallel.
+    // Never blocks authLoading - the store already holds local progress, and
+    // server rows merge in when they land. Each step is best-effort.
+    const syncAccountData = async () => {
       try {
-        const premium = await fetchProfile(sessionUser.id);
-        useAppStore.getState().setUser(sessionUser);
-        if (premium !== null) useAppStore.getState().setPremium(premium);
+        // Migrate legacy localStorage progress to Supabase. allSettled, not
+        // all: one failed upload must not skip the sync below. The legacy key
+        // is cleared only when every row landed, so a partial failure is
+        // retried on the next sign-in rather than silently dropped.
+        const legacy = loadLegacyProgress();
+        const legacyEntries = Object.entries(legacy);
+        if (legacyEntries.length > 0) {
+          const results = await Promise.allSettled(
+            legacyEntries.map(([questionId, { correct }]) =>
+              updateProgress(questionId, correct),
+            ),
+          );
+          const uploaded = results.filter(
+            (r) => r.status === "fulfilled",
+          ).length;
+          if (uploaded === legacyEntries.length) {
+            try {
+              localStorage.removeItem(LEGACY_STORAGE_KEY);
+            } catch {
+              // Storage blocked - re-migrating is idempotent (upsert by id)
+            }
+          }
+          if (uploaded > 0) {
+            track("progress_migrated", { questions_count: uploaded });
+          }
+        }
+      } catch {
+        // Non-fatal
+      }
+
+      await Promise.allSettled([
+        syncProgressWithServer().then((uploaded) => {
+          if (uploaded > 0) {
+            track("progress_migrated", { questions_count: uploaded });
+          }
+        }),
+        syncBadgesWithServer(),
+      ]);
+    };
+
+    // Post-sign-in work. authLoading - which every screen gates on - waits
+    // only for the profile (premium status); the data sync starts alongside
+    // it and finishes in the background. try/finally so a throw here
+    // (blocked localStorage in private browsing) can't leave the app stuck
+    // on its loading state.
+    const handleSignedIn = async (sessionUser: User) => {
+      void syncAccountData();
+      let premium: boolean | null = null;
+      try {
+        premium = await fetchProfile(sessionUser.id);
+        // Upgrade only. Premium is a one-time grant with no revoke, and the
+        // store starts false, so a `false` read has nothing to apply - and on
+        // the post-checkout reload it is stale: /api/premium/verify can grant
+        // while this read is in flight, and applying it bounced the buyer
+        // back to the free screens.
+        if (premium) useAppStore.getState().setPremium(true);
         // Lets the account dialog tell a returning user to reuse their email.
         markSignedIn();
 
@@ -150,49 +204,14 @@ export function useAuthBootstrap(): void {
         } catch {
           // Storage blocked - skip the once-only guard, don't fail sign-in
         }
-
-        // Migrate legacy localStorage progress to Supabase. allSettled, not
-        // all: a single failed upload must not reject this handler - that
-        // would skip the sync below. The legacy key is cleared only when
-        // every row landed, so a partial failure is retried on the next
-        // sign-in rather than silently dropped.
-        const legacy = loadLegacyProgress();
-        const legacyEntries = Object.entries(legacy);
-        if (legacyEntries.length > 0) {
-          const results = await Promise.allSettled(
-            legacyEntries.map(([questionId, { correct }]) =>
-              updateProgress(questionId, correct),
-            ),
-          );
-          const uploaded = results.filter(
-            (r) => r.status === "fulfilled",
-          ).length;
-          if (uploaded === legacyEntries.length) {
-            try {
-              localStorage.removeItem(LEGACY_STORAGE_KEY);
-            } catch {
-              // Storage blocked - re-migrating is idempotent (upsert by id)
-            }
-          }
-          if (uploaded > 0) {
-            track("progress_migrated", { questions_count: uploaded });
-          }
-        }
-
-        // Upload pre-signup progress and badges, then hydrate from the server
-        try {
-          const uploaded = await syncProgressWithServer();
-          if (uploaded > 0) {
-            track("progress_migrated", { questions_count: uploaded });
-          }
-          await syncBadgesWithServer();
-        } catch {
-          // Non-fatal
-        }
-
-        if (premium === false) verifyPremiumStatus();
       } finally {
         if (mounted) setAuthLoading(false);
+      }
+
+      // Skip when the post-checkout confirm is already asking: a second call
+      // would only hit the verify route's cooldown.
+      if (premium === false && !useAppStore.getState().premiumVerifying) {
+        verifyPremiumStatus();
       }
     };
 
@@ -203,11 +222,20 @@ export function useAuthBootstrap(): void {
         setAuthLoading(false);
         return;
       }
-      if (syncedUserId.current === sessionUser.id) {
-        setAuthLoading(false);
-        return;
+      // Repeat event for a user already syncing (or synced). Leave authLoading
+      // alone: the in-flight handleSignedIn clears it in its finally. Clearing
+      // it here used to drop the loading state before the user was set, so a
+      // hard refresh flashed "Sign in" for a beat.
+      if (syncedUserId.current === sessionUser.id) return;
+      // A different account in the same tab without a SIGNED_OUT in between:
+      // don't let the previous user's premium carry over.
+      if (syncedUserId.current !== null) {
+        useAppStore.getState().setPremium(false);
       }
       syncedUserId.current = sessionUser.id;
+      // Local store write only - safe inside the auth lock. Puts the user on
+      // screen now; authLoading stays true until premium is resolved.
+      useAppStore.getState().setUser(sessionUser);
       // auth-js runs subscribers INSIDE its auth lock and awaits them before
       // releasing it, while every supabase-js data call awaits that same lock
       // (PostgREST resolves its token through auth.getSession()). Awaiting a
