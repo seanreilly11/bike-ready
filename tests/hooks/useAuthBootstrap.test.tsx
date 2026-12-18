@@ -125,6 +125,29 @@ describe("useAuthBootstrap", () => {
     await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
   });
 
+  // Screens gate on authLoading. It used to wait for the whole progress and
+  // badge sync, uploads included, so sign-in sat on a spinner for seconds.
+  it("starts the data sync alongside the profile and doesn't wait for it", async () => {
+    const fetchSpy = vi
+      .spyOn(globalThis, "fetch")
+      .mockImplementation(() => new Promise<Response>(() => {}));
+    useAppStore.setState({ user: null, authLoading: true });
+    renderHook(() => useAuthBootstrap());
+    await waitFor(() => expect(capturedCallback).not.toBeNull());
+
+    capturedCallback!("SIGNED_IN", session);
+    await flush();
+
+    // Progress and badges are requested before the profile has resolved.
+    const urls = fetchSpy.mock.calls.map(([url]) => String(url));
+    expect(urls).toContain("/api/progress");
+    expect(urls).toContain("/api/badges");
+
+    releaseDataCalls();
+    await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
+    fetchSpy.mockRestore();
+  });
+
   // Nine components call useAuth() - one only wants isPremium. Each extra
   // subscription used to bring a full server sync with it.
   it("is the only thing that subscribes to auth changes", async () => {
