@@ -35,17 +35,17 @@ export default function BadgeToast({ badge, mastered, onDismiss }: BadgeToastPro
         'fixed bottom-6 right-6 sm:bottom-6 sm:right-6',
         'left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0',
         'w-[calc(100vw-3rem)] sm:w-auto sm:max-w-xs',
-        'bg-yellow-light border border-yellow rounded-2xl shadow-xl px-4 py-3',
+        'bg-yellow-light border border-yellow rounded-lg shadow-xl px-4 py-3',
         'flex items-center gap-3 animate-pop',
         'z-50',
       ].join(' ')}
     >
       <BadgeItem badge={badge} earned={true} mastered={mastered} size="sm" />
       <div className="flex-1 min-w-0">
-        <p className="font-mono text-xs uppercase tracking-wide text-yellow-dark mb-0.5">
+        <p className="font-mono text-xs text-yellow-dark mb-0.5">
           Badge earned
         </p>
-        <p className="font-display font-bold text-stone-900 text-sm truncate">
+        <p className="font-display font-semibold text-stone-900 text-sm truncate">
           {badge.name}
         </p>
       </div>

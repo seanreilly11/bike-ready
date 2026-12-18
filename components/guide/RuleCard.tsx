@@ -29,7 +29,7 @@ export default function RuleCard({ rule }: RuleCardProps) {
       <div className="flex items-start gap-3">
         <RuleGlyph ruleId={rule.id} />
         <div className="min-w-0">
-          <h3 className="font-display font-bold text-stone-900 text-sm mb-1.5">
+          <h3 className="font-display font-semibold text-stone-900 text-sm mb-2">
             {rule.title}
           </h3>
           <p className="text-xs text-stone-600 leading-relaxed">{rule.body}</p>

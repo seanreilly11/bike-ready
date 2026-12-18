@@ -2,8 +2,9 @@
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
 import type { ModuleId } from "@/types";
-import { FREE_PER_MODULE, RETURN_BANNER_MIN } from "@/types";
+import { FREE_PER_MODULE } from "@/types";
 
 import { useAuth } from "@/hooks/useAuth";
 import { useProgress } from "@/hooks/useProgress";
@@ -11,16 +12,15 @@ import { useBadges } from "@/hooks/useBadges";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useUIStore } from "@/stores/uiStore";
 import { useUnlock } from "@/hooks/useUnlock";
+import { useScrollToTopOn } from "@/hooks/useScrollToTopOn";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import AppShell from "@/components/layout/AppShell";
-import ReturnBanner from "@/components/layout/ReturnBanner";
 import UpsellBanner from "@/components/layout/UpsellBanner";
 import DotMap from "@/components/modules/DotMap";
 import QuestionCard from "@/components/questions/QuestionCard";
 import BadgeToast from "@/components/badges/BadgeToast";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
-import ModuleIcon from "@/components/ui/ModuleIcon";
 import StudyLayout from "@/components/layout/StudyLayout";
 import StudyRail from "@/components/layout/StudyRail";
 import modules from "@/data/modules";
@@ -40,8 +40,6 @@ export default function ModuleSessionPage() {
 
   const { user, isPremium, isLoading: isAuthLoading } = useAuth();
   const openAuth = useUIStore((s) => s.openAuth);
-  const showReturnBanner = useUIStore((s) => s.showReturnBanner);
-  const dismissReturnBanner = useUIStore((s) => s.dismissReturnBanner);
   const handleUnlock = useUnlock();
   const progress = useProgress();
   const badges = useBadges();
@@ -51,6 +49,7 @@ export default function ModuleSessionPage() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answeredThisView, setAnsweredThisView] = useState(false);
   const questionShownAt = useRef<number>(Date.now());
+  const topRef = useScrollToTopOn<HTMLElement>(currentIndex);
 
   const moduleQuestions = useMemo(
     () => questionsByModule(moduleId),
@@ -146,16 +145,6 @@ export default function ModuleSessionPage() {
 
   return (
     <AppShell wrongCount={progress.getReviewQueue().length}>
-      {!isAuthLoading &&
-        !user &&
-        showReturnBanner &&
-        progress.getTotalSeen() >= RETURN_BANNER_MIN && (
-          <ReturnBanner
-            onDismiss={dismissReturnBanner}
-            seenCount={progress.getTotalSeen()}
-          />
-        )}
-
       {/* Sticky sub-header */}
       <div className="sticky top-14 z-30 bg-white border-b border-stone-200 py-3">
         <div className="max-w-5xl mx-auto px-5">
@@ -176,18 +165,21 @@ export default function ModuleSessionPage() {
             >
               <ArrowLeft size={16} aria-hidden="true" />
             </button>
-            <span className="font-display font-bold text-orange flex-1">
+            <span className="font-display font-semibold text-stone-900 flex-1">
               {mod.title}
             </span>
-            <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
-              {seenInModule} / {moduleQuestions.length}
+            <span className="font-mono text-xs text-stone-400 tabular-nums">
+              {currentQuestion && !hitGate
+                ? `Question ${currentIndex + 1} of ${moduleQuestions.length}`
+                : `${seenInModule} of ${moduleQuestions.length} answered`}
             </span>
           </div>
           <ProgressBar value={progressPct} color="orange" height={6} />
         </div>
       </div>
 
-      <main className="min-h-dvh bg-stone-50">
+      {/* Clears the 56px nav + 63px sub-header when Next scrolls here */}
+      <main ref={topRef} className="min-h-dvh bg-stone-50 scroll-mt-32">
         {/* Badge toast */}
         {badges.newBadge && (
           <BadgeToast
@@ -217,10 +209,7 @@ export default function ModuleSessionPage() {
 
             {allDone ? (
               <div className="text-center py-10">
-                <div className="flex justify-center mb-3">
-                  <ModuleIcon icon={mod.icon} size="lg" />
-                </div>
-                <h2 className="font-display font-bold text-xl text-stone-900 mb-2">
+                <h2 className="font-display font-semibold text-xl text-stone-900 mb-2">
                   Module complete
                 </h2>
                 <p className="text-stone-600 text-sm mb-6">
@@ -228,13 +217,13 @@ export default function ModuleSessionPage() {
                   {mod.title}.
                 </p>
                 {!user && (
-                  <div className="bg-orange-light border border-orange-mid rounded-xl p-4 mb-6 text-sm text-stone-700">
+                  <div className="bg-orange-light border border-orange-mid rounded-lg p-4 mb-6 text-sm text-stone-600">
                     You&apos;ve answered {progress.getTotalSeen()} question
                     {progress.getTotalSeen() === 1 ? "" : "s"} - saved only on
                     this device.{" "}
                     <button
                       onClick={() => openAuth("save_progress")}
-                      className="font-bold text-orange underline underline-offset-2"
+                      className="font-semibold text-orange underline underline-offset-2"
                     >
                       Sign in
                     </button>{" "}
@@ -274,9 +263,9 @@ export default function ModuleSessionPage() {
             ) : (
               /* End of free preview */
               <div className="animate-fade-up text-center">
-                <p className="font-mono text-xs uppercase tracking-wide text-stone-400 mb-6">
+                <h2 className="font-display font-semibold text-xl text-stone-900 mb-6">
                   Free preview complete
-                </p>
+                </h2>
 
                 {nextModule && (
                   <Button
@@ -297,6 +286,15 @@ export default function ModuleSessionPage() {
                     onUnlock={handleUnlock}
                   />
                 </div>
+
+                {/* The guide is free: the fallback for anyone not buying today */}
+                <Link
+                  href={guideHref}
+                  onClick={() => track("paywall_guide_clicked", { module: moduleId })}
+                  className="inline-block mt-6 text-sm font-display font-medium text-stone-600 underline underline-offset-4 hover:text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange rounded"
+                >
+                  Read the free {mod.title} guide
+                </Link>
               </div>
             )}
           </div>

@@ -1,17 +1,16 @@
 "use client";
 
-import { Route } from "lucide-react";
+import Image from "next/image";
 import { useABTest } from "@/hooks/useABTest";
+import junction from "@/public/assets/hero/dutch-junction.png";
 import LandingButton from "@/components/layout/LandingButton";
-import modules from "@/data/modules";
-import { FREE_PER_MODULE } from "@/types";
 import { PREMIUM_ENABLED } from "@/lib/config";
 import {
   HERO_COPY_TEST,
   HERO_COPY_VARIANTS,
   type HeroCopyVariant,
 } from "@/lib/abTest";
-import { TRUST_LINE } from "@/data/constants";
+import { APP_PRICE, FREE_OFFER, TRUST_LINE } from "@/data/constants";
 
 const heroContent: Record<
   HeroCopyVariant,
@@ -19,21 +18,23 @@ const heroContent: Record<
 > = {
   control: {
     eyebrow: "For expats cycling in the Netherlands",
-    heading: "Go from uncertain to confident cycling on Dutch roads.",
-    body: "Dutch cycling is one of life's great joys - once you know how it works. CycleDutch teaches you the rules before the road does, so every ride feels safe, natural, and yours.",
+    heading: "Go from uncertain to confident cycling on Dutch roads",
+    body: "Priority junctions, shark teeth, trams, roundabouts, signs and the fines that go with them - practised in real scenarios before you meet them on the road.",
   },
   variant_a: {
     eyebrow: "Don't learn Dutch cycling rules the hard way",
-    heading: "Know the rules before you ride. Not after.",
+    heading: "Know the rules before you ride. Not after",
     body: "Right-of-way. Shark teeth. Cycle path etiquette. Dutch roads have unwritten rules - and breaking them is expensive or dangerous. CycleDutch teaches you to read the road like a local.",
   },
   variant_b: {
     eyebrow: "What Dutch cyclists learned as kids",
-    heading: "The Dutch cycling crash course for expats.",
+    heading: "The Dutch cycling crash course for expats",
     body: "Seven modules. Real scenarios. Instant feedback. Master the rules that actually matter in the Netherlands - from priority intersections to cycle path law.",
   },
 };
 
+// Above the fold carries only the offer: what's free, the price, the source.
+// No testimonials, counts or demos here (decision 17 Dec 2026).
 export default function HeroSection({
   initialVariant,
 }: {
@@ -43,90 +44,41 @@ export default function HeroSection({
   const content = heroContent[variant ?? "control"];
 
   return (
-    <section className="relative overflow-hidden bg-orange pt-12 pb-14 md:pt-20 md:pb-20">
-      {/* Flat background shapes for depth (no gradient) */}
-      <div
-        className="absolute -top-24 right-[18%] w-80 h-80 rounded-full bg-white/[0.07] pointer-events-none"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute -bottom-28 -left-12 w-64 h-64 rounded-full bg-white/[0.06] pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-[1] max-w-2xl lg:max-w-5xl mx-auto px-5 grid lg:grid-cols-2 lg:gap-12 lg:items-center">
-        {/* Text */}
-        <div>
-          <p className="font-mono text-xs uppercase tracking-wide text-white/70 mb-3">
+    <section className="relative overflow-hidden bg-paper">
+      <div className="relative z-10 max-w-5xl mx-auto px-5 pt-10 md:pt-16 lg:py-20">
+        <div className="max-w-2xl lg:max-w-[28rem]">
+          <p className="font-mono text-xs text-stone-600 mb-3">
             {content.eyebrow}
           </p>
-          <h1 className="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-tight mb-4">
+          <h1 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl text-stone-900 tracking-tight leading-tight mb-4">
             {content.heading}
           </h1>
-          <p className="text-white/80 text-base md:text-lg leading-relaxed mb-6 max-w-lg">
+          <p className="text-stone-600 text-base md:text-lg leading-relaxed mb-8">
             {content.body}
           </p>
 
-          <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-3 py-1.5 mb-6">
-            <span className="text-white/90 text-sm font-display">
-              {TRUST_LINE}
-            </span>
-          </div>
+          <LandingButton variant="hero" buttonVariant="primary" />
 
-          <div className="flex flex-col sm:flex-row gap-3">
-            <LandingButton
-              variant="hero"
-              className="bg-white! text-orange! hover:bg-white/90!"
-            />
-          </div>
-          {PREMIUM_ENABLED && (
-            <p className="text-white/60 text-xs mt-3 font-mono uppercase tracking-wide">
-              {FREE_PER_MODULE} free questions per module - no account needed
-            </p>
-          )}
-        </div>
-
-        {/* Visual - flat tiles of the modules you'll master (desktop only) */}
-        <div className="hidden lg:block">
-          <div className="bg-white/[0.12] border border-white/25 rounded-2xl p-6 animate-fade-up">
-            <p className="font-mono text-xs uppercase tracking-wide text-white/80 mb-4 flex items-center gap-2">
-              <Route size={14} aria-hidden="true" /> What you&apos;ll master
-            </p>
-            <div className="flex flex-col gap-1.5">
-              {modules.slice(0, 4).map((mod, i) => {
-                const Icon = mod.icon;
-                return (
-                  <div
-                    key={mod.id}
-                    className="animate-fade-up"
-                    style={{ animationDelay: `${150 + i * 90}ms` }}
-                  >
-                    <div
-                      className={[
-                        "group flex items-center gap-3 rounded-xl p-2 -mx-2 cursor-default",
-                        "transition-all duration-200 ease-out hover:bg-white/10 hover:translate-x-1",
-                        i >= 2 ? "opacity-60 hover:opacity-100" : "",
-                      ].join(" ")}
-                    >
-                      <span className="flex-none size-12 rounded-xl bg-white text-orange flex items-center justify-center shadow-md transition-transform duration-200 ease-out group-hover:scale-110 group-hover:shadow-lg">
-                        <Icon size={24} strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                      <div>
-                        <p className="font-mono text-[10px] uppercase tracking-wide text-white/60">
-                          Module {String(i + 1).padStart(2, "0")}
-                        </p>
-                        <p className="font-display font-bold text-white text-sm">
-                          {mod.title}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <ul className="mt-6 space-y-1 text-sm text-stone-900">
+            <li>{FREE_OFFER}, no account needed</li>
+            {PREMIUM_ENABLED && (
+              <li>Full course {APP_PRICE} one-off, no subscription</li>
+            )}
+            <li>{TRUST_LINE}</li>
+          </ul>
         </div>
       </div>
+
+      {/* Below the offer on phones and tablets; from lg it fills the right
+          half and runs off the edge. Its left side is transparent and fades
+          into bg-paper. */}
+      <Image
+        src={junction}
+        alt="Illustration of a Dutch junction: red cycle paths with shark teeth, a tram, a cyclist traffic light and canal houses"
+        preload
+        sizes="(min-width: 1024px) 55vw, 100vw"
+        className="w-full h-auto mt-8 lg:mt-0 lg:absolute lg:inset-y-0 lg:left-[45%] lg:w-[55%] lg:h-full lg:object-cover lg:object-left"
+      />
     </section>
   );
 }

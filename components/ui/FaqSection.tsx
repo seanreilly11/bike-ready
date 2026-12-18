@@ -21,25 +21,25 @@ export default function FaqSection({
 }) {
   return (
     <section
-      className="mt-12 pt-8 border-t border-stone-200 animate-fade-up"
+      className="mt-12"
       aria-labelledby={id}
     >
-      <h2 id={id} className="font-display font-bold text-stone-900 text-lg mb-4">
+      <h2 id={id} className="font-display font-semibold text-stone-900 text-lg mb-4">
         {heading}
       </h2>
-      <div className="flex flex-col gap-2">
+      <div className="border-t border-stone-200">
         {items.map((faq, i) => (
           <details
             key={faq.q}
             open={i === 0}
-            className="group bg-white border border-stone-200 rounded-xl open:border-stone-300 transition-colors duration-150"
+            className="group border-b border-stone-200"
           >
             <summary
               className={[
                 // Safari ignores list-none on summary; kill its marker too.
                 "flex items-center justify-between gap-3 cursor-pointer",
                 "list-none [&::-webkit-details-marker]:hidden",
-                "px-4 py-3 rounded-xl",
+                "py-4",
                 "font-display font-semibold text-stone-900 text-sm",
                 "hover:text-orange transition-colors duration-150",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
@@ -52,7 +52,7 @@ export default function FaqSection({
                 className="shrink-0 text-stone-400 transition-transform duration-200 group-open:rotate-180"
               />
             </summary>
-            <p className="px-4 pb-3 text-stone-600 text-sm leading-relaxed">
+            <p className="pb-4 pr-8 text-stone-600 text-sm leading-relaxed">
               {faq.a}
             </p>
           </details>

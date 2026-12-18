@@ -59,13 +59,13 @@
           "term": "fietspad",
           "pronunciation": "FEETS-paht",
           "translation": "Cycle path",
-          "context": "On rectangular white signs with blue border - marks an optional cycle path."
+          "context": "On a rectangular sign with the word 'fietspad' - marks an optional cycle path."
         },
         {
           "term": "fietsstraat",
           "pronunciation": "FEETS-straht",
           "translation": "Bike street",
-          "context": "A road where cyclists are primary users. Cars are guests and may not overtake."
+          "context": "A road where cyclists are the main users and cars are guests. A design, not a legal category - overtaking isn't banned."
         },
         {
           "term": "rijwielpad",
@@ -89,7 +89,7 @@
           "term": "auto te gast",
           "pronunciation": "OW-toh tuh GHAST",
           "translation": "Car is a guest",
-          "context": "Seen on fietsstraat signs. Means cars must defer to cyclists on this road."
+          "context": "Seen on fietsstraat signs. Drivers are expected to adapt to cyclists on this road."
         },
         {
           "term": "bromfiets",
@@ -107,7 +107,7 @@
           "term": "speed pedelec",
           "pronunciation": "speed PED-uh-lek",
           "translation": "Fast e-bike (up to 45km/h)",
-          "context": "Legally classified as a moped. Must ride on the road, not cycle paths. Helmet required."
+          "context": "Legally classified as a moped. Rides on the road, or on a cycle/moped path where one is signed. Helmet required."
         }
       ]
     },
@@ -131,13 +131,13 @@
           "term": "inhalen verboden",
           "pronunciation": "IN-hah-len ver-BOH-den",
           "translation": "No overtaking",
-          "context": "Applies to all road users including cyclists, not just cars."
+          "context": "On the standard sign (F1), motor vehicles may not overtake each other. It doesn't apply to cyclists."
         },
         {
-          "term": "doorrijden verboden",
-          "pronunciation": "DOHR-ry-den ver-BOH-den",
-          "translation": "No driving through / don't block the junction",
-          "context": "Similar to 'don't block the box' in English."
+          "term": "blokkeren",
+          "pronunciation": "bloh-KEH-ren",
+          "translation": "To block",
+          "context": "Bestuurders mogen een kruispunt niet blokkeren: you may never block a junction (RVV art. 14)."
         },
         {
           "term": "gesloten",
@@ -293,7 +293,7 @@
           "term": "woonerf",
           "pronunciation": "WOHN-erf",
           "translation": "Residential zone / living street",
-          "context": "Pedestrians have priority, speed limit is walking pace."
+          "context": "Pedestrians may use the whole street, speed limit 15 km/h."
         },
         {
           "term": "zone 30",
@@ -413,7 +413,7 @@
           "term": "busstrook",
           "pronunciation": "BUS-strohk",
           "translation": "Bus lane",
-          "context": "Usually off-limits to cyclists unless specifically signed."
+          "context": "For buses and trams only - not for cyclists."
         },
         {
           "term": "tramrails",

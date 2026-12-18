@@ -80,7 +80,7 @@ export default function GuideShell({
             <div className="h-11 flex items-center gap-3">
               <Link
                 href="/guide"
-                className="text-sm text-stone-500 hover:text-stone-900 transition-colors duration-150 flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded"
+                className="text-sm text-stone-600 hover:text-stone-900 transition-colors duration-150 flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
                 Guides
@@ -122,7 +122,7 @@ export default function GuideShell({
                     "px-4 py-3 text-sm font-display font-medium border-b-2 -mb-px transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-t",
                     active
                       ? "border-orange text-orange"
-                      : "border-transparent text-stone-600 hover:text-stone-900 hover:border-stone-300",
+                      : "border-transparent text-stone-600 hover:text-stone-900 hover:border-stone-200",
                   ].join(" ")}
                 >
                   {tab.label}

@@ -13,6 +13,7 @@ import persistBadge from "@/lib/mutations/persistBadge";
 import verifyPremiumStatus from "@/lib/mutations/verifyPremium";
 import { progressToUpload } from "@/lib/utils/progress";
 import { isFreshSignup } from "@/hooks/useAuth";
+import { markSignedIn } from "@/lib/localFlags";
 import type { LocalProgress } from "@/types";
 
 const LEGACY_STORAGE_KEY = "progress";
@@ -96,13 +97,17 @@ export function useAuthBootstrap(): void {
   // event; cleared on sign-out so the next account syncs again.
   const syncedUserId = useRef<string | null>(null);
 
+  // null = the read failed (network, Supabase down). Callers must not treat
+  // that as "not premium": it would demote a paying user and fire a needless
+  // Paddle reconcile on every page load.
   const fetchProfile = useCallback(
-    async (userId: string) => {
-      const { data } = await supabase
+    async (userId: string): Promise<boolean | null> => {
+      const { data, error } = await supabase
         .from("profiles")
         .select("is_premium")
         .eq("id", userId)
         .single();
+      if (error) return null;
       return data?.is_premium ?? false;
     },
     [supabase],
@@ -120,7 +125,9 @@ export function useAuthBootstrap(): void {
       try {
         const premium = await fetchProfile(sessionUser.id);
         useAppStore.getState().setUser(sessionUser);
-        useAppStore.getState().setPremium(premium);
+        if (premium !== null) useAppStore.getState().setPremium(premium);
+        // Lets the account dialog tell a returning user to reuse their email.
+        markSignedIn();
 
         // Link the anonymous PostHog person to the authenticated user so
         // pre-signup events (cta_clicked, ab_variant_assigned) join the account.
@@ -183,7 +190,7 @@ export function useAuthBootstrap(): void {
           // Non-fatal
         }
 
-        if (!premium) verifyPremiumStatus();
+        if (premium === false) verifyPremiumStatus();
       } finally {
         if (mounted) setAuthLoading(false);
       }

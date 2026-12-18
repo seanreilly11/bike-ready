@@ -17,6 +17,7 @@
   --color-stone-400: #a89d8c;
   --color-stone-600: #6b6055;
   --color-stone-900: #1c1915;
+  --color-paper: #fcf0d7;
 
   /* Correct states */
   --color-green: #4ade80;
@@ -57,11 +58,8 @@
 
   @keyframes pop {
     0% {
-      transform: scale(0.94);
+      transform: scale(0.98);
       opacity: 0;
-    }
-    60% {
-      transform: scale(1.03);
     }
     100% {
       transform: scale(1);

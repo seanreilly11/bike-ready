@@ -53,6 +53,11 @@ const localStorageMock = (() => {
 })();
 Object.defineProperty(window, "localStorage", { value: localStorageMock });
 
+// jsdom doesn't implement scrollIntoView (used by useScrollToTopOn).
+if (!Element.prototype.scrollIntoView) {
+  Element.prototype.scrollIntoView = vi.fn();
+}
+
 // Auto-cleanup RTL DOM and reset localStorage after each test
 afterEach(() => {
   cleanup();

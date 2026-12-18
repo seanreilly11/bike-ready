@@ -60,17 +60,17 @@ export default function GuideLandingPage() {
             <Link
               key={guide.moduleId}
               href={`/guide/${guide.moduleId}`}
-              className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl animate-fade-up"
+              className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg animate-fade-up"
               style={{ animationDelay: `${i * 60}ms` }}
             >
               <Card hover>
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <h2 className="font-display font-bold text-stone-900 text-sm group-hover:text-orange transition-colors duration-150">
+                    <h2 className="font-display font-semibold text-stone-900 text-sm group-hover:text-orange transition-colors duration-150">
                       {guide.title}
                     </h2>
                     <p
-                      className="text-stone-500 text-xs mt-0.5 line-clamp-1"
+                      className="text-stone-600 text-xs mt-0.5 line-clamp-1"
                       title={guide.subtitle}
                     >
                       {guide.subtitle}

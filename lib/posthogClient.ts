@@ -44,6 +44,9 @@ export function ensurePostHog(): Promise<PostHog | null> {
       capture_pageview: false,
       capture_pageleave: true,
       opt_out_capturing_by_default: !hasConsent,
+      // Without this PostHog still writes its ph_*_posthog entry while opted
+      // out. With it, nothing is stored until the visitor accepts.
+      opt_out_persistence_by_default: true,
       persistence: 'localStorage',
       disable_surveys: true,
     })
@@ -75,4 +78,12 @@ export function phIdentify(userId: string, properties: Record<string, unknown>):
 
 export function phOptIn(): void {
   withPostHog((ph) => ph.opt_in_capturing())
+}
+
+/** Withdraws an earlier opt-in. PostHog keeps its own opt-in flag, so
+ * declining in the banner alone would not stop capture. */
+export function phOptOut(): void {
+  withPostHog((ph) => {
+    if (ph.has_opted_in_capturing()) ph.opt_out_capturing()
+  })
 }

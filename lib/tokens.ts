@@ -16,6 +16,10 @@ export const colors = {
   stone600: "#6B6055",
   stone900: "#1C1915",
 
+  // Hero ground: the cream of the junction illustration, matched exactly so
+  // its transparent edge blends in without a seam.
+  paper: "#FCF0D7",
+
   // Correct states
   green: "#4ade80",
   greenLight: "#f0fdf4",
@@ -54,3 +58,4 @@ export const fonts = {
   display: ["Bricolage Grotesque", "sans-serif"],
   mono: ["DM Mono", "monospace"],
 } as const;
+

@@ -3,11 +3,12 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import type { Question } from "@/types";
-import { TEST_PASS_PCT } from "@/types";
+import { TEST_PASS_PCT, TEST_PER_MODULE } from "@/types";
 import { useAuth } from "@/hooks/useAuth";
 import { useProgress } from "@/hooks/useProgress";
 import { useBadges } from "@/hooks/useBadges";
 import { useAnalytics } from "@/hooks/useAnalytics";
+import { useScrollToTopOn } from "@/hooks/useScrollToTopOn";
 import {
   Trophy,
   RotateCcw,
@@ -22,7 +23,6 @@ import QuestionCard from "@/components/questions/QuestionCard";
 import FeedbackPanel from "@/components/questions/FeedbackPanel";
 import ProgressBar from "@/components/ui/ProgressBar";
 import Button from "@/components/ui/Button";
-import ModuleIcon from "@/components/ui/ModuleIcon";
 import modules from "@/data/modules";
 import saveTestResult from "@/lib/mutations/saveTestResult";
 import { useQuestions } from "@/hooks/useQuestions";
@@ -33,74 +33,46 @@ import { PREMIUM_ENABLED } from "@/lib/config";
 
 function FreeTestScreen() {
   const openGate = useUIStore((s) => s.openGate);
-  const { buildTestSet } = useQuestions();
-  const testSet = buildTestSet();
+  const questionCount = modules.length * TEST_PER_MODULE;
 
   // Premium not launched yet: same screen, "coming soon" copy, inert CTA.
   const comingSoon = !PREMIUM_ENABLED;
 
   return (
     <AppShell wrongCount={0}>
-      <main className="min-h-dvh bg-stone-50 pb-40">
-        {/* Blurred intro content */}
-        <div
-          aria-hidden="true"
-          className="blur-sm pointer-events-none select-none"
-        >
-          <div className="max-w-2xl mx-auto px-5 py-10">
-            <div className="text-center mb-8">
-              <div className="flex justify-center mb-4">
-                <Trophy
-                  size={48}
-                  className="text-yellow-500"
-                  aria-hidden="true"
-                />
+      <main className="min-h-dvh bg-stone-50">
+        {/* Selling points stay readable; only the start button is gated */}
+        <div className="max-w-2xl mx-auto px-5 py-10">
+          <h1 className="font-display font-semibold text-3xl text-stone-900 tracking-tight mb-3">
+            CycleDutch Test
+          </h1>
+          <p className="text-stone-600 text-base leading-relaxed mb-6">
+            {questionCount} questions drawn from every module. You find out which
+            answers were right only at the end. Score {TEST_PASS_PCT}% or more to
+            pass.
+          </p>
+          <dl className="divide-y divide-stone-200 border-y border-stone-200 mb-8">
+            {[
+              { label: "Questions", value: `${questionCount}, mixed across all modules` },
+              { label: "Pass mark", value: `${TEST_PASS_PCT}% or above` },
+              { label: "Feedback", value: "Shown after the last question" },
+              { label: "Retakes", value: "New random set each time" },
+            ].map((row) => (
+              <div key={row.label} className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="text-sm text-stone-600">{row.label}</dt>
+                <dd className="text-sm text-stone-900 text-right tabular-nums">{row.value}</dd>
               </div>
-              <h1 className="font-display font-extrabold text-3xl text-stone-900 tracking-tight mb-3">
-                CycleDutch Test
-              </h1>
-              <p className="text-stone-600 text-base leading-relaxed max-w-md mx-auto">
-                {testSet.length} questions across all modules. Feedback is
-                withheld until the results screen. Score ≥{TEST_PASS_PCT}% to
-                earn the CycleDutch badge.
-              </p>
-            </div>
-            <div className="grid gap-3 mb-8">
-              {[
-                {
-                  label: "Questions",
-                  value: `${testSet.length} mixed questions`,
-                },
-                { label: "Feedback", value: "Shown after all questions" },
-                { label: "Pass mark", value: `${TEST_PASS_PCT}% or above` },
-                { label: "Badge", value: "CycleDutch on pass" },
-              ].map((row) => (
-                <div
-                  key={row.label}
-                  className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3"
-                >
-                  <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
-                    {row.label}
-                  </span>
-                  <span className="font-display text-sm text-stone-900">
-                    {row.value}
-                  </span>
-                </div>
-              ))}
-            </div>
-            <Button full size="lg" onClick={() => {}}>
-              Start Test <ArrowRight size={16} aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
+            ))}
+          </dl>
 
-        <UnlockCard
-          feature="Test"
-          title="Unlock to take the CycleDutch Test"
-          comingSoonTitle="The Test is coming soon"
-          comingSoon={comingSoon}
-          onUnlock={() => openGate()}
-        />
+          <UnlockCard
+            feature="Test"
+            title="The Test is part of the full course"
+            comingSoonTitle="The Test is coming soon"
+            comingSoon={comingSoon}
+            onUnlock={() => openGate()}
+          />
+        </div>
       </main>
     </AppShell>
   );
@@ -125,6 +97,7 @@ export default function TestPage() {
 
   const [phase, setPhase] = useState<Phase>("intro");
   const [index, setIndex] = useState(0);
+  const questionTopRef = useScrollToTopOn(index);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [submitted, setSubmitted] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -192,11 +165,11 @@ export default function TestPage() {
               <div className="flex justify-center mb-4">
                 <Trophy
                   size={48}
-                  className="text-yellow-500"
+                  className="text-gold"
                   aria-hidden="true"
                 />
               </div>
-              <h1 className="font-display font-extrabold text-3xl text-stone-900 tracking-tight mb-3">
+              <h1 className="font-display font-semibold text-3xl text-stone-900 tracking-tight mb-3">
                 CycleDutch Test
               </h1>
               <p className="text-stone-600 text-base leading-relaxed max-w-md mx-auto">
@@ -227,10 +200,10 @@ export default function TestPage() {
               ].map((row, i) => (
                 <div
                   key={row.label}
-                  className="flex items-center justify-between bg-white border border-stone-200 rounded-xl px-4 py-3 animate-fade-up"
+                  className="flex items-center justify-between bg-white border border-stone-200 rounded-lg px-4 py-3 animate-fade-up"
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+                  <span className="font-mono text-xs text-stone-400">
                     {row.label}
                   </span>
                   <span className="font-display text-sm text-stone-900">
@@ -319,11 +292,11 @@ export default function TestPage() {
           {/* Progress header */}
           <div className="sticky top-14 z-30 bg-white border-b border-stone-200 px-5 py-3">
             <div className="max-w-2xl mx-auto">
-              <div className="flex items-center justify-between mb-1.5">
-                <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
-                  Question {index + 1} / {testSet.length}
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-xs text-stone-400">
+                  Question {index + 1} of {testSet.length}
                 </span>
-                <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+                <span className="font-mono text-xs text-stone-400">
                   {pct}%
                 </span>
               </div>
@@ -331,7 +304,8 @@ export default function TestPage() {
             </div>
           </div>
 
-          <div className="max-w-2xl mx-auto px-5 py-6">
+          {/* Clears the 56px nav + 55px progress header when Next scrolls here */}
+          <div ref={questionTopRef} className="max-w-2xl mx-auto px-5 py-6 scroll-mt-32">
             <QuestionCard
               key={currentQ.id}
               question={currentQ}
@@ -423,7 +397,7 @@ export default function TestPage() {
           {/* Score hero */}
           <div
             className={[
-              "rounded-2xl p-6 text-center mb-6 animate-fade-up",
+              "rounded-lg p-6 text-center mb-6 animate-fade-up",
               passed
                 ? "bg-green-light border border-green-mid"
                 : "bg-red-light border border-red-mid",
@@ -433,27 +407,27 @@ export default function TestPage() {
               {passed ? (
                 <Trophy
                   size={48}
-                  className="text-yellow-500"
+                  className="text-gold"
                   aria-hidden="true"
                 />
               ) : (
                 <RotateCcw
                   size={48}
-                  className="text-stone-500"
+                  className="text-stone-600"
                   aria-hidden="true"
                 />
               )}
             </div>
-            <p className="font-display font-extrabold text-4xl sm:text-5xl text-stone-900 mb-1">
+            <p className="font-display font-semibold text-4xl sm:text-5xl text-stone-900 tabular-nums mb-1">
               {scorePct}%
             </p>
             <h2
               className={[
-                "font-display font-bold text-lg mb-2",
+                "font-display font-semibold text-lg mb-2",
                 passed ? "text-green-dark" : "text-red-dark",
               ].join(" ")}
             >
-              {passed ? "CycleDutch!" : "Not quite there yet"}
+              {passed ? "Passed" : "Not quite there yet"}
             </h2>
             <p className="text-stone-600 text-sm">
               {correctCount} of {answers.length} correct
@@ -463,7 +437,7 @@ export default function TestPage() {
             {passed && (
               <button
                 onClick={handleShare}
-                className="mt-4 inline-flex items-center gap-2 bg-white border border-green-mid text-green-dark rounded-xl px-4 py-2 text-sm font-display font-bold hover:bg-green-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green"
+                className="mt-4 inline-flex items-center gap-2 bg-white border border-green-mid text-green-dark rounded-lg px-4 py-2 text-sm font-display font-semibold hover:bg-green-light transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green"
               >
                 Share result <ArrowRight size={14} aria-hidden="true" />
               </button>
@@ -472,7 +446,7 @@ export default function TestPage() {
 
           {/* Module breakdown */}
           <div className="mb-8">
-            <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+            <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
               By module
             </h2>
             <div className="space-y-3">
@@ -480,12 +454,11 @@ export default function TestPage() {
                 ({ mod, correct, total, pct: modPct }, i) => (
                   <div
                     key={mod.id}
-                    className="bg-white border border-stone-200 rounded-xl px-4 py-3 animate-fade-up"
+                    className="bg-white border border-stone-200 rounded-lg px-4 py-3 animate-fade-up"
                     style={{ animationDelay: `${i * 50}ms` }}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-display font-medium text-stone-900 flex items-center gap-2">
-                        <ModuleIcon icon={mod.icon} size="sm" />
+                      <span className="font-display font-medium text-stone-900">
                         {mod.title}
                       </span>
                       <span className="font-mono text-xs text-stone-400">
@@ -506,20 +479,20 @@ export default function TestPage() {
           {/* Wrong answer review */}
           {wrongAnswers.length > 0 && (
             <div className="mb-8">
-              <h2 className="font-display font-bold text-lg text-stone-900 mb-3">
+              <h2 className="font-display font-semibold text-lg text-stone-900 mb-3">
                 Review - {wrongAnswers.length} wrong
               </h2>
               <div className="space-y-4">
                 {wrongAnswers.map(({ question, selectedId: sid }, i) => (
                   <div
                     key={question.id}
-                    className="bg-white border border-stone-200 rounded-xl p-4 animate-fade-up"
+                    className="bg-white border border-stone-200 rounded-lg p-4 animate-fade-up"
                     style={{ animationDelay: `${i * 50}ms` }}
                   >
                     <p className="text-sm text-stone-900 leading-relaxed mb-3">
                       {question.prompt}
                     </p>
-                    <div className="space-y-1.5 mb-3">
+                    <div className="space-y-2 mb-3">
                       {question.options.map((opt) => (
                         <div
                           key={opt.id}

@@ -83,10 +83,10 @@ export default async function ModuleGuidePage({
       />
 
       <main className="min-h-dvh bg-stone-50 px-5 py-6 lg:py-10 max-w-5xl mx-auto">
-        <h1 className="font-display font-extrabold text-2xl text-stone-900 tracking-tight mb-2 lg:text-3xl">
+        <h1 className="font-display font-semibold text-2xl text-stone-900 tracking-tight mb-2 lg:text-3xl">
           {guide.h1 ?? guide.title}
         </h1>
-        <p className="text-stone-500 text-sm mb-6">{guide.subtitle}</p>
+        <p className="text-stone-600 text-sm mb-6">{guide.subtitle}</p>
 
         <div className="flex flex-col gap-10">
           {guide.sections.map((section, i) => (
@@ -97,7 +97,7 @@ export default async function ModuleGuidePage({
             >
               <h2
                 id={`section-${i}`}
-                className="font-display font-bold text-stone-900 text-base mb-3 scroll-mt-40"
+                className="font-display font-semibold text-stone-900 text-base mb-3 scroll-mt-40"
               >
                 {section.heading}
               </h2>
@@ -116,7 +116,7 @@ export default async function ModuleGuidePage({
         <section className="mt-12 pt-8 border-t border-stone-200 animate-fade-up">
           <Link
             href={`/learn/${guide.moduleId}`}
-            className="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl"
+            className="block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg"
           >
             <Card hover>
               <span className="text-xs text-stone-400">Ready to practise?</span>
@@ -137,7 +137,7 @@ export default async function ModuleGuidePage({
           {prev ? (
             <Link
               href={`/guide/${prev.moduleId}`}
-              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl"
+              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg"
             >
               <Card hover>
                 <span className="text-xs text-stone-400 flex items-center gap-1">
@@ -155,7 +155,7 @@ export default async function ModuleGuidePage({
           {next ? (
             <Link
               href={`/guide/${next.moduleId}`}
-              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-xl"
+              className="flex-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg"
             >
               <Card hover className="text-right">
                 <span className="text-xs text-stone-400 flex items-center gap-1 justify-end">

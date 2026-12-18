@@ -27,9 +27,9 @@ export default function Card({
   return (
     <div
       className={[
-        'rounded-xl border border-stone-200 p-4',
+        'rounded-lg border border-stone-200 p-4',
         variant === 'muted' ? 'bg-stone-100' : 'bg-white',
-        hover ? 'shadow-sm hover:shadow-md transition-shadow duration-200' : '',
+        hover ? 'shadow-sm transition-shadow duration-200' : '',
         accent ? accentClasses[accent] : '',
         className,
       ].join(' ')}

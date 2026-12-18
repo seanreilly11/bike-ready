@@ -62,7 +62,7 @@ export default function QuestionCard({
     <div className="animate-fade-up">
       {/* Metadata row */}
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="font-mono text-xs uppercase tracking-wide text-stone-400">
+        <span className="font-mono text-xs text-stone-400">
           {question.skill}
         </span>
         <Badge variant={question.difficulty} label={question.difficulty} />
@@ -74,7 +74,7 @@ export default function QuestionCard({
       </div>
 
       {/* Prompt card */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4 mb-3">
+      <div className="bg-white border border-stone-200 rounded-lg p-4 mb-3">
         {question.sign && <SignDisplay signId={question.sign} />}
         <p className="font-display text-base text-stone-900 leading-relaxed">
           {question.prompt}

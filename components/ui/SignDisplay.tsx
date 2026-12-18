@@ -10,7 +10,7 @@ export default function SignDisplay({ signId }: SignDisplayProps) {
   if (!SignComponent) return null;
 
   return (
-    <div className="flex justify-center items-center bg-stone-100 rounded-xl p-4 mb-4">
+    <div className="flex justify-center items-center bg-stone-100 rounded-lg p-4 mb-4">
       <SignComponent />
     </div>
   );

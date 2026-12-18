@@ -35,10 +35,10 @@ export default function ModuleLoading() {
             </div>
 
             {/* Lesson accordion - mobile only */}
-            <div className="h-12 w-full bg-stone-100 rounded-xl mb-3 lg:hidden" />
+            <div className="h-12 w-full bg-stone-100 rounded-lg mb-3 lg:hidden" />
 
             {/* Prompt card */}
-            <div className="border border-stone-200 rounded-xl p-4 mb-3 bg-white">
+            <div className="border border-stone-200 rounded-lg p-4 mb-3 bg-white">
               <div className="h-5 w-full bg-stone-200 rounded mb-2" />
               <div className="h-5 w-2/3 bg-stone-200 rounded" />
             </div>
@@ -46,19 +46,19 @@ export default function ModuleLoading() {
             {/* Options */}
             <div className="flex flex-col gap-2">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-12 w-full bg-stone-100 rounded-xl" />
+                <div key={i} className="h-12 w-full bg-stone-100 rounded-lg" />
               ))}
             </div>
           </div>
 
           {/* Context rail - desktop only */}
           <div className="hidden lg:block">
-            <div className="bg-white border border-stone-200 rounded-2xl p-5">
+            <div className="bg-white border border-stone-200 rounded-lg p-5">
               <div className="h-3 w-28 bg-stone-100 rounded mb-2" />
               <div className="h-5 w-32 bg-stone-200 rounded mb-2" />
               <div className="h-5 w-16 bg-stone-100 rounded-full mb-4" />
               <div className="h-4 w-24 bg-stone-200 rounded mb-2" />
-              <div className="space-y-1.5 mb-4">
+              <div className="space-y-2 mb-4">
                 <div className="h-3 w-full bg-stone-100 rounded" />
                 <div className="h-3 w-full bg-stone-100 rounded" />
                 <div className="h-3 w-3/4 bg-stone-100 rounded" />

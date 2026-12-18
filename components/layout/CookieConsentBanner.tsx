@@ -37,13 +37,14 @@ export function CookieConsentBanner() {
 
   function decline() {
     localStorage.setItem(CONSENT_KEY, "declined");
+    window.dispatchEvent(new CustomEvent("consent-declined"));
     setVisible(false);
   }
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-stone-700 bg-stone-900 px-4 py-4">
+    <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-white/10 bg-stone-900 px-4 py-4">
       <div className="mx-auto flex max-w-4xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-stone-300">
+        <p className="text-sm text-stone-200">
           We use cookies to understand how the app is used - anonymised, no
           personal data. Essential cookies (login session) are always on.
         </p>

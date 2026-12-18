@@ -1,0 +1,27 @@
+# Launch TODO (social-ready pass, 17 Dec 2026)
+
+These are facts I couldn't verify from the code or the Terms. The copy has been left alone or written conservatively until you decide.
+
+## Facts to confirm
+
+- [x] **Bell and pavement fines.** Confirmed in the Feitenboekje 2026 (bell €50, pavement €75) and restored in the guide.
+- [x] **"No lights €75".** It is one fine for front and/or rear (R 438 k), not per light. Copy fixed.
+- [ ] **TODO: 2027 fines (1 Jan 2027).** Wait for the official Feitenboekje 2027. Proposed amounts: phone €180, red light €130, lights €80, cycle path €80. Then update `data/constants.ts` and every "(2026 amount)" in the data files.
+- [ ] **Fact-check items to decide.** See `docs/FACT_CHECK_2026.md` (roundabouts and 9 smaller items).
+- [x] **Payment methods.** FAQ and Terms now list card, Apple Pay, Google Pay and iDEAL, depending on device and country.
+- [ ] **TODO: refund and access FAQ.** These answers repeat the Terms: a 14-day refund if no premium content has been opened, and access that doesn't expire. Confirm they still say what you intend.
+- [ ] **TODO: session length.** The cookie policy says the auth cookie lasts "until sign-out or 7 days", but CLAUDE.md says 30 days. Check the Supabase setting and fix whichever is wrong (`app/(legal)/cookies/page.tsx`, marked inline).
+- [x] **Cookie policy keys.** Every cookie and localStorage key the site writes is listed, checked in a browser. Paddle sets __cf_bm on page load, not only at checkout. anon_id and PostHog storage now wait for consent, and declining in Cookie settings now opts PostHog out.
+
+## Content issues found
+
+- [x] **signs_020 image mismatch.** The explanation now matches the E3 image.
+- [ ] **"80+ scenarios".** I couldn't find this in the code, so it's probably in a social post or bio. There are 79 active questions: legal 14, priority 13, vocabulary 12, roadusers 11, infrastructure 11, signs 10, fundamentals 8. Say "79 scenarios" or "nearly 80".
+
+- [ ] **Onboarding is 4 steps, not 1.** CLAUDE.md describes a single-screen overlay, but the live one has 4 steps: welcome, rider profile, timeline, then plan. Its buttons still show arrows ("Get started →", "Continue →"). The arrows were left alone because the brief only asked for the header and final CTA.
+
+## Optional
+
+- [ ] **TODO: domain email.** Contact and refunds use dovedaledev@gmail.com (Imprint, Terms, FAQ). A `hello@cycledutch.com` address would look more trustworthy at checkout.
+- [ ] **Hero A/B test.** The body copy for the `control` variant was made more concrete in this pass. Its results from before and after the change aren't comparable, so consider resetting the experiment in PostHog.
+- [ ] **`Module.icon` field.** Nothing reads it any more, because module cards now use numbers. Remove it from `data/modules.ts` and `types/index.ts` when convenient.

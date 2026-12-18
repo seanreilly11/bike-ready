@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
+import { X } from "lucide-react";
 import Nav from "@/components/layout/Nav";
 import BottomNav from "@/components/layout/BottomNav";
 import AuthModal from "@/components/layout/AuthModal";
@@ -59,7 +60,7 @@ export default function AppShell({
             className="text-red-dark/70 hover:text-red-dark text-sm font-display shrink-0 focus-visible:outline-none"
             aria-label="Dismiss"
           >
-            ✕
+            <X size={16} aria-hidden="true" />
           </button>
         </div>
       )}

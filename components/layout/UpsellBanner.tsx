@@ -1,7 +1,8 @@
 "use client";
 
 import Button from "@/components/ui/Button";
-import { APP_PRICE, RED_LIGHT_FINE } from "@/data/constants";
+import { APP_PRICE, PRICE_TERMS, FINE_ANCHOR } from "@/data/constants";
+import { FREE_PER_MODULE } from "@/types";
 import { useAnalytics } from "@/hooks/useAnalytics";
 
 interface UpsellBannerProps {
@@ -16,25 +17,30 @@ export default function UpsellBanner({
   onUnlock,
 }: UpsellBannerProps) {
   const { track } = useAnalytics();
+  const remaining = Math.max(moduleQuestionCount - FREE_PER_MODULE, 0);
+
   return (
-    <div className="bg-white border-2 border-orange rounded-2xl px-6 py-8 text-center">
-      <div className="text-3xl mb-3">🚲</div>
-      <h2 className="font-display font-extrabold text-2xl text-stone-900 tracking-tight mb-2">
-        Unlock the full course
+    <div className="bg-white border border-stone-200 rounded-lg px-5 py-6 text-left">
+      <h2 className="font-display font-semibold text-xl text-stone-900 mb-2">
+        Want to finish {moduleName}?
       </h2>
-      <p className="text-stone-500 text-sm mb-1">
-        {moduleQuestionCount} questions in {moduleName} alone.
+      <p className="text-stone-600 text-sm mb-5">
+        {remaining} more question{remaining === 1 ? "" : "s"} here, every other
+        module in full, Review for all your mistakes and the final Test.
       </p>
-      <p className="text-stone-500 text-sm mb-6">
-        All 7 modules, Review queue, and the CycleDutch Test.
-      </p>
-      <Button variant="primary" size="lg" full onClick={() => { track('upgrade_cta_clicked', { source: 'upsell_banner' }); onUnlock(); }}>
+      <Button
+        variant="primary"
+        size="lg"
+        full
+        onClick={() => {
+          track("upgrade_cta_clicked", { source: "upsell_banner" });
+          onUnlock();
+        }}
+      >
         Unlock for {APP_PRICE}
       </Button>
-      <p className="text-stone-400 text-xs mt-2">
-        Less than a red-light fine ({RED_LIGHT_FINE}). One-time, no
-        subscription.
-      </p>
+      <p className="text-stone-600 text-sm mt-3">{PRICE_TERMS}</p>
+      <p className="text-stone-400 text-xs mt-1">{FINE_ANCHOR}</p>
     </div>
   );
 }

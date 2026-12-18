@@ -13,7 +13,7 @@ const stateClasses: Record<DotState, string> = {
   correct:          'bg-green',
   active:           'bg-orange ring-2 ring-orange ring-offset-1',
   'active-correct': 'bg-green ring-2 ring-green ring-offset-1',
-  locked:           'bg-stone-300',
+  locked:           'bg-stone-200',
   mastered:         'bg-gold',
 }
 

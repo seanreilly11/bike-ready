@@ -6,15 +6,19 @@ import { phCapture, phIdentify } from '@/lib/posthogClient'
 import type { AnalyticsEvents } from '@/types'
 
 const ANON_ID_KEY = 'anon_id'
+// Must match the key written by components/layout/CookieConsentBanner.
+const CONSENT_KEY = 'cookie_consent'
 
+// The id only rides along on PostHog events, which are dropped without
+// consent anyway - so it is only created once analytics are accepted.
 function getAnonId(): string {
   if (typeof window === 'undefined') return ''
   let id = localStorage.getItem(ANON_ID_KEY)
-  if (!id) {
+  if (!id && localStorage.getItem(CONSENT_KEY) === 'accepted') {
     id = crypto.randomUUID()
     localStorage.setItem(ANON_ID_KEY, id)
   }
-  return id
+  return id ?? ''
 }
 
 export function useAnalytics() {

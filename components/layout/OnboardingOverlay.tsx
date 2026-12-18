@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Bike, ArrowRight, ArrowLeft } from "lucide-react";
 import type { ModuleId, RiderProfile, RidingTimeline } from "@/types";
+import { FREE_PER_MODULE } from "@/types";
 import Button from "@/components/ui/Button";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useModalFocus } from "@/hooks/useModalFocus";
@@ -69,12 +70,12 @@ export default function OnboardingOverlay({
 
   const pillClass = (selected: boolean) =>
     [
-      "w-full text-left rounded-xl border px-4 py-3 text-sm font-display transition-colors",
+      "w-full text-left rounded-lg border px-4 py-3 text-sm font-display transition-colors",
       "min-h-[44px] cursor-pointer",
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
       selected
-        ? "border-orange bg-orange-light text-stone-900 font-bold"
-        : "border-stone-200 text-stone-700 hover:border-stone-400",
+        ? "border-orange bg-orange-light text-stone-900 font-semibold"
+        : "border-stone-200 text-stone-600 hover:border-stone-400",
     ].join(" ");
 
   return (
@@ -93,7 +94,7 @@ export default function OnboardingOverlay({
         aria-modal="true"
         aria-labelledby="onboarding-title"
         onKeyDown={trapFocus}
-        className="relative bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 pb-8 animate-fade-up focus-visible:outline-none"
+        className="relative bg-white rounded-lg shadow-xl w-full max-w-sm p-6 pb-8 animate-fade-up focus-visible:outline-none"
       >
         {/* Progress dots */}
         <div className="flex justify-center gap-1.5 mb-5" aria-hidden="true">
@@ -101,7 +102,7 @@ export default function OnboardingOverlay({
             <span
               key={i}
               className={[
-                "h-1.5 rounded-full transition-all duration-200",
+                "h-1.5 rounded-full transition duration-200",
                 i === step ? "w-5 bg-orange" : "w-1.5 bg-stone-200",
               ].join(" ")}
             />
@@ -115,7 +116,7 @@ export default function OnboardingOverlay({
             </div>
             <h2
               id="onboarding-title"
-              className="font-display font-extrabold text-xl text-stone-900 mb-2"
+              className="font-display font-semibold text-xl text-stone-900 mb-2"
             >
               Welcome to CycleDutch
             </h2>
@@ -131,7 +132,7 @@ export default function OnboardingOverlay({
           <div className="mb-6">
             <h2
               id="onboarding-title"
-              className="font-display font-extrabold text-xl text-stone-900 mb-4 text-center"
+              className="font-display font-semibold text-xl text-stone-900 mb-4 text-center"
             >
               What brings you to Dutch cycling?
             </h2>
@@ -158,7 +159,7 @@ export default function OnboardingOverlay({
           <div className="mb-6">
             <h2
               id="onboarding-title"
-              className="font-display font-extrabold text-xl text-stone-900 mb-4 text-center"
+              className="font-display font-semibold text-xl text-stone-900 mb-4 text-center"
             >
               When do you start riding?
             </h2>
@@ -183,19 +184,19 @@ export default function OnboardingOverlay({
 
         {step === 3 && (
           <div className="text-center mb-6">
-            <p className="font-mono text-xs uppercase tracking-wide text-orange mb-2">
+            <p className="font-mono text-xs text-stone-600 mb-2">
               Your plan
             </p>
             <h2
               id="onboarding-title"
-              className="font-display font-extrabold text-lg text-stone-900 mb-3 leading-snug"
+              className="font-display font-semibold text-lg text-stone-900 mb-3 leading-snug"
             >
               {planLine(profile, timeline)}
             </h2>
             <p className="text-stone-600 text-sm">
               {targetModule?.alwaysFree
                 ? "The essentials, all free. No account needed."
-                : "3 free questions, no account needed."}
+                : `${FREE_PER_MODULE} free questions here, no account needed.`}
             </p>
           </div>
         )}

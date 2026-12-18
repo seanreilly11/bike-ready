@@ -61,7 +61,7 @@ export default function Nav({
         {/* Logo */}
         <Link
           href="/"
-          className="font-display font-extrabold text-lg text-stone-900 tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded"
+          className="font-display font-semibold text-lg text-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded"
         >
           CycleDutch
         </Link>
@@ -95,7 +95,7 @@ export default function Nav({
                 )}
                 {item.label === "Review" && wrongCount > 0 && PREMIUM_ENABLED && (
                   <span
-                    className="absolute top-1.5 right-1 w-2 h-2 rounded-full bg-red animate-pulse"
+                    className="absolute top-1.5 right-1 w-2 h-2 rounded-full bg-red"
                     aria-label={`${wrongCount} questions to review`}
                   />
                 )}
@@ -104,7 +104,7 @@ export default function Nav({
 
             <div className="ml-2">
               {isLoading ? (
-                <div className="w-6 h-6 border-2 border-stone-300 border-t-stone-600 rounded-full animate-spin" />
+                <div className="w-6 h-6 border-2 border-stone-200 border-t-stone-600 rounded-full animate-spin" />
               ) : user ? (
                 <UserMenu
                   user={user}

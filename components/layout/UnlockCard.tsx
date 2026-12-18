@@ -1,8 +1,7 @@
-import { LockOpen } from "lucide-react";
-import { APP_PRICE, RED_LIGHT_FINE } from "@/data/constants";
+import { APP_PRICE, PRICE_TERMS, FINE_ANCHOR } from "@/data/constants";
 
 interface UnlockCardProps {
-  /** Feature name for the button's accessible label, e.g. "Review". */
+  /** Feature name for the button's accessible label, e.g. "Test". */
   feature: string;
   title: string;
   comingSoonTitle: string;
@@ -12,9 +11,8 @@ interface UnlockCardProps {
 }
 
 /**
- * Unlock prompt pinned just above the middle of the viewport, over a blurred
- * preview of a premium screen. The full-screen layer ignores clicks so the
- * page and nav behind it stay usable; only the card itself is interactive.
+ * Inline unlock block placed under a premium feature's description, so the
+ * selling points above it stay readable (nothing blurred or covered).
  */
 export default function UnlockCard({
   feature,
@@ -24,34 +22,34 @@ export default function UnlockCard({
   onUnlock,
 }: UnlockCardProps) {
   return (
-    <div className="fixed inset-0 z-30 flex items-center justify-center px-5 pb-[12vh] pointer-events-none">
-      <div className="pointer-events-auto inline-flex flex-col items-center gap-2.5 bg-white border border-stone-200 rounded-2xl px-5 py-[18px] shadow-lg min-w-[260px]">
-        <LockOpen size={24} className="text-stone-500" aria-hidden="true" />
-        <p className="font-display font-bold text-[15px] text-stone-900 tracking-tight leading-snug text-center">
-          {comingSoon ? comingSoonTitle : title}
-        </p>
-        <p className="font-mono text-[10px] text-stone-400 tracking-wide text-center">
-          {comingSoon
-            ? "We're putting the finishing touches on this."
-            : `Less than a red-light fine (${RED_LIGHT_FINE})`}
-        </p>
-        <button
-          onClick={comingSoon ? undefined : () => onUnlock()}
-          disabled={comingSoon}
-          aria-label={
-            comingSoon
-              ? `${feature} coming soon`
-              : `Unlock ${feature} for ${APP_PRICE}`
-          }
-          className={
-            comingSoon
-              ? "w-full bg-stone-200 text-stone-500 font-bold text-[14px] rounded-[10px] py-[11px] px-7 cursor-not-allowed"
-              : "w-full bg-orange text-white font-bold text-[14px] rounded-[10px] py-[11px] px-7 cursor-pointer"
-          }
-        >
-          {comingSoon ? "Coming soon" : `Unlock for ${APP_PRICE}`}
-        </button>
-      </div>
+    <div className="border-t border-stone-200 pt-5">
+      <p className="font-display font-semibold text-base text-stone-900 mb-3">
+        {comingSoon ? comingSoonTitle : title}
+      </p>
+      <button
+        onClick={comingSoon ? undefined : () => onUnlock()}
+        disabled={comingSoon}
+        aria-label={
+          comingSoon
+            ? `${feature} coming soon`
+            : `Unlock ${feature} for ${APP_PRICE}`
+        }
+        className={[
+          "w-full font-display font-semibold text-base rounded-lg py-3 px-5",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
+          comingSoon
+            ? "bg-stone-200 text-stone-600 cursor-not-allowed"
+            : "bg-orange text-white hover:bg-orange/90 transition-colors cursor-pointer",
+        ].join(" ")}
+      >
+        {comingSoon ? "Coming soon" : `Unlock for ${APP_PRICE}`}
+      </button>
+      {!comingSoon && (
+        <>
+          <p className="text-sm text-stone-600 mt-3">{PRICE_TERMS}</p>
+          <p className="text-xs text-stone-400 mt-1">{FINE_ANCHOR}</p>
+        </>
+      )}
     </div>
   );
 }

@@ -44,7 +44,7 @@ export default function BottomNav({
                   wrongCount > 0 &&
                   PREMIUM_ENABLED && (
                     <span
-                      className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red animate-pulse"
+                      className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red"
                       aria-label={`${wrongCount} questions to review`}
                     />
                   )}

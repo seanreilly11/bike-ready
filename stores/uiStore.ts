@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { markOnboardingDone, setRiderProfile, setRidingTimeline } from '@/lib/onboarding'
+import { markReturnBannerDismissed } from '@/lib/localFlags'
 import type { ModuleId, RiderProfile, RidingTimeline } from '@/types'
 
 export type AuthModalReason = 'save_progress' | 'upgrade'
@@ -67,6 +68,9 @@ export const useUIStore = create<UIState>()((set) => ({
       set({ onboardingDone: true })
     }
   },
-  dismissReturnBanner: () => set({ showReturnBanner: false }),
+  dismissReturnBanner: () => {
+    markReturnBannerDismissed()
+    set({ showReturnBanner: false })
+  },
   setCheckoutError: (message) => set({ checkoutError: message }),
 }))

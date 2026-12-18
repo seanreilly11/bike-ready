@@ -4,15 +4,14 @@ import type { Module, ModuleStatus } from "@/types";
 import { FREE_PER_MODULE } from "@/types";
 import MasteryDot from "@/components/ui/MasteryDot";
 import Badge from "@/components/ui/Badge";
-import ModuleIcon from "@/components/ui/ModuleIcon";
 import { useAppStore } from "@/stores/appStore";
 import { useQuestions } from "@/hooks/useQuestions";
 import { useProgress } from "@/hooks/useProgress";
-import { colors } from "@/lib/tokens";
-import { PREMIUM_ENABLED } from "@/lib/config";
 
 interface ModuleCardProps {
   module: Module;
+  /** 1-based position, shown as 01, 02... */
+  number: number;
   onClick: () => void;
 }
 
@@ -35,7 +34,7 @@ const statusBadge: Record<
   mastered: { label: "Mastered", variant: "mastered" },
 };
 
-export default function ModuleCard({ module, onClick }: ModuleCardProps) {
+export default function ModuleCard({ module, number, onClick }: ModuleCardProps) {
   const progress = useAppStore((s) => s.progress);
   const isPremium = useAppStore((s) => s.isPremium);
   const { getModuleStatus } = useProgress();
@@ -44,35 +43,23 @@ export default function ModuleCard({ module, onClick }: ModuleCardProps) {
   const status = getModuleStatus(module.id, isPremium);
   const seen = questions.filter((q) => progress[q.id]?.seen).length;
 
-  const borderLeft =
-    status === "mastered"
-      ? `3px solid ${colors.gold}`
-      : status === "complete"
-        ? `3px solid ${colors.green}`
-        : status === "in_progress"
-          ? `3px solid ${colors.orange}`
-          : module.alwaysFree && PREMIUM_ENABLED
-            ? `3px solid ${colors.green}`
-            : `1px solid ${colors.stone200}`;
-
-  const bg = status === "mastered" ? colors.goldLight : "white";
 
   return (
     <button
       onClick={onClick}
       className={[
-        "w-full h-full flex flex-col text-left border border-stone-200 rounded-xl p-4 cursor-pointer",
-        "hover:border-stone-400 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200",
+        "w-full h-full flex flex-col text-left bg-white border border-stone-200 rounded-lg p-4 cursor-pointer",
+        "hover:border-stone-400 transition-colors duration-200",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2",
-        "active:scale-[0.99]",
       ].join(" ")}
-      style={{ borderLeft, background: bg }}
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 mb-2">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <ModuleIcon icon={module.icon} size="sm" />
-          <h3 className="font-display font-bold text-orange">{module.title}</h3>
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="font-mono text-sm text-orange tabular-nums shrink-0">
+            {String(number).padStart(2, "0")}
+          </span>
+          <h3 className="font-display font-semibold text-stone-900">{module.title}</h3>
         </div>
         <Badge
           variant={statusBadge[status].variant}
@@ -101,8 +88,8 @@ export default function ModuleCard({ module, onClick }: ModuleCardProps) {
       </div>
 
       {/* Count */}
-      <p className="font-mono text-xs uppercase tracking-wide text-stone-400">
-        {seen} / {questions.length} seen
+      <p className="font-mono text-xs text-stone-400">
+        {`${seen} of ${questions.length} answered`}
       </p>
     </button>
   );

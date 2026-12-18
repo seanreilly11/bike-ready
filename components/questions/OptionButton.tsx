@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Check, X } from 'lucide-react'
 import type { Option } from '@/types'
 
-type OptionState = 'idle' | 'selected' | 'correct' | 'incorrect' | 'unselected-after-answer'
+export type OptionState = 'idle' | 'selected' | 'correct' | 'incorrect' | 'unselected-after-answer'
 
 interface OptionButtonProps {
   option:   Option
@@ -13,7 +13,7 @@ interface OptionButtonProps {
   disabled: boolean
 }
 
-const stateClasses: Record<OptionState, string> = {
+export const optionStateClasses: Record<OptionState, string> = {
   'idle':                    'bg-white border-stone-200 text-stone-900 hover:border-stone-400',
   'selected':                'bg-orange-light border-orange text-stone-900',
   'correct':                 'bg-green-light border-green text-green-dark',
@@ -40,18 +40,18 @@ export default function OptionButton({ option, state, onClick, disabled }: Optio
       aria-disabled={disabled}
       onAnimationEnd={() => setBurst(null)}
       className={[
-        'w-full flex items-center gap-3 rounded-xl border px-4 py-3 min-h-[44px]',
+        'w-full flex items-center gap-3 rounded-lg border px-4 py-3 min-h-[44px]',
         'text-left font-display text-base leading-relaxed',
-        'transition-all duration-150',
+        'transition duration-150',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2',
         'active:scale-[0.99]',
         disabled ? 'cursor-default' : 'cursor-pointer',
-        stateClasses[state],
+        optionStateClasses[state],
         burst === 'pop'   ? 'animate-pop'   : '',
         burst === 'shake' ? 'animate-shake' : '',
       ].join(' ')}
     >
-      <span className="font-mono text-xs uppercase tracking-wide text-stone-400 shrink-0 w-4">
+      <span className="font-mono text-xs uppercase text-stone-400 shrink-0 w-4">
         {option.id}
       </span>
       <span className="flex-1">{option.label}</span>

@@ -40,17 +40,17 @@ export default function LessonAccordion({ skill, difficulty, question }: LessonA
         }}
         className={[
           'w-full flex items-center justify-between gap-2 cursor-pointer',
-          'rounded-xl border border-orange px-4 py-3',
+          'rounded-lg border border-stone-200 px-4 py-3',
           'text-left text-sm font-display font-medium',
           'transition-colors duration-150',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2',
-          open ? 'bg-orange-light' : 'bg-white',
-          'text-orange',
+          open ? 'bg-stone-100' : 'bg-white hover:border-stone-400',
+          'text-stone-900',
         ].join(' ')}
         aria-expanded={open}
       >
         <span className="flex items-center gap-2">
-          <span className="font-mono text-xs uppercase tracking-wide text-stone-400">Lesson</span>
+          <span className="font-mono text-xs text-stone-400">Lesson</span>
           <span>{lesson.title}</span>
         </span>
         <span className="shrink-0 text-stone-400" aria-hidden>
@@ -63,8 +63,8 @@ export default function LessonAccordion({ skill, difficulty, question }: LessonA
         style={{ gridTemplateRows: open ? '1fr' : '0fr' }}
       >
         <div className="overflow-hidden">
-          <div className="mt-1.5 bg-orange-light border border-orange-mid rounded-xl px-4 py-3">
-            <p className="text-base text-stone-700 leading-relaxed">{lesson.body}</p>
+          <div className="mt-2 bg-white border border-stone-200 rounded-lg px-4 py-3">
+            <p className="text-base text-stone-600 leading-relaxed">{lesson.body}</p>
           </div>
         </div>
       </div>
