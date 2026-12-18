@@ -41,6 +41,9 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // Stops `next dev` writing a generic AGENTS.md. CLAUDE.md is the project's
+  // agent instructions and points at the bundled Next docs itself.
+  agentRules: false,
   async headers() {
     return [
       {

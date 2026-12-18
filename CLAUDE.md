@@ -14,7 +14,7 @@ Read `SPEC.md` for the full product spec, `DESIGN.md` for the design system, and
 
 ## Stack
 
-- **Next.js 16** - App Router, TypeScript
+- **Next.js 16** - App Router, TypeScript. Docs for the installed version ship in `node_modules/next/dist/docs/` - check there before relying on memory for Next APIs.
 - **Tailwind CSS** - utility-first styling, no CSS modules
 - **Supabase** - Postgres + Auth (magic link) + Row Level Security
 - **Paddle** - Merchant of Record; one-time overlay payment for premium unlock
