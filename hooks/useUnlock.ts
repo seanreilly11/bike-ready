@@ -9,19 +9,28 @@ import { startCheckoutAction } from "@/lib/actions/billing";
 import { createClient } from "@/lib/supabase";
 import { logError } from "@/lib/logger";
 
+// The overlay normally reports checkout.loaded well before this; the timeout
+// only stops the notice sticking if Paddle never sends an event.
+const PENDING_FALLBACK_MS = 10_000;
+
 export function useUnlock(onClose?: () => void) {
-  const { refreshPremiumStatus } = useAuth();
+  const { user: knownUser, refreshPremiumStatus } = useAuth();
   const openAuth = useUIStore((s) => s.openAuth);
   const setCheckoutError = useUIStore((s) => s.setCheckoutError);
+  const setCheckoutPending = useUIStore((s) => s.setCheckoutPending);
   const { track } = useAnalytics();
   const paddle = usePaddle();
 
   return useCallback(async () => {
     setCheckoutError(null);
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    // The signed-in user is usually already in the store; only ask Supabase
+    // when it isn't (e.g. auth still loading). Saves a round trip per click -
+    // the server action re-verifies the session either way.
+    let user = knownUser;
+    if (!user) {
+      const { data } = await createClient().auth.getUser();
+      user = data.user;
+    }
 
     // Auth-first: a purchase must bind to an account.
     if (!user) {
@@ -30,9 +39,11 @@ export function useUnlock(onClose?: () => void) {
       return;
     }
 
+    setCheckoutPending(true);
     try {
       const intent = await startCheckoutAction();
       if ("alreadyPremium" in intent) {
+        setCheckoutPending(false);
         await refreshPremiumStatus();
         track("gate_converted", {});
         onClose?.();
@@ -52,9 +63,11 @@ export function useUnlock(onClose?: () => void) {
         },
       });
       onClose?.();
+      setTimeout(() => setCheckoutPending(false), PENDING_FALLBACK_MS);
     } catch (err) {
+      setCheckoutPending(false);
       logError("useUnlock", err);
       setCheckoutError("Couldn't start checkout. Please try again.");
     }
-  }, [refreshPremiumStatus, openAuth, onClose, track, setCheckoutError, paddle]);
+  }, [knownUser, refreshPremiumStatus, openAuth, onClose, track, setCheckoutError, setCheckoutPending, paddle]);
 }
