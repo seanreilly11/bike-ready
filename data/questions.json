@@ -435,15 +435,15 @@
     "skill": "Dutch Words",
     "difficulty": "medium",
     "type": "multiple_choice",
-    "prompt": "A sign at an intersection reads 'Doorrijden verboden'. You are in a queue of traffic. What must you do?",
+    "prompt": "Dutch traffic law says: 'Bestuurders mogen een kruispunt niet blokkeren.' Traffic is queuing on the far side of a junction ahead of you. What does this mean for you?",
     "options": [
       {
         "id": "a",
-        "label": "Continue through - 'verboden' means caution, not stop"
+        "label": "Ride on - the rule only applies to cars"
       },
       {
         "id": "b",
-        "label": "Do not enter the intersection unless you can clear it fully"
+        "label": "Don't ride into the junction unless you can get all the way across"
       },
       {
         "id": "c",
@@ -456,9 +456,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "'Doorrijden verboden' means no entry into a box junction unless your exit is clear. 'Doorrijden' means to drive through, 'verboden' means forbidden. You must not block the intersection.",
-      "rule": "Vocabulary: doorrijden = to drive through, verboden = forbidden.",
-      "tip": "Verboden = forbidden. Doorrijden verboden = don't block the box."
+      "body": "'Kruispunt' means junction and 'blokkeren' means to block: you may not block a junction (RVV art. 14). 'Bestuurders' includes cyclists. If traffic is queuing on the far side, wait until there's room to get all the way across - even if your light is green.",
+      "rule": "RVV 1990 Art. 14 - you may not block a junction. Vocabulary: kruispunt = junction, blokkeren = to block.",
+      "tip": "Kruispunt = junction. Never stop in the middle of one."
     },
     "status": "active"
   },
@@ -674,18 +674,18 @@
       },
       {
         "id": "c",
-        "label": "An advisory cycle route - you may use the road instead"
+        "label": "A cycle path you may use but don't have to - cars may not use it"
       },
       {
         "id": "d",
         "label": "A path for all non-motorised vehicles including mopeds"
       }
     ],
-    "correct": "a",
+    "correct": "c",
     "feedback": {
-      "body": "'Rijwielpad' is an older Dutch term for a mandatory cycle path - now more commonly called a fietspad. 'Rijwiel' is a formal word for bicycle, 'pad' means path. As a cyclist you must use it; motor vehicles are prohibited. You will still encounter this sign on older infrastructure.",
-      "rule": "Vocabulary: rijwiel = bicycle (formal), pad = path. Rijwielpad = mandatory cycle path, same rules as fietspad.",
-      "tip": "Rijwielpad = old word for fietspad. Mandatory for you, forbidden for cars."
+      "body": "'Rijwiel' is an old formal word for bicycle and 'pad' means path, so a rijwielpad is simply a cycle path (fietspad). Treat a text board like this the same as the rectangular 'fietspad' sign (G13): the path is for cyclists and cars may not use it, but you may ride on the road instead. Only the round blue bicycle sign (G11) makes a cycle path mandatory.",
+      "rule": "Vocabulary: rijwiel = bicycle (formal), pad = path. RVV 1990 Art. 5 - only the round blue G11/G12a signs make a cycle path mandatory.",
+      "tip": "Rijwielpad = old word for fietspad. No round blue sign = your choice."
     },
     "status": "active"
   },

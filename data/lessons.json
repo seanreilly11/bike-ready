@@ -164,7 +164,7 @@
       },
       "hard": {
         "title": "Roundabouts - when priority applies and when it doesn't",
-        "body": "Dutch law has no special roundabout rule: priority comes from the signs and markings at each crossing. Shark teeth (RVV art. 80) and the give-way sign B6 show who gives way. The Dutch design guidelines (CROW) recommend giving cyclists on the ring priority inside built-up areas, and most town roundabouts follow that. Outside built-up areas they recommend the opposite, so the teeth face cyclists. With no markings at all, priority isn't clear: a car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18), but whether a separate ring counts as the same road depends on the layout - so slow down and don't assume. Without a cycle ring, you're regular traffic: give way at the entry and signal right as you pass the exit before yours (art. 17 requires a signal; the timing is standard advice). Any priority you have on the ring is over cars, not over pedestrians on a zebra."
+        "body": "Dutch law has no special priority rule for roundabouts: priority comes from the signs and markings at each crossing. Shark teeth (RVV art. 80) and the give-way sign B6 show who gives way. The Dutch design guidelines (CROW) recommend giving cyclists on the ring priority inside built-up areas, and most town roundabouts follow that. Outside built-up areas they recommend the opposite, so the teeth face cyclists. With no markings at all, priority isn't clear: a car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18), but whether a separate ring counts as the same road depends on the layout - so slow down and don't assume. Without a cycle ring, you're regular traffic: give way at the entry and signal right as you pass the exit before yours (art. 17 requires a signal; the timing is standard advice). Any priority you have on the ring is over cars, not over pedestrians on a zebra."
       }
     },
     "City Cycling": {
@@ -178,7 +178,7 @@
       },
       "hard": {
         "title": "City cycling - access, liability, and positioning",
-        "body": "Stay at least 1 metre from parked cars to avoid the door zone. Bus lanes are for buses and trams only (RVV art. 81). On a fietsstraat, cars are guests and expected to stay behind you, though overtaking isn't illegal - and right-before-left still applies at unmarked junctions. A vehicle parked illegally on your cycle path is liable for the consequences of forcing you into traffic. Voetgangersgebied requires explicit cyclist permission to enter."
+        "body": "Stay at least 1 metre from parked cars to avoid the door zone. Bus lanes are for buses and trams only (RVV art. 81). On a fietsstraat, cars are guests and expected to stay behind you, though overtaking isn't illegal - and right-before-left still applies at unmarked junctions. Voetgangersgebied requires explicit cyclist permission to enter."
       }
     },
     "Legal": {
@@ -202,11 +202,11 @@
       },
       "medium": {
         "title": "Reading Dutch signs",
-        "body": "'Verboden' means forbidden. 'Voorrangsweg' is a priority road (yellow diamond). 'Voetgangersoversteekplaats' is a pedestrian crossing. 'Inhalen verboden' means no overtaking (for motor vehicles). 'Doorrijden verboden' means do not block the junction."
+        "body": "'Verboden' means forbidden. 'Voorrangsweg' is a priority road (yellow diamond). 'Voetgangersoversteekplaats' is a pedestrian crossing. 'Inhalen verboden' means no overtaking (for motor vehicles). 'Kruispunt' means junction - and you may never block one (RVV art. 14)."
       },
       "hard": {
         "title": "Dutch cycling vocabulary - the full set",
-        "body": "'Verboden' = forbidden. 'Voorrang verlenen' = give way. 'Haaientanden' = shark teeth. 'Voorrangsweg' = priority road (yellow diamond). 'Uitgezonderd' = except/exempt. 'Fietsstraat' = bike street. 'Voetgangersoversteekplaats' = zebra crossing. 'Inhalen verboden' = no overtaking (for motor vehicles). 'Doorrijden verboden' = don't block the junction. 'Bestemmingsverkeer' = destination traffic (residents/deliveries). 'Pas op' = watch out."
+        "body": "'Verboden' = forbidden. 'Voorrang verlenen' = give way. 'Haaientanden' = shark teeth. 'Voorrangsweg' = priority road (yellow diamond). 'Uitgezonderd' = except/exempt. 'Fietsstraat' = bike street. 'Voetgangersoversteekplaats' = zebra crossing. 'Inhalen verboden' = no overtaking (for motor vehicles). 'Kruispunt' = junction (you may not block one, RVV art. 14). 'Bestemmingsverkeer' = destination traffic (residents/deliveries). 'Pas op' = watch out."
       }
     }
   }

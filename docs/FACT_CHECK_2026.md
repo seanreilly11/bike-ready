@@ -36,18 +36,22 @@ Every legal claim in `data/questions.json`, `data/lessons.json`, `data/guides.js
 
 Fines are labelled "(2026 amount)" where they appear in copy.
 
-## Not changed: needs your call
+## Follow-up fixes (18 Dec 2026)
 
-1. ~~Roundabouts~~: done, see table above.
-2. **vocabulary_017 "rijwielpad"**: an old term, not a separate legal category. Probably fine as vocabulary.
-3. **"Doorrijden verboden" = don't block the junction** (vocabulary_009, Dutch Words lessons, guide). I couldn't confirm this mapping to a standard sign.
-4. **City Cycling hard lesson**: "A vehicle parked illegally on your cycle path is liable..." is a civil liability claim; no source found.
-5. **Signalling exemption** (guide, fundamentals section): implies you can skip signalling when unsafe. RVV art. 17(2) has no exception.
-6. **Bike impounding** (guide, city section): process and fees vary by municipality.
-7. **"Very young children tolerated on the pavement"** (guide, legal section): practice, not law.
-8. **"Move to the right and stop"** for emergency vehicles: art. 50 only says give way. The guide now says "make way"; check the other places it appears.
-9. **Flashing lights fine** (R 438 m): this line may be for Segways, so no amount is quoted.
-10. ~~Passenger fine and E3 fine~~: E3 (bikes) €40 confirmed (R 587 a). No passenger fine is quoted in the copy.
+- **Rijwielpad** (vocabulary_017): a text board is optional like G13; only the round blue sign is mandatory (art. 5). Answer changed.
+- **"Doorrijden verboden"**: not a standard sign. Replaced with the real rule, art. 14 ("Bestuurders mogen een kruispunt niet blokkeren"), in vocabulary_009, the lessons, the guide and the glossary.
+- **Liability sentence** in the City Cycling lesson removed (no source).
+- **Signalling**: art. 17 has no exception; the guide now says always signal, early if you need both hands to brake.
+- **Bike impounding** claims removed from the alcohol section and FAQ.
+- **Children on the pavement**: no legal exception; described as police practice.
+- **Emergency vehicles**: "make way" instead of "move to the right and stop" (art. 50).
+- **Woonerf**: 15 km/h and pedestrians may use the full width (art. 44-45), not "walking pace".
+- **Glossary** (`data/glossary.json`, not in the first check): fietsstraat, auto te gast, inhalen verboden, speed pedelec, busstrook, woonerf and the fietspad sign description fixed.
+
+## Still open
+
+- **Snorfiets "allowed on most cycle paths"** (glossary, guide): broadly true, but some cities (Amsterdam) have moved snorfietsen to the road. Not changed.
+- **Flashing lights fine** (R 438 m): no amount quoted, by design.
 
 ## 2027 fines
 
