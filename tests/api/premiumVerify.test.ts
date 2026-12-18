@@ -105,4 +105,19 @@ describe("GET /api/premium/verify", () => {
     const res = await GET(req());
     expect(await res.json()).toEqual({ is_premium: false });
   });
+
+  it("returns 502 without granting when Paddle rejects the request", async () => {
+    isUserPremium.mockResolvedValue(false);
+    getProviderCustomerId.mockResolvedValue("ctm_1");
+    transactionsList.mockReturnValue({
+      async *[Symbol.asyncIterator]() {
+        throw Object.assign(new Error("You aren't permitted to perform this request."), { code: "forbidden" });
+      },
+    });
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await GET(req());
+    expect(res.status).toBe(502);
+    expect(grant).not.toHaveBeenCalled();
+    errSpy.mockRestore();
+  });
 });

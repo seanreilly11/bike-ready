@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import * as Sentry from "@sentry/nextjs";
+import type { Transaction } from "@paddle/paddle-node-sdk";
 import { createClient } from "@/lib/supabase/server";
 import { isRateLimited } from "@/lib/cooldown";
 import { getPaddle } from "@/lib/paddle/paddle";
@@ -45,11 +47,26 @@ export async function GET(request: NextRequest) {
   }
 
   // Find a completed one-time transaction for THIS app's price on this customer.
-  for await (const txn of getPaddle().transactions.list({
-    customerId: [customerId],
-    status: ["completed"],
-  })) {
-    if (!transactionHasPrice(txn, priceId)) continue;
+  // A Paddle failure (e.g. an API key without transaction read permission) is
+  // reported and answered with 502, not left to escape as a bare 500.
+  let txn: Transaction | undefined;
+  try {
+    for await (const t of getPaddle().transactions.list({
+      customerId: [customerId],
+      status: ["completed"],
+    })) {
+      if (transactionHasPrice(t, priceId)) {
+        txn = t;
+        break;
+      }
+    }
+  } catch (err) {
+    Sentry.captureException(err);
+    console.error("premium/verify: Paddle transactions.list failed", err);
+    return NextResponse.json({ error: "Payment provider unavailable" }, { status: 502 });
+  }
+
+  if (txn) {
     const result = await grantPremiumByProviderCustomerId(customerId, {
       transactionId: txn.id,
     });
