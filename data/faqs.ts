@@ -44,7 +44,7 @@ export const PURCHASE_FAQS: FaqItem[] = [
   },
   {
     q: "How do I pay?",
-    a: "Checkout runs through Paddle, which handles the payment and VAT as our Merchant of Record. Major credit and debit cards are accepted.",
+    a: "Checkout runs through Paddle, which handles the payment and VAT as our Merchant of Record. You can pay by card, Apple Pay, Google Pay or iDEAL - the options shown depend on your device and country.",
   },
   {
     q: "Can I get a refund?",

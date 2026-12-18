@@ -15,7 +15,7 @@ export default function TermsPage() {
         Terms of service
       </h1>
       <p className="text-xs text-stone-400 font-mono mb-10">
-        Last updated: May 2026 · Applies to cycledutch.com
+        Last updated: December 2026 · Applies to cycledutch.com
       </p>
 
       {/* Parties */}
@@ -74,8 +74,9 @@ export default function TermsPage() {
           CycleDutch Premium unlocks the full course for a one-time payment of{" "}
           {APP_PRICE} (inclusive of any applicable taxes). Premium access is
           tied to your account (email address) and does not expire. Payment is
-          processed by Paddle, our Merchant of Record. We accept major credit
-          and debit cards.
+          processed by Paddle, our Merchant of Record. You can pay by card,
+          Apple Pay, Google Pay or iDEAL; the methods offered depend on your
+          device and location.
         </p>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
           Where we describe Premium as one-time, lifetime, or yours to keep

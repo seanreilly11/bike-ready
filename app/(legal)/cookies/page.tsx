@@ -45,18 +45,57 @@ const NECESSARY: CookieRow[] = [
     duration: "Permanent (localStorage)",
     local: true,
   },
+  {
+    name: "cookie_consent",
+    purpose: "Remembers whether you accepted or declined analytics, so we don't ask again.",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
+  {
+    name: "rider_profile, riding_timeline",
+    purpose: "Your answers to the onboarding questions (what you ride, when you start), used to suggest where to begin.",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
+  {
+    name: "__cf_bm",
+    purpose: "Set by Cloudflare for Paddle, our payment provider, when its checkout script loads. Protects the checkout against bots.",
+    duration: "30 minutes",
+  },
+];
+
+const MEASUREMENT: CookieRow[] = [
+  {
+    name: "ab_hero_copy",
+    purpose: "Which version of the home page text you were shown, so you see the same one each visit. A random label such as \"variant_a\" - no identifier.",
+    duration: "1 year (cookie and localStorage)",
+  },
+  {
+    name: "signup_tracked",
+    purpose: "Remembers that your sign-up was already counted, so it isn't counted twice. Contains only \"true\".",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
 ];
 
 const ANALYTICS: CookieRow[] = [
   {
     name: "ph_[project]_posthog",
-    purpose: "PostHog analytics. Tracks anonymised usage patterns - which modules are opened, question completion rates. No personally identifiable data is collected.",
-    duration: "1 year",
+    purpose: "PostHog analytics: a random ID and session data used to count which modules are opened and how questions are answered. Linked to your account if you sign in.",
+    duration: "Until cleared (localStorage)",
+    local: true,
   },
   {
-    name: "posthog_anonymous_id",
-    purpose: "Anonymous identifier used by PostHog before account creation. Cannot be linked to a real identity.",
-    duration: "1 year",
+    name: "anon_id",
+    purpose: "A random ID attached to analytics events, so we can tell visits from the same device apart.",
+    duration: "Permanent (localStorage)",
+    local: true,
+  },
+  {
+    name: "__ph_opt_in_out_[project]",
+    purpose: "PostHog's record of your analytics choice.",
+    duration: "Permanent (localStorage)",
+    local: true,
   },
 ];
 
@@ -138,6 +177,19 @@ export default function CookiesPage() {
         </h3>
         <CookieTable rows={NECESSARY} className="mb-7" />
 
+        {/* Measurement without personal data */}
+        <h3 className="font-display font-semibold text-base text-stone-900 mb-3">
+          Measurement without personal data{" "}
+          <span className="text-xs font-mono font-normal text-stone-400 ml-1">
+            no consent required
+          </span>
+        </h3>
+        <p className="text-sm text-stone-600 leading-relaxed mb-3">
+          These contain no identifier and stay on your device. They only reach
+          PostHog, attached to analytics events, if you accept analytics.
+        </p>
+        <CookieTable rows={MEASUREMENT} className="mb-7" />
+
         {/* Analytics */}
         <h3 className="font-display font-semibold text-base text-stone-900 mb-3">
           Analytics{" "}
@@ -154,9 +206,9 @@ export default function CookiesPage() {
           Cookie consent
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed mb-4">
-          Strictly necessary cookies are set automatically as they are required
-          for the app to function. Analytics cookies are only set after you give
-          consent via the cookie banner shown on your first visit.
+          Strictly necessary and measurement entries are set automatically.
+          Analytics entries are only stored after you accept analytics in the
+          cookie banner shown on your first visit.
         </p>
         <p className="text-sm text-stone-600 leading-relaxed">
           You can withdraw consent at any time by clicking &quot;Cookie
@@ -210,8 +262,10 @@ export default function CookiesPage() {
         </h2>
         <p className="text-sm text-stone-600 leading-relaxed">
           We do not allow third-party advertisers to set cookies on CycleDutch.
-          The only third-party cookies are from PostHog (analytics) and Paddle
-          (payment processing - only set when the checkout overlay opens).
+          The only third-party cookie is __cf_bm, a security cookie set by
+          Cloudflare for Paddle (payment processing). PostHog stores its data
+          in your browser on our domain, as listed above, not as a third-party
+          cookie.
         </p>
       </section>
     </>

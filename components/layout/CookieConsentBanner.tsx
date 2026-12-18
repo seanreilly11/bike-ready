@@ -37,6 +37,7 @@ export function CookieConsentBanner() {
 
   function decline() {
     localStorage.setItem(CONSENT_KEY, "declined");
+    window.dispatchEvent(new CustomEvent("consent-declined"));
     setVisible(false);
   }
 

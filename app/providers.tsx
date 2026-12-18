@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect } from 'react'
-import { ensurePostHog, phOptIn } from '@/lib/posthogClient'
+import { ensurePostHog, phOptIn, phOptOut } from '@/lib/posthogClient'
 
 const CONSENT_ACCEPTED_EVENT = 'consent-accepted'
+const CONSENT_DECLINED_EVENT = 'consent-declined'
 
 type IdleWindow = Window & {
   requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
@@ -14,6 +15,8 @@ export function PHProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const handleConsentAccepted = () => phOptIn()
     window.addEventListener(CONSENT_ACCEPTED_EVENT, handleConsentAccepted)
+    const handleConsentDeclined = () => phOptOut()
+    window.addEventListener(CONSENT_DECLINED_EVENT, handleConsentDeclined)
 
     // Load PostHog off the critical path. Any event fired before this resolves
     // triggers the load itself and is buffered (see lib/posthogClient).
@@ -27,6 +30,7 @@ export function PHProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       window.removeEventListener(CONSENT_ACCEPTED_EVENT, handleConsentAccepted)
+      window.removeEventListener(CONSENT_DECLINED_EVENT, handleConsentDeclined)
       if (w.cancelIdleCallback) w.cancelIdleCallback(handle)
       else window.clearTimeout(handle)
     }

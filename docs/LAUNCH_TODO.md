@@ -8,10 +8,10 @@ These are facts I couldn't verify from the code or the Terms. The copy has been 
 - [x] **"No lights €75".** It is one fine for front and/or rear (R 438 k), not per light. Copy fixed.
 - [ ] **TODO: 2027 fines (1 Jan 2027).** Wait for the official Feitenboekje 2027. Proposed amounts: phone €180, red light €130, lights €80, cycle path €80. Then update `data/constants.ts` and every "(2026 amount)" in the data files.
 - [ ] **Fact-check items to decide.** See `docs/FACT_CHECK_2026.md` (roundabouts and 9 smaller items).
-- [ ] **TODO: payment methods.** The FAQ says "major credit and debit cards", which matches the Terms. Paddle may also show iDEAL, PayPal or Apple Pay. If they're enabled, update the FAQ (`data/faqs.ts`, `PURCHASE_FAQS`) and the Terms together.
+- [x] **Payment methods.** FAQ and Terms now list card, Apple Pay, Google Pay and iDEAL, depending on device and country.
 - [ ] **TODO: refund and access FAQ.** These answers repeat the Terms: a 14-day refund if no premium content has been opened, and access that doesn't expire. Confirm they still say what you intend.
 - [ ] **TODO: session length.** The cookie policy says the auth cookie lasts "until sign-out or 7 days", but CLAUDE.md says 30 days. Check the Supabase setting and fix whichever is wrong (`app/(legal)/cookies/page.tsx`, marked inline).
-- [ ] **TODO: unlisted localStorage keys.** These keys are in use but not listed in the cookie policy: `anon_id`, `cookie_consent`, `rider_profile`, `riding_timeline` and `signup_tracked`. Two of the new keys added in this pass (`return_banner_dismissed` and `signed_in_before`) are listed.
+- [x] **Cookie policy keys.** Every cookie and localStorage key the site writes is listed, checked in a browser. Paddle sets __cf_bm on page load, not only at checkout. anon_id and PostHog storage now wait for consent, and declining in Cookie settings now opts PostHog out.
 
 ## Content issues found
 
