@@ -1,20 +1,17 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { colors } from "@/lib/tokens";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-// Bricolage subset to the card's text. Every string on the card must be in
-// `text`, or missing glyphs fall back one by one and the line looks mixed.
-// Returns null if Google Fonts is unreachable at build time; the card then
-// renders in the bundled default font.
-async function loadFont(weight: 400 | 600, text: string): Promise<ArrayBuffer | null> {
+// Bricolage static TTFs committed under assets/fonts (SIL OFL). Read from disk
+// rather than fetched from Google Fonts: a rate-limited or odd response at
+// build time crashed satori and failed the whole deploy. Returns null if the
+// file can't be read; the card then renders in the bundled default font.
+async function loadFont(weight: 400 | 600): Promise<Buffer | null> {
   try {
-    const css = await fetch(
-      `https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@${weight}&text=${encodeURIComponent(text)}`,
-    ).then((r) => r.text());
-    const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    if (!url) return null;
-    return await fetch(url).then((r) => r.arrayBuffer());
+    return await readFile(join(process.cwd(), "assets/fonts", `BricolageGrotesque-${weight}.ttf`));
   } catch {
     return null;
   }
@@ -29,8 +26,7 @@ interface OgCardProps {
 // Flat type card: cream ground, near-black heading, orange only for the
 // wordmark and the row of shark teeth. No emoji, gradients or shadows.
 export async function ogCard({ heading, subtitle, footer }: OgCardProps) {
-  const text = `CycleDutch${heading}${subtitle}${footer}`;
-  const [regular, semibold] = await Promise.all([loadFont(400, text), loadFont(600, text)]);
+  const [regular, semibold] = await Promise.all([loadFont(400), loadFont(600)]);
   const fonts = regular && semibold
     ? [
         { name: "Bricolage", data: regular, weight: 400 as const, style: "normal" as const },
