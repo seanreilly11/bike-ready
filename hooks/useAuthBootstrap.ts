@@ -174,7 +174,12 @@ export function useAuthBootstrap(): void {
       let premium: boolean | null = null;
       try {
         premium = await fetchProfile(sessionUser.id);
-        if (premium !== null) useAppStore.getState().setPremium(premium);
+        // Upgrade only. Premium is a one-time grant with no revoke, and the
+        // store starts false, so a `false` read has nothing to apply - and on
+        // the post-checkout reload it is stale: /api/premium/verify can grant
+        // while this read is in flight, and applying it bounced the buyer
+        // back to the free screens.
+        if (premium) useAppStore.getState().setPremium(true);
         // Lets the account dialog tell a returning user to reuse their email.
         markSignedIn();
 
@@ -218,6 +223,11 @@ export function useAuthBootstrap(): void {
       // it here used to drop the loading state before the user was set, so a
       // hard refresh flashed "Sign in" for a beat.
       if (syncedUserId.current === sessionUser.id) return;
+      // A different account in the same tab without a SIGNED_OUT in between:
+      // don't let the previous user's premium carry over.
+      if (syncedUserId.current !== null) {
+        useAppStore.getState().setPremium(false);
+      }
       syncedUserId.current = sessionUser.id;
       // Local store write only - safe inside the auth lock. Puts the user on
       // screen now; authLoading stays true until premium is resolved.

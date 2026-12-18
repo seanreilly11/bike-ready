@@ -49,6 +49,9 @@ vi.mock("@/lib/supabase", () => ({
   }),
 }));
 
+// setPremium is a no-op with the flag off; premium tests need it on.
+vi.mock("@/lib/config", () => ({ PREMIUM_ENABLED: true }));
+
 import { useAuthBootstrap } from "@/hooks/useAuthBootstrap";
 import { useAuth } from "@/hooks/useAuth";
 import { useAppStore } from "@/stores/appStore";
@@ -146,6 +149,22 @@ describe("useAuthBootstrap", () => {
     releaseDataCalls();
     await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
     fetchSpy.mockRestore();
+  });
+
+  // Post-checkout reload: /api/premium/verify grants while the profile read is
+  // in flight, and that read's stale `false` used to undo the grant.
+  it("doesn't let a stale profile read revoke premium granted meanwhile", async () => {
+    useAppStore.setState({ user: null, isPremium: false, authLoading: true });
+    renderHook(() => useAuthBootstrap());
+    await waitFor(() => expect(capturedCallback).not.toBeNull());
+
+    capturedCallback!("SIGNED_IN", session);
+    await flush();
+    useAppStore.getState().setPremium(true); // verify lands first
+
+    releaseDataCalls(); // profile read resolves is_premium: false
+    await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
+    expect(useAppStore.getState().isPremium).toBe(true);
   });
 
   // Nine components call useAuth() - one only wants isPremium. Each extra
