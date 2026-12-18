@@ -24,7 +24,6 @@ import modules from "@/data/modules";
 import badges from "@/data/badges";
 import { APP_PRICE, PRICE_TERMS, FINE_ANCHOR } from "@/data/constants";
 import { isMastered } from "@/lib/utils/progress";
-import verifyPremium from "@/lib/mutations/verifyPremium";
 import { isReturnBannerDismissed } from "@/lib/localFlags";
 import { useUIStore } from "@/stores/uiStore";
 
@@ -162,20 +161,28 @@ function UpgradeHandler() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const setUpgradeToast = useUIStore((s) => s.setUpgradeToast);
+  const { confirmPurchase } = useAuth();
   const { track } = useAnalytics();
+  // Once per page load. A second confirm (Strict Mode re-runs effects in dev)
+  // would hit the verify cooldown, return early and clear the loading hold
+  // while the first call is still waiting on Paddle.
+  const confirmed = useRef(false);
 
   useEffect(() => {
     if (searchParams.get("upgraded") === "true") {
       setUpgradeToast(true);
       router.replace("/learn");
-      // Reconcile against Paddle directly - the webhook may not have landed
-      // yet when the overlay redirects back.
-      verifyPremium();
-      track("gate_converted", {});
+      if (!confirmed.current) {
+        confirmed.current = true;
+        // Reconcile against Paddle directly - the webhook may not have landed
+        // yet when the overlay redirects back.
+        void confirmPurchase();
+        track("gate_converted", {});
+      }
       const timer = setTimeout(() => setUpgradeToast(false), 5000);
       return () => clearTimeout(timer);
     }
-  }, [searchParams, router, setUpgradeToast, track]);
+  }, [searchParams, router, setUpgradeToast, confirmPurchase, track]);
 
   // Derived from the URL - no state to keep in sync. Dismiss clears the param.
   const errorKey =

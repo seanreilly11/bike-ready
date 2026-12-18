@@ -208,7 +208,11 @@ export function useAuthBootstrap(): void {
         if (mounted) setAuthLoading(false);
       }
 
-      if (premium === false) verifyPremiumStatus();
+      // Skip when the post-checkout confirm is already asking: a second call
+      // would only hit the verify route's cooldown.
+      if (premium === false && !useAppStore.getState().premiumVerifying) {
+        verifyPremiumStatus();
+      }
     };
 
     const syncSession = (sessionUser: User | null) => {

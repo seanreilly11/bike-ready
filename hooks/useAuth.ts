@@ -6,6 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase";
 import { logError } from "@/lib/logger";
 import { useAppStore } from "@/stores/appStore";
+import verifyPremium from "@/lib/mutations/verifyPremium";
 
 // First-ever sign-in: with magic-link auth, email_confirmed_at is stamped the
 // moment the first link is clicked - the same moment last_sign_in_at is first
@@ -42,13 +43,14 @@ export function useAuth(): {
   signInWithGoogle: (reason: "save_progress" | "upgrade") => Promise<void>;
   signOut: () => Promise<void>;
   refreshPremiumStatus: () => Promise<void>;
+  confirmPurchase: () => Promise<void>;
 } {
   const supabase = createClient();
   const router = useRouter();
 
   const user = useAppStore((s) => s.user);
   const isPremium = useAppStore((s) => s.isPremium);
-  const isLoading = useAppStore((s) => s.authLoading);
+  const isLoading = useAppStore((s) => s.authLoading || s.premiumVerifying);
 
   const fetchProfile = useCallback(
     async (userId: string) => {
@@ -132,6 +134,19 @@ export function useAuth(): {
     router.refresh();
   }, [supabase.auth, router]);
 
+  // Back from the Paddle overlay: reconcile against Paddle (the webhook may
+  // not have landed) and hold isLoading until it answers, so the buyer never
+  // sees the free tier in between.
+  const confirmPurchase = useCallback(async () => {
+    const { setPremiumVerifying } = useAppStore.getState();
+    setPremiumVerifying(true);
+    try {
+      await verifyPremium();
+    } finally {
+      setPremiumVerifying(false);
+    }
+  }, []);
+
   return {
     user,
     isPremium,
@@ -141,5 +156,6 @@ export function useAuth(): {
     signInWithGoogle,
     signOut,
     refreshPremiumStatus,
+    confirmPurchase,
   };
 }

@@ -12,10 +12,15 @@ interface AppState {
   isPremium: boolean
   // Owned by useAuthBootstrap; every screen gates its first render on this.
   authLoading: boolean
+  // True while the post-checkout /api/premium/verify is in flight. Folded
+  // into useAuth().isLoading so screens don't render free-tier UI in the gap
+  // between the profile read (not yet premium) and the grant.
+  premiumVerifying: boolean
 
   setUser: (user: User | null) => void
   setPremium: (isPremium: boolean) => void
   setAuthLoading: (authLoading: boolean) => void
+  setPremiumVerifying: (premiumVerifying: boolean) => void
   hydrateProgress: (progress: LocalProgress) => void
   resetProgress: () => void
   answerQuestion: (id: string, isCorrect: boolean) => void
@@ -30,9 +35,11 @@ export const useAppStore = create<AppState>()(
       user: null,
       isPremium: !PREMIUM_ENABLED ? true : false,
       authLoading: true,
+      premiumVerifying: false,
 
       setUser: (user) => set({ user }),
       setAuthLoading: (authLoading) => set({ authLoading }),
+      setPremiumVerifying: (premiumVerifying) => set({ premiumVerifying }),
       setPremium: (isPremium) => {
         if (!PREMIUM_ENABLED) return
         set({ isPremium })
