@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Star, ArrowRight } from "lucide-react";
+import { Star } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { PREMIUM_ENABLED } from "@/lib/config";
 
@@ -102,7 +102,7 @@ export default function UserMenu({ user, isPremium, onUnlock, onSignOut }: UserM
                   onClick={() => { onUnlock(); setIsOpen(false); }}
                   className="w-full flex items-center gap-2 px-3 py-2.5 text-sm font-display font-medium text-orange hover:bg-stone-50 transition-colors cursor-pointer"
                 >
-                  Go Premium <ArrowRight size={14} aria-hidden="true" />
+                  Go Premium
                 </button>
               )}
               <hr className="border-stone-100" />
