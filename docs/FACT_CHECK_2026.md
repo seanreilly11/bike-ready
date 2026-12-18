@@ -30,13 +30,15 @@ Every legal claim in `data/questions.json`, `data/lessons.json`, `data/guides.js
 | C14 / C1 Dutch names | "Verboden fietsen"; "Gesloten voor alle verkeer" | "Gesloten voor fietsen"; "Gesloten in beide richtingen" (pedestrians allowed) | RVV Appendix 1 |
 | "End of" signs | Always a red sash | Only G12 has a red line; B2 and speed-limit ends use black/grey stripes | RVV Appendix 1 |
 | Citations | Art. 16, Art. 49a, "Voertuigreglement" | Sign B1 + art. 63; art. 49(2); Regeling voertuigen articles | — |
+| Roundabouts | Cycle rings "have priority" at most roundabouts; no markings = car goes first | Priority comes from shark teeth and sign B6 at each crossing. In towns these usually favour the ring (CROW), outside towns often not. With no markings, don't assume either way. Questions mixed_005, infrastructure_001/003/013 rewritten | RVV art. 80, art. 18, Appendix 1 B6 |
+| Roundabout signalling | "RVV 1990" for exit timing | Art. 17 requires a signal; the timing is advice | RVV art. 17 |
 | Bell / pavement fines | Removed earlier as unverified | €50 / €75 restored in the guide | Feitenboekje 2026 |
 
 Fines are labelled "(2026 amount)" where they appear in copy.
 
 ## Not changed: needs your call
 
-1. **Roundabouts** (mixed_005, infrastructure_001, 003, 008, 012, 013). These teach CROW design guidance as law. Cyclists on a ring have priority only where signs or shark teeth say so; "most roundabouts" is unsourced.
+1. ~~Roundabouts~~: done, see table above.
 2. **vocabulary_017 "rijwielpad"**: an old term, not a separate legal category. Probably fine as vocabulary.
 3. **"Doorrijden verboden" = don't block the junction** (vocabulary_009, Dutch Words lessons, guide). I couldn't confirm this mapping to a standard sign.
 4. **City Cycling hard lesson**: "A vehicle parked illegally on your cycle path is liable..." is a civil liability claim; no source found.
@@ -45,7 +47,7 @@ Fines are labelled "(2026 amount)" where they appear in copy.
 7. **"Very young children tolerated on the pavement"** (guide, legal section): practice, not law.
 8. **"Move to the right and stop"** for emergency vehicles: art. 50 only says give way. The guide now says "make way"; check the other places it appears.
 9. **Flashing lights fine** (R 438 m): this line may be for Segways, so no amount is quoted.
-10. **Passenger fine (R 530) and E3 parking fine (€40)**: from the agent's report, not checked personally.
+10. ~~Passenger fine and E3 fine~~: E3 (bikes) €40 confirmed (R 587 a). No passenger fine is quoted in the copy.
 
 ## 2027 fines
 

@@ -197,7 +197,7 @@
     "faqs": [
       {
         "q": "Do cyclists have priority on Dutch roundabouts?",
-        "a": "On most modern roundabouts with a separate cycle ring, cyclists have priority over cars entering and exiting - but check for shark teeth at the car entry and exit points to confirm it. No teeth means cyclist priority isn't established and normal rules apply."
+        "a": "It depends on the markings. On most town roundabouts with a separate cycle ring, shark teeth and give-way signs face the cars, so cyclists on the ring go first. Outside built-up areas it's often the other way round. With no markings, don't assume priority either way."
       },
       {
         "q": "What is a fietsstraat (bike street)?",
@@ -215,7 +215,7 @@
     "sections": [
       {
         "heading": "Dutch roundabouts - the cycle ring",
-        "body": "Most modern Dutch roundabouts have a dedicated cycle ring - a separate circular path for cyclists that runs around the outside of the car roundabout. At most of these roundabouts, cyclists on the ring have priority over cars entering and exiting. Cars must yield to you when crossing your ring path.\n\nBut - and this is the critical detail - you need to check for shark teeth at the car entry and exit points to confirm this priority. If the teeth face the cars, you have priority. If there are no teeth at all, cyclist priority on the ring is not established, and normal rules apply. You cannot assume priority just because a cycle ring exists.\n\nOlder roundabouts, rural roundabouts, and some suburban ones may not have shark teeth. At these, treat every car entry and exit as a potential conflict point and proceed with caution."
+        "body": "Most modern Dutch roundabouts have a dedicated cycle ring - a separate circular path for cyclists that runs around the outside of the car roundabout. Whether you have priority on it isn't set by the ring itself, but by the markings where cars cross it.\n\nIn towns, most cycle rings give cyclists priority: shark teeth and a give-way sign face the cars at each entry and exit, so cars must let you go first. Outside built-up areas, the Dutch design guidelines recommend the opposite - the shark teeth are on the cycle path, and you give way to cars. Check the teeth at every crossing: they point at whoever gives way.\n\nSome older roundabouts have no markings at the cycle crossings at all. There, the law doesn't give a clear answer, so treat every car entry and exit as a potential conflict: slow down, make eye contact and don't assume the driver will stop."
       },
       {
         "heading": "Roundabouts without a cycle ring",

@@ -1023,8 +1023,8 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "Without a separate cycle ring, cyclists join the main roundabout lane and follow the same rules as cars. There is no automatic cyclist priority. You yield to traffic already in the roundabout when entering.",
-      "rule": "Without a cycle ring, cyclists are regular traffic in the roundabout.",
+      "body": "Without a separate cycle ring, cyclists join the main roundabout lane and follow the same rules as cars. There is no automatic cyclist priority. When entering, you give way to traffic already on the roundabout - the shark teeth and give-way sign at the entry tell you so.",
+      "rule": "Without a cycle ring, cyclists are regular traffic on the roundabout. Shark teeth at the entry (RVV art. 80) mean you give way to traffic already on it.",
       "tip": "No cycle ring = you're a car in the roundabout. Same rules apply."
     },
     "status": "active"
@@ -1057,7 +1057,7 @@
     "correct": "c",
     "feedback": {
       "body": "Signal right as you pass the exit just before the one you want. This gives cars and other cyclists at your exit time to see you're leaving. Signalling too early is confusing; signalling as you arrive at your exit is too late.",
-      "rule": "RVV 1990 - signal right when leaving a roundabout, before your exit.",
+      "rule": "RVV 1990 Art. 17 - signal before changing direction. Signalling as you pass the exit before yours is the standard advice.",
       "tip": "Pass the prior exit, then signal. One exit's worth of warning."
     },
     "status": "active"
@@ -1085,8 +1085,8 @@
     ],
     "correct": "c",
     "feedback": {
-      "body": "Cyclist priority on the ring applies to cars, not pedestrians. If a pedestrian is on a zebra crossing or has stepped into your path, you must yield to them. Cyclist ring priority does not override pedestrian rights.",
-      "rule": "Ring priority applies to vehicles. Pedestrians on crossings still have priority over cyclists.",
+      "body": "Any priority you have on the ring is over cars, not pedestrians. On a zebra crossing, pedestrians have priority (RVV art. 49(2)). Off a zebra they don't, but if someone steps into your path you must still stop or steer around them - never ride into anyone.",
+      "rule": "RVV 1990 Art. 49(2) - give way to pedestrians on a zebra. Elsewhere, you must still avoid hitting anyone (WVW 1994 Art. 5).",
       "tip": "Ring priority = over cars. Pedestrians are a different story."
     },
     "status": "active"
@@ -1198,7 +1198,7 @@
     "correct": "b",
     "feedback": {
       "body": "Shark teeth facing the car confirm it must yield to you on the cycle ring. The markings override any assumption the car might have from being in the roundabout approach lane. Your ring priority is confirmed.",
-      "rule": "Shark teeth facing cars at entry/exit = cyclist ring priority confirmed.",
+      "rule": "RVV 1990 Art. 80 - shark teeth facing the car mean it must give way to you on the ring.",
       "tip": "Shark teeth face the yielder. Facing the car = you have priority."
     },
     "status": "active"
@@ -1507,26 +1507,26 @@
     "skill": "Mixed Scenarios",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You're on a roundabout cycle ring. A car is exiting across your path. You look but see NO shark teeth on the road at this exit. Who has priority?",
+    "prompt": "You're on a roundabout cycle ring. A car is exiting across your path. You look but see NO shark teeth or give-way signs at this exit. What do you do?",
     "options": [
       {
         "id": "a",
-        "label": "You - cyclists on roundabout rings always have priority"
+        "label": "Ride on - cyclists on roundabout rings always have priority"
       },
       {
         "id": "b",
-        "label": "The car - exiting traffic always has priority"
+        "label": "Ride on - the car is turning, so it must let you go first"
       },
       {
         "id": "c",
-        "label": "The car - without shark teeth cyclist ring priority is not established"
+        "label": "Slow down and be ready to stop - without markings, priority isn't clear"
       }
     ],
     "correct": "c",
     "feedback": {
-      "body": "Cyclist priority on a roundabout ring is established by shark teeth facing the cars - not assumed. Without that marking, the default right-before-left rules apply. Never assume ring priority without confirming the markings.",
-      "rule": "Ring priority = shark teeth at car crossings. No markings = no priority.",
-      "tip": "No teeth, no priority. Scan the road before assuming."
+      "body": "Priority on a cycle ring comes from the markings: shark teeth and a give-way sign facing the cars (RVV art. 80, sign B6). Without them there's no clear answer. A car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18) - but whether a separate cycle ring counts as the same road depends on the layout. If the law isn't clear, the driver won't be sure either. Slow down, make eye contact and only go when you're sure they've seen you.",
+      "rule": "RVV 1990 Art. 80 - shark teeth mean give way. With no markings, priority on the ring isn't clear - don't assume it either way.",
+      "tip": "No teeth? Don't bet on priority. Slow down and read the driver."
     },
     "status": "active"
   },
@@ -1995,22 +1995,26 @@
     "skill": "Roundabouts",
     "difficulty": "easy",
     "type": "scenario_decision",
-    "prompt": "You're cycling on a roundabout's dedicated cycle ring. A car at an entry point crosses your ring path to join the roundabout. Who has priority?",
+    "prompt": "You're cycling on a roundabout's dedicated cycle ring. A car wants to cross your path to join the roundabout. How do you know who goes first?",
     "options": [
       {
         "id": "a",
-        "label": "The car - it is entering the roundabout and has momentum"
+        "label": "The car goes first - it's entering the roundabout and has momentum"
       },
       {
         "id": "b",
-        "label": "You - cyclists on a dedicated ring have priority over entering and exiting cars"
+        "label": "Look at the markings - shark teeth facing the car mean it must give way to you"
+      },
+      {
+        "id": "c",
+        "label": "You go first - cyclists on a cycle ring always have priority"
       }
     ],
     "correct": "b",
     "feedback": {
-      "body": "A dedicated cycle ring gives cyclists priority over cars both entering and leaving the roundabout. This is confirmed by shark teeth facing the car at each crossing point. The key distinction: with a cycle ring, you have priority; without one, you are equal traffic.",
-      "rule": "Cyclists on a dedicated roundabout cycle ring have priority over cars at all crossing points.",
-      "tip": "Cycle ring = priority over all cars. No ring = no assumed priority."
+      "body": "Priority on a cycle ring comes from the markings, not from the ring itself. Shark teeth and a give-way sign facing the car mean it must let you go first. In towns, that's how most cycle rings are laid out. Outside built-up areas it's often the other way round: shark teeth on your path mean you give way.",
+      "rule": "RVV 1990 Art. 80 - shark teeth mean give way to traffic on the crossing road. Sign B6 means the same.",
+      "tip": "Find the teeth. They point at whoever gives way."
     },
     "status": "active"
   },
@@ -2755,7 +2759,7 @@
     "skill": "Roundabouts",
     "difficulty": "medium",
     "type": "true_false",
-    "prompt": "At most Dutch roundabouts, cyclists on the outer cycle ring have priority over cars entering and exiting.",
+    "prompt": "Cyclists on a roundabout's cycle ring always have priority over cars entering and exiting.",
     "options": [
       {
         "id": "a",
@@ -2766,11 +2770,11 @@
         "label": "False"
       }
     ],
-    "correct": "a",
+    "correct": "b",
     "feedback": {
-      "body": "At most modern Dutch roundabouts the outer cycle ring has priority. Cars entering and exiting must yield to cyclists on the ring, confirmed by shark teeth at each crossing point.",
-      "rule": "CROW / RVV - roundabouts with cycle priority are marked with shark teeth facing cars at entry and exit points.",
-      "tip": "Look for shark teeth at car entry/exit points to confirm your priority."
+      "body": "It depends on the markings. In towns, most cycle rings give cyclists priority, shown by shark teeth and a give-way sign facing the cars. Outside built-up areas the Dutch design guidelines usually put cyclists on the giving-way side instead, with shark teeth on the cycle path. Check the markings at every crossing.",
+      "rule": "RVV 1990 Art. 80 - shark teeth mean give way. Priority on the ring depends on which side the teeth are on.",
+      "tip": "Teeth facing the car = you go. Teeth facing you = you wait."
     },
     "status": "archived"
   },
@@ -2813,26 +2817,26 @@
     "skill": "Roundabouts",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You're on a roundabout cycle ring. A car is approaching to exit across your path. You look at the road surface and see NO shark teeth. Who has priority?",
+    "prompt": "You're on a roundabout cycle ring. A car is approaching to exit across your path. You look at the road surface and see NO shark teeth or give-way signs. What's the right call?",
     "options": [
       {
         "id": "a",
-        "label": "You - cyclists always have priority on roundabout cycle rings"
+        "label": "Ride on - cyclists always have priority on roundabout cycle rings"
       },
       {
         "id": "b",
-        "label": "The car - without shark teeth, cyclist priority is not established"
+        "label": "Slow down and be ready to give way - without markings, priority isn't clear"
       },
       {
         "id": "c",
-        "label": "Whoever is already moving"
+        "label": "Ride on - whoever is already moving goes first"
       }
     ],
     "correct": "b",
     "feedback": {
-      "body": "Cyclist priority at a roundabout ring depends on the shark teeth markings - it is not automatic. Without shark teeth at that crossing point, you cannot assume priority and normal rules apply.",
-      "rule": "Cyclist ring priority requires shark teeth facing the cars. Without them, no priority is established.",
-      "tip": "No shark teeth = no cyclist priority. Scan before assuming."
+      "body": "Priority on a cycle ring comes from the markings: shark teeth and a give-way sign facing the cars (RVV art. 80, sign B6). Without them there's no clear answer. A car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18) - but whether a separate cycle ring counts as the same road depends on the layout. If the law isn't clear, the driver won't be sure either. Slow down, make eye contact and only go when you're sure they've seen you.",
+      "rule": "RVV 1990 Art. 80 - shark teeth mean give way. With no markings, priority on the ring isn't clear - don't assume it either way.",
+      "tip": "No teeth? Don't bet on priority. Slow down and read the driver."
     },
     "status": "draft"
   },
@@ -2889,7 +2893,7 @@
     "correct": "d",
     "feedback": {
       "body": "Signal right as you pass the exit just before the one you want. This gives cars and other cyclists at your exit enough time to see you are leaving. Signalling too early is confusing; too late gives no warning.",
-      "rule": "RVV 1990 - signal right when leaving a roundabout, timed at the prior exit.",
+      "rule": "RVV 1990 Art. 17 - signal before changing direction. Signalling as you pass the exit before yours is the standard advice.",
       "tip": "Pass the prior exit, then signal. Too early = confusing."
     },
     "status": "draft"

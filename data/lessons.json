@@ -156,15 +156,15 @@
     "Roundabouts": {
       "easy": {
         "title": "Dutch roundabouts",
-        "body": "At most Dutch roundabouts, cyclists on the outer ring path have priority over cars entering and exiting. This priority is confirmed by shark teeth painted on the road facing the car entry and exit points. Without shark teeth, there is no assumed cyclist priority."
+        "body": "Many Dutch roundabouts have a separate cycle ring around the outside. Whether you have priority on it depends on the markings: shark teeth and a give-way sign facing the cars mean they must let you go first. In towns that's the usual layout. If the teeth face you, you give way."
       },
       "medium": {
         "title": "Roundabout priority in practice",
-        "body": "Cyclist ring priority only applies where shark teeth face the cars - it is not automatic at every roundabout. Without a separate cycle ring, cyclists join the main traffic flow and follow the same rules as cars. Signal right as you pass the exit before the one you want."
+        "body": "Priority on a cycle ring comes from the markings, not from the ring itself. In towns, most cycle rings have shark teeth facing the cars; outside built-up areas the teeth often face cyclists instead. Without a separate cycle ring, you ride on the roundabout with the cars and give way at the entry like they do. Signal right as you pass the exit before the one you want."
       },
       "hard": {
         "title": "Roundabouts - when priority applies and when it doesn't",
-        "body": "Cyclist priority on a roundabout ring is established by shark teeth facing the cars at entry and exit points - it's not automatic. Without a separate cycle ring, cyclists join the main flow as regular traffic. Without shark teeth, normal right-before-left applies. Cyclist ring priority applies to cars - not to pedestrians crossing the ring path. Signal right as you pass the exit before the one you want."
+        "body": "Dutch law has no special roundabout rule: priority comes from the signs and markings at each crossing. Shark teeth (RVV art. 80) and the give-way sign B6 show who gives way. The Dutch design guidelines (CROW) recommend giving cyclists on the ring priority inside built-up areas, and most town roundabouts follow that. Outside built-up areas they recommend the opposite, so the teeth face cyclists. With no markings at all, priority isn't clear: a car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18), but whether a separate ring counts as the same road depends on the layout - so slow down and don't assume. Without a cycle ring, you're regular traffic: give way at the entry and signal right as you pass the exit before yours (art. 17 requires a signal; the timing is standard advice). Any priority you have on the ring is over cars, not over pedestrians on a zebra."
       }
     },
     "City Cycling": {
