@@ -263,9 +263,9 @@ export default function ModuleSessionPage() {
             ) : (
               /* End of free preview */
               <div className="animate-fade-up text-center">
-                <p className="font-mono text-xs text-stone-400 mb-6">
+                <h2 className="font-display font-semibold text-xl text-stone-900 mb-6">
                   Free preview complete
-                </p>
+                </h2>
 
                 {nextModule && (
                   <Button
