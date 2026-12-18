@@ -51,6 +51,7 @@ vi.mock("@/lib/supabase", () => ({
 
 import { useAuthBootstrap } from "@/hooks/useAuthBootstrap";
 import { useAuth } from "@/hooks/useAuth";
+import { useAppStore } from "@/stores/appStore";
 
 const session = {
   user: { id: "user-1", email: "rider@example.com" },
@@ -103,6 +104,25 @@ describe("useAuthBootstrap", () => {
     expect(profileFetches).toBe(1);
 
     releaseDataCalls();
+  });
+
+  // The repeat event used to clear authLoading while the first sync was still
+  // awaiting the profile, so a hard refresh showed "Sign in" for a beat.
+  it("never reports signed-out while a restored session is still syncing", async () => {
+    useAppStore.setState({ user: null, authLoading: true });
+    renderHook(() => useAuthBootstrap());
+    await waitFor(() => expect(capturedCallback).not.toBeNull());
+
+    capturedCallback!("INITIAL_SESSION", session);
+    capturedCallback!("SIGNED_IN", session);
+    await flush();
+
+    const { user, authLoading } = useAppStore.getState();
+    expect(user?.id).toBe("user-1");
+    expect(authLoading).toBe(true);
+
+    releaseDataCalls();
+    await waitFor(() => expect(useAppStore.getState().authLoading).toBe(false));
   });
 
   // Nine components call useAuth() - one only wants isPremium. Each extra

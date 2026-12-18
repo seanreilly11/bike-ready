@@ -124,7 +124,6 @@ export function useAuthBootstrap(): void {
     const handleSignedIn = async (sessionUser: User) => {
       try {
         const premium = await fetchProfile(sessionUser.id);
-        useAppStore.getState().setUser(sessionUser);
         if (premium !== null) useAppStore.getState().setPremium(premium);
         // Lets the account dialog tell a returning user to reuse their email.
         markSignedIn();
@@ -203,11 +202,15 @@ export function useAuthBootstrap(): void {
         setAuthLoading(false);
         return;
       }
-      if (syncedUserId.current === sessionUser.id) {
-        setAuthLoading(false);
-        return;
-      }
+      // Repeat event for a user already syncing (or synced). Leave authLoading
+      // alone: the in-flight handleSignedIn clears it in its finally. Clearing
+      // it here used to drop the loading state before the user was set, so a
+      // hard refresh flashed "Sign in" for a beat.
+      if (syncedUserId.current === sessionUser.id) return;
       syncedUserId.current = sessionUser.id;
+      // Local store write only - safe inside the auth lock. Puts the user on
+      // screen now; authLoading stays true until premium is resolved.
+      useAppStore.getState().setUser(sessionUser);
       // auth-js runs subscribers INSIDE its auth lock and awaits them before
       // releasing it, while every supabase-js data call awaits that same lock
       // (PostgREST resolves its token through auth.getSession()). Awaiting a

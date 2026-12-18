@@ -216,7 +216,7 @@ export default function ModuleSessionPage() {
                   You&apos;ve seen all {moduleQuestions.length} questions in{" "}
                   {mod.title}.
                 </p>
-                {!user && (
+                {!isAuthLoading && !user && (
                   <div className="bg-orange-light border border-orange-mid rounded-lg p-4 mb-6 text-sm text-stone-600">
                     You&apos;ve answered {progress.getTotalSeen()} question
                     {progress.getTotalSeen() === 1 ? "" : "s"} - saved only on
