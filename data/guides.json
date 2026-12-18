@@ -10,7 +10,7 @@
     "faqs": [
       {
         "q": "Do I need to wear a helmet to cycle in the Netherlands?",
-        "a": "No. There is no legal requirement to wear a helmet, and most Dutch people don't. The one exception is speed pedelec riders (fast e-bikes up to 45km/h), who are legally required to wear an approved helmet."
+        "a": "No. There is no legal requirement to wear a helmet, and most Dutch people don't. Helmets are only required for moped riders, which includes snorfiets riders and speed pedelecs (fast e-bikes up to 45km/h)."
       },
       {
         "q": "Can I use my phone while cycling in the Netherlands?",
@@ -32,7 +32,7 @@
       },
       {
         "heading": "Helmets",
-        "body": "There is no legal requirement to wear a helmet when cycling in the Netherlands. Most Dutch people don't wear one, and you'll notice this immediately - entire families cycling without helmets, children on the back of cargo bikes, business commuters in suits. The infrastructure is designed around cycling being safe enough without them.\n\nThat said, it's entirely your choice. If you're coming from a country where helmets are standard, wearing one here won't get you strange looks - it's just not expected. Speed pedelec riders (the fast e-bikes that go up to 45km/h) are the one exception: they are legally required to wear an approved helmet."
+        "body": "There is no legal requirement to wear a helmet when cycling in the Netherlands. Most Dutch people don't wear one, and you'll notice this immediately - entire families cycling without helmets, children on the back of cargo bikes, business commuters in suits. The infrastructure is designed around cycling being safe enough without them.\n\nThat said, it's entirely your choice. If you're coming from a country where helmets are standard, wearing one here won't get you strange looks - it's just not expected. The exception is mopeds: snorfiets riders and speed pedelec riders (the fast e-bikes that go up to 45km/h) are legally required to wear an approved helmet."
       },
       {
         "heading": "Speed limits apply to you",
@@ -56,11 +56,11 @@
       },
       {
         "heading": "Cycling in the dark",
-        "body": "The Netherlands gets dark early in winter - by 4:30pm in December you'll be cycling in complete darkness. Active front and rear lights are legally required after sunset, and in practice you want them any time visibility is poor. Rain, fog, and heavy cloud cover can make you invisible to cars even during the day.\n\nThe most common setup is a USB-rechargeable clip-on light for the front and rear. They cost around €15–30 for a decent set at any Dutch bike shop. The front light should be white or yellow, the rear must be red. Flashing mode is tolerated by police but a steady beam is generally more visible to drivers - flashing lights make it harder for other road users to judge your distance and speed.\n\nReflectors are a separate requirement and must be fitted permanently - a red rear reflector, plus reflectors on your pedals and in your wheel spokes. These are considered equipment, not lighting, and must be present at all times regardless of whether it's light or dark."
+        "body": "The Netherlands gets dark early in winter - by 4:30pm in December you'll be cycling in complete darkness. Active front and rear lights are legally required after sunset, and in practice you want them any time visibility is poor. Rain, fog, and heavy cloud cover can make you invisible to cars even during the day.\n\nThe most common setup is a USB-rechargeable clip-on light for the front and rear. They cost around €15–30 for a decent set at any Dutch bike shop. The front light should be white or yellow, the rear must be red. Lights must be steady: flashing lights are not allowed by law, and they make it harder for other road users to judge your distance and speed.\n\nReflectors are a separate requirement and must be fitted permanently - a red rear reflector, plus yellow reflectors on your pedals and white or yellow reflectors on your tyres or wheel rims (spoke reflectors don't count). These are considered equipment, not lighting, and must be present at all times regardless of whether it's light or dark."
       },
       {
         "heading": "Getting a bike",
-        "body": "Most expats buy a second-hand bike within the first week. Shops like Decathlon sell new city bikes from around €300, but the Dutch second-hand market is enormous - Marktplaats, Facebook Marketplace, and local bike shops all sell refurbished bikes for €50–150. Budget bikes (known as stadsfiets or omafiets) are perfectly adequate for daily commuting.\n\nWhatever you buy, check that it has a working bell, two working brakes, and functioning lights or mounts for clip-on lights. These are legal requirements and the things most likely to be missing on a cheap second-hand bike. A good lock is also essential - bike theft is common in Dutch cities, so invest in a sturdy ring lock (slot) plus a chain lock for leaving the bike overnight."
+        "body": "Most expats buy a second-hand bike within the first week. Shops like Decathlon sell new city bikes from around €300, but the Dutch second-hand market is enormous - Marktplaats, Facebook Marketplace, and local bike shops all sell refurbished bikes for €50–150. Budget bikes (known as stadsfiets or omafiets) are perfectly adequate for daily commuting.\n\nWhatever you buy, check that it has a working bell, a working brake (two separate brakes if it only has rim brakes), and functioning lights or mounts for clip-on lights. These are legal requirements and the things most likely to be missing on a cheap second-hand bike. A good lock is also essential - bike theft is common in Dutch cities, so invest in a sturdy ring lock (slot) plus a chain lock for leaving the bike overnight."
       }
     ]
   },
@@ -109,11 +109,11 @@
       },
       {
         "heading": "The full priority hierarchy",
-        "body": "When multiple priority rules apply at the same junction, there's a hierarchy that determines which one wins. From highest to lowest:\n\nEmergency vehicles with lights and sirens active take absolute priority over everything. When you see or hear them, move to the right and stop.\n\nTrams are next. Tram priority overrides traffic lights, priority road signs, and right-before-left. A tram always has right of way regardless of what other signals or markings say.\n\nThen come specific road markings and signs - shark teeth, priority road signs, traffic lights. These override the default.\n\nRight-before-left sits at the bottom as the fallback. It only applies when nothing else does - no signs, no markings, no traffic lights.\n\nIn practice, most junctions have some kind of marking or signal, so right-before-left applies less often than you'd expect. But when it does apply, it applies absolutely."
+        "body": "When multiple priority rules apply at the same junction, there's a legal order that decides which one wins. From highest to lowest:\n\nInstructions from police or traffic controllers, and emergency vehicles with blue lights and a siren. When you see or hear an emergency vehicle, make way - move aside and stop if you need to.\n\nTraffic lights come next. They take precedence over priority signs.\n\nThen signs and road markings - shark teeth, priority road signs. These override the basic rules.\n\nThe basic rules sit at the bottom as the fallback: right-before-left, with one exception for trams, which you give way to at junctions. They only apply when nothing above them does - no signs, no markings, no traffic lights.\n\nTrams follow signs and lights like everyone else, but they can't swerve or stop quickly. Whatever the rules say, look for trams before you cross tracks.\n\nIn practice, most junctions have some kind of marking or signal, so right-before-left applies less often than you'd expect. But when it does apply, it applies absolutely."
       },
       {
         "heading": "When rules interact",
-        "body": "The tricky situations arise when two rules apply at the same time. You're on a priority road, but shark teeth are painted at a specific crossing. You have a green cyclist light, but a tram is crossing on its own green phase. A car is turning right across your path, but you also have shark teeth on your side.\n\nThe approach is always the same: work down the hierarchy. Check for emergency vehicles first. Then trams. Then markings and signs. Then right-before-left. The highest-ranking rule wins. If shark teeth override right-before-left, and a priority road sign overrides shark teeth, then the sign wins.\n\nThe common mistake is to fixate on one rule and ignore the others. Right-before-left is the rule most expats learn first, so they apply it everywhere - even at junctions where markings clearly indicate otherwise. Always scan for markings before reverting to the default."
+        "body": "The tricky situations arise when two rules apply at the same time. You're on a priority road, but shark teeth are painted at a specific crossing. You have a green cyclist light, but a tram is crossing on its own green phase. A car is turning right across your path, but you also have shark teeth on your side.\n\nThe approach is always the same: work down the hierarchy. Check for emergency vehicles first. Then traffic lights. Then signs and markings. Then right-before-left, with trams as the exception. The highest-ranking rule wins. And whatever the rules say, look for trams - they can't stop in time if you misjudge it.\n\nThe common mistake is to fixate on one rule and ignore the others. Right-before-left is the rule most expats learn first, so they apply it everywhere - even at junctions where markings clearly indicate otherwise. Always scan for markings before reverting to the default."
       },
       {
         "heading": "Why right-before-left feels wrong",
@@ -136,7 +136,7 @@
     "faqs": [
       {
         "q": "Do trams have priority over cyclists in the Netherlands?",
-        "a": "Yes, absolutely. A tram always has right of way - even when you have a green cyclist light, because the tram runs on its own independent signal. Always scan for trams before crossing tracks, even on green."
+        "a": "At junctions without signs or lights, yes: you give way to trams, as an exception to right-before-left. Where lights or signs apply, they decide for trams too. But trams often run on their own signal phase and can't stop quickly, so always look for trams before crossing tracks, even on green."
       },
       {
         "q": "Who has priority when a car exits a driveway across a cycle path?",
@@ -144,7 +144,7 @@
       },
       {
         "q": "Can two cyclists ride side by side in the Netherlands?",
-        "a": "Yes, riding two abreast is legal on most roads. You must fall into single file to let a car or faster cyclist overtake. Three abreast is not allowed - two is the legal maximum."
+        "a": "Yes, two cyclists may ride side by side on any road or cycle path. Dropping into single file to let a car or faster cyclist pass is the safe, courteous thing to do. Three abreast is not allowed - two is the legal maximum."
       },
       {
         "q": "How should I cross tram tracks on a bike?",
@@ -153,8 +153,8 @@
     ],
     "sections": [
       {
-        "heading": "Trams have absolute priority",
-        "body": "Trams always have right of way. This is not a suggestion or a general guideline - it's absolute. Trams cannot swerve, they cannot stop quickly, and Dutch law gives them permanent priority over every other road user.\n\nThis means even if you have a green cyclist light and a tram is approaching on its own green phase, you must yield to the tram. Your green light controls you and cars - it does not control the tram. The tram's signal is independent, and its priority overrides yours.\n\nThis catches more expats off guard than any other rule. The instinct that 'green means go' is so deeply ingrained that it overrides caution. At any junction where tram tracks cross your path, scan for approaching trams before moving - even on green."
+        "heading": "Trams: what the law says, and why to look anyway",
+        "body": "Trams get special treatment in Dutch traffic law, but it's narrower than most people think. At junctions, the law makes one exception to right-before-left: you give way to trams. Signs, markings and traffic lights still apply to trams like everyone else.\n\nWhat makes trams dangerous is physics. They can't swerve, they take a long time to stop, and they're quieter than you'd expect. Trams often run on their own signal phase, so a green cyclist light doesn't mean the tracks are clear. If a tram is coming, let it pass - being right won't help you.\n\nThis catches more expats off guard than any other rule. The instinct that 'green means go' is so deeply ingrained that it overrides caution. At any junction where tram tracks cross your path, scan for approaching trams before moving - even on green."
       },
       {
         "heading": "Tram stops and passengers",
@@ -174,7 +174,7 @@
       },
       {
         "heading": "Scooters and speed pedelecs",
-        "body": "Dutch cycle paths have a growing mix of vehicles beyond regular bicycles. Scooters (snorfietsen, limited to 25km/h) are allowed on most cycle paths and will pass you regularly. Speed pedelecs - fast e-bikes capable of 45km/h - are now required to ride on the road rather than cycle paths in most cities, but you'll still encounter them.\n\nThe speed difference between a regular cyclist doing 18km/h and a speed pedelec doing 40km/h is significant. When checking over your shoulder before turning or changing position, watch for fast-approaching e-bikes and scooters - they close the gap much faster than you'd expect from a two-wheeled vehicle on a cycle path."
+        "body": "Dutch cycle paths have a growing mix of vehicles beyond regular bicycles. Scooters (snorfietsen, limited to 25km/h) are allowed on most cycle paths and will pass you regularly. Speed pedelecs - fast e-bikes capable of 45km/h - count as mopeds: they ride on the road unless a path is signed for mopeds too (the cycle/moped path sign), so you'll still meet them on some paths.\n\nThe speed difference between a regular cyclist doing 18km/h and a speed pedelec doing 40km/h is significant. When checking over your shoulder before turning or changing position, watch for fast-approaching e-bikes and scooters - they close the gap much faster than you'd expect from a two-wheeled vehicle on a cycle path."
       },
       {
         "heading": "Cars at driveways and parking exits",
@@ -201,7 +201,7 @@
       },
       {
         "q": "What is a fietsstraat (bike street)?",
-        "a": "A fietsstraat is a road where cyclists are the primary users and cars are guests ('auto te gast'). It has a red road surface, cars may not overtake you, and a car behind must follow at your pace. You don't need to pull over."
+        "a": "A fietsstraat is a road where cyclists are the primary users and cars are guests ('auto te gast'). It usually has a red road surface, and drivers are expected to stay behind you rather than squeeze past. It's a design, not a legal category, so overtaking isn't actually banned - but you don't need to pull over or speed up."
       },
       {
         "q": "Can I cycle the wrong way down a one-way street?",
@@ -235,7 +235,7 @@
       },
       {
         "heading": "Fietsstraat - the bike street",
-        "body": "A fietsstraat is a bike street - a road where cyclists are the primary users and cars are guests. You'll recognise them by the red road surface, the 'FIETSSTRAAT' text painted on the ground, and signs reading 'auto te gast' (cars are guests).\n\nOn a fietsstraat, cyclists have full use of the road. Cars may not overtake cyclists. If a car is behind you, maintain your pace and your position - the car must follow and wait. You don't need to pull over or speed up.\n\nFietsstraten are common in city centres and residential areas where cycling is the dominant traffic mode. They're one of the most pleasant roads to cycle on, once you trust that the rules really do apply."
+        "body": "A fietsstraat is a bike street - a road where cyclists are the primary users and cars are guests. You'll recognise them by the red road surface, the 'FIETSSTRAAT' text painted on the ground, and signs reading 'auto te gast' (cars are guests).\n\nOn a fietsstraat, cyclists are the main users of the road and drivers are expected to adapt. A fietsstraat has no special legal status, though: there's no overtaking ban, and the normal traffic rules apply, including right-before-left at junctions. If a car is behind you, keep your pace - most drivers will wait, and a few will pass when there's room. You don't need to pull over or speed up.\n\nFietsstraten are common in city centres and residential areas where cycling is the dominant traffic mode. They're one of the most pleasant roads to cycle on, once you get used to cars hanging back."
       },
       {
         "heading": "The knooppunten system",
@@ -280,7 +280,7 @@
     "sections": [
       {
         "heading": "Lights - what you need and when",
-        "body": "Between sunset and sunrise, your bicycle must have a white or yellow front light and a red rear light. Both must be active lights - not just reflectors. A rear reflector alone is not sufficient after dark. Each missing light can get you a fine of €75 (2026 amount, plus €9 admin costs).\n\nReflectors are a separate requirement. Your bicycle must have a red rear reflector fitted at all times - day and night. Reflectors are considered permanent equipment, not something you only need after dark. Pedal reflectors and wheel reflectors are also required, though enforcement of these is less strict than the front and rear lights.\n\nIn practice, the most common fine cyclists receive is for missing rear lights after dark. Clip-on USB-rechargeable lights are cheap and widely available at any Dutch bike shop - there's no reason to ride without them."
+        "body": "Between sunset and sunrise, your bicycle must have a white or yellow front light and a red rear light. Both must be active lights - not just reflectors. A rear reflector alone is not sufficient after dark. Riding without proper lights is a €75 fine (2026 amount, plus €9 admin costs), whether one light or both are missing.\n\nReflectors are a separate requirement. Your bicycle must have a red rear reflector fitted at all times - day and night. Reflectors are considered permanent equipment, not something you only need after dark. Pedal reflectors and wheel reflectors are also required, though enforcement of these is less strict than the front and rear lights.\n\nIn practice, the most common fine cyclists receive is for missing rear lights after dark. Clip-on USB-rechargeable lights are cheap and widely available at any Dutch bike shop - there's no reason to ride without them."
       },
       {
         "heading": "The bell",
@@ -296,7 +296,7 @@
       },
       {
         "heading": "Riding side by side",
-        "body": "Two cyclists may legally ride side by side on most Dutch roads. This surprises many expats who assume it must be illegal. It is not - Dutch traffic law explicitly allows it.\n\nThe obligation is to make way for overtaking traffic when riding abreast. If a car approaches from behind and cannot pass safely, you should fall into single file to let them through. But on wide roads, cycle paths, or fietsstraten, riding side by side is completely normal and expected.\n\nThree abreast is not allowed. Two is the legal maximum."
+        "body": "Two cyclists may legally ride side by side on any Dutch road or cycle path. This surprises many expats who assume it must be illegal. It is not - Dutch traffic law explicitly allows it.\n\nIf a car approaches from behind and can't pass safely, dropping into single file to let it through is the safe and courteous thing to do. But on wide roads, cycle paths, or fietsstraten, riding side by side is completely normal and expected.\n\nThree abreast is not allowed. Two is the legal maximum."
       },
       {
         "heading": "Cycling on the pavement",
@@ -312,11 +312,11 @@
       },
       {
         "heading": "What happens if you get a fine",
-        "body": "Cycling fines in the Netherlands are real and enforced. Police regularly conduct targeted checks, particularly in city centres, at tram junctions, and on popular commuter routes. Common fines (2026 amounts, plus €9 admin costs) include: holding a phone (€170), running a red light (€120), no lights after dark (€75 per light) and not using a mandatory cycle path (€75). Riding without a bell or on the pavement can also get you fined.\n\nYou'll receive either a paper fine on the spot or a digital one mailed to your registered address. Foreign nationals may be asked to pay immediately - carrying a bank card or some cash when cycling is advisable. Unpaid fines are escalated through the CJIB (Central Judicial Collection Agency) and can eventually affect your Dutch registration."
+        "body": "Cycling fines in the Netherlands are real and enforced. Police regularly conduct targeted checks, particularly in city centres, at tram junctions, and on popular commuter routes. Common fines (2026 amounts, plus €9 admin costs) include: holding a phone (€170), running a red light (€120), no lights after dark (€75) and not using a mandatory cycle path (€75). Riding without a working bell (€50) or on the pavement (€75) can also get you fined.\n\nYou'll receive either a paper fine on the spot or a digital one mailed to your registered address. Foreign nationals may be asked to pay immediately - carrying a bank card or some cash when cycling is advisable. Unpaid fines are escalated through the CJIB (Central Judicial Collection Agency) and the amount goes up if you don't pay on time."
       },
       {
         "heading": "Cycling with children",
-        "body": "Carrying a child on your bicycle is legal and extremely common in the Netherlands - this is the country of the bakfiets (cargo bike) after all. Children must be seated in an approved child seat or in a cargo bike designed for passengers. Children under eight must use a child seat or sit in a cargo bike; they cannot ride on the luggage rack.\n\nChildren on their own bicycles may cycle on the road from any age. Very young children are generally tolerated on the pavement, though technically the same rules apply. Once a child is cycling on the road, all normal traffic rules apply to them - including right-before-left, yielding at shark teeth, and obeying traffic lights."
+        "body": "Carrying a child on your bicycle is legal and extremely common in the Netherlands - this is the country of the bakfiets (cargo bike) after all. Children under eight must sit in a proper child seat, with support for their back, hands and feet, or in a cargo bike built for passengers - they can't ride on the luggage rack. From eight, one passenger may ride on the rack.\n\nChildren on their own bicycles may cycle on the road from any age. Very young children are generally tolerated on the pavement, though technically the same rules apply. Once a child is cycling on the road, all normal traffic rules apply to them - including right-before-left, yielding at shark teeth, and obeying traffic lights."
       }
     ]
   },
@@ -357,7 +357,7 @@
       },
       {
         "heading": "Prohibitions and restrictions",
-        "body": "Verboden means forbidden - you'll see this word on many Dutch signs. Verboden in te rijden means no entry. Inhalen verboden means no overtaking - and yes, this applies to cyclists too, not just cars.\n\nDoorrijden verboden means it's forbidden to continue driving or riding through - you'll see this at junctions where blocking the intersection is prohibited. Think of it as 'don't block the box.'\n\nGesloten means closed. Afgesloten means locked or closed off. Weg afgesloten means road closed."
+        "body": "Verboden means forbidden - you'll see this word on many Dutch signs. Verboden in te rijden means no entry. Inhalen verboden means no overtaking - on the standard sign (F1) this covers motor vehicles overtaking each other, not cyclists.\n\nDoorrijden verboden means it's forbidden to continue driving or riding through - you'll see this at junctions where blocking the intersection is prohibited. Think of it as 'don't block the box.'\n\nGesloten means closed. Afgesloten means locked or closed off. Weg afgesloten means road closed."
       },
       {
         "heading": "Exemptions and exceptions",

@@ -38,7 +38,7 @@
       {
         "id": "colour_red_border",
         "title": "Red border means prohibition",
-        "body": "A white circle with a red border prohibits whatever is shown inside. A bicycle inside means no cycling. A car means no motor vehicles. An empty white circle with just a red border means the road is closed in both directions to all traffic. The red is always the border, never the fill - that's what makes it a prohibition rather than a warning.",
+        "body": "A white circle with a red border prohibits whatever is shown inside. A bicycle inside means no cycling. A car means no motor vehicles. An empty white circle with just a red border means the road is closed in both directions to all vehicles. On a round sign, the red border is what makes it a prohibition; warning signs are triangles.",
         "examples": [
           "no_cycling",
           "no_cycling_mopeds",
@@ -54,8 +54,8 @@
       },
       {
         "id": "sash_red",
-        "title": "Red diagonal sash means 'end of'",
-        "body": "When a sign appears with a red diagonal line drawn through it, it means the rule that sign represents has ended. A mandatory cycle path sign with a red sash means 'end of mandatory cycle path' - from this point you may choose to ride on the road. A speed limit sign with a red sash means the speed limit zone has ended. The sash always means termination of the rule, not contradiction of it.",
+        "title": "Diagonal lines mean 'end of'",
+        "body": "Many signs have an 'end' version with diagonal lines through them. The mandatory cycle path sign with a red line through it (G12) means the mandatory path has ended - from this point you may choose to ride on the road. Other end signs, like the end of a priority road (B2) or of a speed limit, use black or grey diagonal stripes. Don't confuse these with no-parking signs, where the red line is part of the ban itself.",
         "examples": []
       },
       {
@@ -116,7 +116,7 @@
           "id": "no_cycling",
           "component": "no_cycling",
           "name": "No cycling",
-          "dutch_name": "Verboden fietsen",
+          "dutch_name": "Gesloten voor fietsen",
           "code": "C14",
           "description": "Cycling is not permitted on this road or path. You may generally still walk your bicycle through, though always check for additional restrictions.",
           "end_variant": null
@@ -143,9 +143,9 @@
           "id": "road_closed",
           "component": "road_closed",
           "name": "Road closed in both directions",
-          "dutch_name": "Gesloten voor alle verkeer",
+          "dutch_name": "Gesloten in beide richtingen",
           "code": "C1",
-          "description": "The road is closed to all traffic in both directions. No entry from either end.",
+          "description": "The road is closed in both directions to vehicles, riders and animals. No entry from either end. Pedestrians may still use it, including people walking a bike.",
           "end_variant": null
         },
         {
@@ -178,9 +178,9 @@
           "component": "fietsstraat",
           "name": "Bicycle street",
           "dutch_name": "Fietsstraat",
-          "code": "L51b",
-          "description": "Cyclists are the primary road users. Cars are guests (auto te gast) and may not overtake cyclists. Hold your position - the car behind you must wait.",
-          "end_variant": "A similar sign with grey diagonal lines means end of fietsstraat - normal traffic rules resume."
+          "code": null,
+          "description": "Cyclists are the main road users and cars are guests (auto te gast). It's a design, not a legal category: drivers are expected to stay behind you, but overtaking isn't banned. Ride at your normal pace - you don't need to pull over.",
+          "end_variant": "A similar sign with grey diagonal lines marks the end of the fietsstraat."
         },
         {
           "id": "cyclists_both_ways",

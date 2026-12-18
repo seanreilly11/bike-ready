@@ -24,7 +24,7 @@ export const LANDING_FAQS: FaqItem[] = [
   },
   {
     q: "Do I need a helmet to cycle in the Netherlands?",
-    a: "No. There is no legal helmet requirement and most Dutch cyclists do not wear one. The exception is speed pedelecs (fast e-bikes up to 45km/h), whose riders must wear an approved helmet.",
+    a: "No. There is no legal helmet requirement and most Dutch cyclists do not wear one. Helmets are only required for moped riders, which includes snorfiets riders and speed pedelecs (fast e-bikes up to 45km/h).",
   },
   {
     q: "I already cycle in my own country. Is this still useful?",

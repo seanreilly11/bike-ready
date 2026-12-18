@@ -4,8 +4,10 @@ These are facts I couldn't verify from the code or the Terms. The copy has been 
 
 ## Facts to confirm
 
-- [ ] **TODO: bell and pavement fines for 2026.** The old €35 (no bell) and €95 (riding on the pavement) amounts were removed from the guide copy because they weren't in the 2026 list you gave. Add them back to `data/guides.json` once confirmed. €35 and €95 still appear as *wrong* answer options in a few questions, which is fine.
-- [ ] **TODO: "no lights €75".** The copy treats this as €75 per missing light (front or rear). Confirm it isn't €75 total.
+- [x] **Bell and pavement fines.** Confirmed in the Feitenboekje 2026 (bell €50, pavement €75) and restored in the guide.
+- [x] **"No lights €75".** It is one fine for front and/or rear (R 438 k), not per light. Copy fixed.
+- [ ] **TODO: 2027 fines (1 Jan 2027).** Wait for the official Feitenboekje 2027. Proposed amounts: phone €180, red light €130, lights €80, cycle path €80. Then update `data/constants.ts` and every "(2026 amount)" in the data files.
+- [ ] **Fact-check items to decide.** See `docs/FACT_CHECK_2026.md` (roundabouts and 9 smaller items).
 - [ ] **TODO: payment methods.** The FAQ says "major credit and debit cards", which matches the Terms. Paddle may also show iDEAL, PayPal or Apple Pay. If they're enabled, update the FAQ (`data/faqs.ts`, `PURCHASE_FAQS`) and the Terms together.
 - [ ] **TODO: refund and access FAQ.** These answers repeat the Terms: a 14-day refund if no premium content has been opened, and access that doesn't expire. Confirm they still say what you intend.
 - [ ] **TODO: session length.** The cookie policy says the auth cookie lasts "until sign-out or 7 days", but CLAUDE.md says 30 days. Check the Supabase setting and fix whichever is wrong (`app/(legal)/cookies/page.tsx`, marked inline).
@@ -13,7 +15,7 @@ These are facts I couldn't verify from the code or the Terms. The copy has been 
 
 ## Content issues found
 
-- [ ] **signs_020 image mismatch.** The `no_parking` image shows an E3 sign (no parking for bicycles *and mopeds*), but the question explains it as E1 (no parking). Either swap the image or reword the explanation.
+- [x] **signs_020 image mismatch.** The explanation now matches the E3 image.
 - [ ] **"80+ scenarios".** I couldn't find this in the code, so it's probably in a social post or bio. There are 79 active questions: legal 14, priority 13, vocabulary 12, roadusers 11, infrastructure 11, signs 10, fundamentals 8. Say "79 scenarios" or "nearly 80".
 
 - [ ] **Onboarding is 4 steps, not 1.** CLAUDE.md describes a single-screen overlay, but the live one has 4 steps: welcome, rider profile, timeline, then plan. Its buttons still show arrows ("Get started →", "Continue →"). The arrows were left alone because the brief only asked for the header and final CTA.

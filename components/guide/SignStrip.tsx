@@ -1,13 +1,15 @@
 import Image from "next/image";
 import signsData from "@/data/signs-reference.json";
 import { SIGN_REFERENCE_IMAGES } from "@/data/signImages";
+import type { SignsCategory } from "@/types";
 
 interface SignStripProps {
   /** `component` keys from data/signs-reference.json that have a real photo */
   ids: string[];
 }
 
-const allSigns = signsData.sign_categories.flatMap((c) => c.signs);
+const categories: SignsCategory[] = signsData.sign_categories;
+const allSigns = categories.flatMap((c) => c.signs);
 
 // A short row of real Dutch sign photos with their Dutch and English names.
 // Signs without a photo are skipped, never drawn.
