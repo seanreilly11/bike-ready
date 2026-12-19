@@ -724,15 +724,15 @@
     "skill": "Tram",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You're at a junction waiting at a green cyclist light. You begin to move. A tram approaches on its own green phase, crossing your path. What do you do?",
+    "prompt": "Your cyclist light is green, but a tram is turning across your path and clearly continuing. What's safest?",
     "options": [
       {
         "id": "a",
-        "label": "Continue - you have a green light and entered the junction lawfully"
+        "label": "Continue - your green light means the tram must stop for you"
       },
       {
         "id": "b",
-        "label": "Stop and let the tram pass"
+        "label": "Stop or wait and let the tram pass"
       },
       {
         "id": "c",
@@ -741,9 +741,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "A green light means you may go, not that your path is clear. Trams often run on their own signal phase, and a tram can't swerve or stop quickly. Where the lights don't settle who goes first, the traffic rules do, and they give trams priority at junctions (RVV art. 15). Stop, let it pass, then carry on.",
-      "rule": "RVV 1990 Art. 15(2)(b) - give way to trams at junctions. A green light doesn't guarantee a clear path: look for trams before crossing tracks.",
-      "tip": "Green light ≠ tram yielded. Always scan for trams before crossing tracks."
+      "body": "Green isn't a guarantee the path is clear. A turning tram is exempt from the usual turning-yield rule (RVV art. 18(3)), and it can't swerve or stop quickly. If a tram is turning across your path and clearly continuing, the safest move is to stop or wait, let it pass, then carry on.",
+      "rule": "RVV 1990 Art. 18(3) - the usual turning-yield rule doesn't apply to tram drivers. A green light doesn't guarantee a clear path: look for trams before crossing tracks.",
+      "tip": "Green light doesn't mean the tracks are clear. Always scan for trams before crossing."
     },
     "status": "active"
   },
@@ -1035,7 +1035,7 @@
     "skill": "Roundabouts",
     "difficulty": "medium",
     "type": "multiple_choice",
-    "prompt": "You're cycling clockwise around a roundabout and want to take the third exit. When should you signal right?",
+    "prompt": "You're cycling anticlockwise around a roundabout and want to take the third exit. When should you signal right?",
     "options": [
       {
         "id": "a",
@@ -1358,26 +1358,26 @@
     "skill": "Right Before Left",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You and another cyclist reach an unmarked crossing on diagonal paths - neither of you is straight to the other's right. What's the rule here?",
+    "prompt": "You reach an unmarked crossing cycling north. Another cyclist approaches the same crossing from the west, on your left. There are no signs or markings. Who goes first?",
     "options": [
       {
         "id": "a",
-        "label": "Both stop and whoever moves first goes"
+        "label": "The other cyclist - they reached the crossing from a side path"
       },
       {
         "id": "b",
-        "label": "Right-before-left still applies - assess each other's relative position"
+        "label": "You - the other cyclist is on your left, so they must yield to you"
       },
       {
         "id": "c",
-        "label": "Diagonal approaches are always a tie - both yield"
+        "label": "Neither - unmarked crossings are always a tie, so both yield"
       }
     ],
     "correct": "b",
     "feedback": {
-      "body": "Right-before-left applies regardless of the angle. You need to assess whether the other cyclist is to your right or your left based on your direction of travel - not the abstract geometry of the crossing. The one whose relative right has the other approaching must yield.",
-      "rule": "RVV 1990 Art. 15 - right-before-left applies to relative positions, not angles.",
-      "tip": "Not sure who's right of whom? Track your direction, then look right."
+      "body": "At an unmarked, equal crossing, right-before-left applies. You're heading north and the other cyclist approaches from the west, which is on your left. You are on their right, so they must yield and you go first. If they had approached from the east, on your right, you would have to yield to them.",
+      "rule": "RVV 1990 Art. 15 - at equal junctions, give way to traffic approaching from your right.",
+      "tip": "Track your direction of travel, then check who is approaching from your right."
     },
     "status": "active"
   },
@@ -1470,7 +1470,7 @@
       "rule": "RVV 1990 Art. 15(2)(b) - give way to trams at junctions. Look for trams even on green.",
       "tip": "Green for you ≠ tram stopped. Scan for trams before every crossing."
     },
-    "status": "active"
+    "status": "archived"
   },
   {
     "id": "mixed_004",
@@ -1565,11 +1565,11 @@
     "skill": "Mixed Scenarios",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You're overtaking a slower cyclist on a fietspad. A car pulls up behind you both and starts overtaking. What should you do?",
+    "prompt": "You're overtaking a slower cyclist on a fietspad. A car pulls up behind you both, encroaching on the fietspad, and starts overtaking. What should you do?",
     "options": [
       {
         "id": "a",
-        "label": "Move aside - give the car room to pass safely"
+        "label": "Swerve aside immediately to give the car room"
       },
       {
         "id": "b",
@@ -1577,14 +1577,14 @@
       },
       {
         "id": "c",
-        "label": "Hold your line - the car is not permitted on the fietspad at all"
+        "label": "Don't swerve. Move back right when there's room and let the car pass safely"
       }
     ],
     "correct": "c",
     "feedback": {
-      "body": "Cars aren't allowed on a cycle path, whether it's mandatory (G11) or optional (G13). The car overtaking you isn't just being impatient; it's in the wrong place entirely. Hold your line: you have every right to be there and the car does not.",
+      "body": "Cars aren't allowed on a cycle path, whether it's mandatory (G11) or optional (G13), so the car is in the wrong place. But legal priority doesn't make it safe to block one. Don't swerve: finish your overtake smoothly, move back right when there's room, and let the car pass safely.",
       "rule": "G11 (mandatory) and G13 (optional) cycle paths are for cyclists - motor vehicles are not allowed.",
-      "tip": "If a car is on the fietspad, it's in the wrong place entirely."
+      "tip": "The car is in the wrong place, but don't enforce that with your bike. Stay predictable and let it pass safely."
     },
     "status": "active"
   },
