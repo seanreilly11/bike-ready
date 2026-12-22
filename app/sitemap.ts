@@ -8,6 +8,9 @@ import { SITE_URL, absoluteUrl } from "@/lib/seo";
 // date that is merely old is safer than one that moves without the content.
 const SITE_UPDATED = "2026-07-30";
 
+// Pages whose metadata/internal links changed in the Dec 2026 SEO pass.
+const SEO_UPDATED = "2026-12-22";
+
 // Legal pages change on their own schedule (operator details, policy edits),
 // so they carry their own date rather than riding SITE_UPDATED.
 const LEGAL_UPDATED = "2026-07-29";
@@ -32,17 +35,17 @@ const SIGN_IMAGES = [
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     // No trailing slash - matches the canonical Next emits for `canonical: "/"`.
-    { url: SITE_URL, lastModified: SITE_UPDATED },
-    { url: `${SITE_URL}/learn`, lastModified: SITE_UPDATED },
-    // /learn/[moduleId] is deliberately absent. Those are client-rendered,
+    { url: SITE_URL, lastModified: SEO_UPDATED },
+    // /learn and /learn/[moduleId] are deliberately absent and noindexed.
+    // Those are client-rendered,
     // gated session shells with no crawlable text - submitting them earns
     // "Crawled - currently not indexed" rows and teaches Google the sitemap
     // contains filler. The matching /guide/[moduleId] page is the indexable
     // version of the same topic.
-    { url: `${SITE_URL}/guide`, lastModified: SITE_UPDATED },
+    { url: `${SITE_URL}/guide`, lastModified: SEO_UPDATED },
     {
       url: `${SITE_URL}/guide/signs`,
-      lastModified: SITE_UPDATED,
+      lastModified: SEO_UPDATED,
       images: SIGN_IMAGES,
     },
     { url: `${SITE_URL}/guide/glossary`, lastModified: SITE_UPDATED },

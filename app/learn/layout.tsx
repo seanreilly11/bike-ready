@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   // PostHog referrers) can be chosen as the canonical URL. Child module pages
   // override it in their own generateMetadata.
   alternates: { canonical: "/learn" },
+  // Practice shells are for learners, not search: the matching /guide pages
+  // are the indexable version of each topic.
+  robots: { index: false, follow: true },
 };
 
 export default function LearnLayout({

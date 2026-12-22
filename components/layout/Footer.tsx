@@ -25,6 +25,20 @@ export function Footer() {
           </p>
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2" aria-label="Footer">
+          {[
+            { href: "/guide", label: "Guide" },
+            { href: "/guide/signs", label: "Road signs" },
+            { href: "/guide/glossary", label: "Glossary" },
+            { href: "/guide/legal", label: "Cycling fines" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs text-stone-400 hover:text-stone-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded"
+            >
+              {item.label}
+            </Link>
+          ))}
           <Link
             href="/privacy"
             className="text-xs text-stone-400 hover:text-stone-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded"

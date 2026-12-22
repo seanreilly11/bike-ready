@@ -31,20 +31,20 @@ const SHARE_DESCRIPTION =
   "Dutch cycling rules for expats: priority junctions, shark teeth, trams, signs and fines. Start free, no account needed.";
 
 export const metadata: Metadata = {
-  title: { absolute: "CycleDutch - Cycle safely in the Netherlands" },
+  title: { absolute: "Dutch Cycling Rules for Expats | CycleDutch" },
   description:
-    "Learn Dutch road rules, signs, and bike priority before your first ride. A short scenario-based course for expats. Know what to do before you ride.",
+    "Learn Dutch cycling rules before your first ride: priority, shark teeth, signs, trams and fines. Start free, no account needed. Full course €9.99 once.",
   alternates: { canonical: "/" },
   openGraph: {
     ...OG_DEFAULTS,
-    title: "CycleDutch - Cycle safely in the Netherlands",
+    title: "Dutch Cycling Rules for Expats | CycleDutch",
     description: SHARE_DESCRIPTION,
     url: "/",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CycleDutch - Cycle safely in the Netherlands",
+    title: "Dutch Cycling Rules for Expats | CycleDutch",
     description: SHARE_DESCRIPTION,
   },
 };
