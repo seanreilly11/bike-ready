@@ -142,7 +142,11 @@ export function productJsonLd({
     "@type": "Product",
     name,
     description,
-    brand: orgRef,
+    // Required for Merchant listings (GSC flagged it missing 22 Dec 2026).
+    // Reuses the homepage Open Graph card (app/opengraph-image.tsx).
+    image: absoluteUrl("/opengraph-image"),
+    // Brand, not the Organization node: Google rejects Organization here.
+    brand: { "@type": "Brand", name: "CycleDutch" },
     offers: {
       "@type": "Offer",
       price,
