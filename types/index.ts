@@ -299,6 +299,8 @@ export interface GuideEntry {
   subtitle: string;
   /** Keyword-targeted <title> tag. Falls back to `title` if absent. */
   seoTitle?: string;
+  /** Meta/OG/Article description. Falls back to `subtitle` if absent. */
+  seoDescription?: string;
   /** On-page H1. Falls back to `title` if absent. */
   h1?: string;
   /** ISO date (YYYY-MM-DD) used for Article dateModified + sitemap lastmod. */

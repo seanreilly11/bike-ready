@@ -9,13 +9,13 @@ import { breadcrumbJsonLd, OG_DEFAULTS, SITE_URL } from "@/lib/seo";
 export const metadata = {
   title: "Dutch Cycling Rules & Guides for Expats",
   description:
-    "Everything you need to know about cycling in the Netherlands. 6 in-depth guides covering priority rules, trams, roundabouts, legal requirements, and Dutch vocabulary, plus a visual signs reference.",
+    "Free Dutch cycling guides for expats: priority rules, shark teeth, road signs, fines, trams, roundabouts and Dutch cycling vocabulary, explained in English.",
   alternates: { canonical: "/guide" },
   openGraph: {
     ...OG_DEFAULTS,
     title: "Dutch Cycling Rules & Guides for Expats",
     description:
-      "6 guides, a glossary, and a complete signs reference. The rules Dutch cyclists follow instinctively - explained for newcomers.",
+      "Free Dutch cycling guides for expats: priority rules, shark teeth, road signs, fines, trams, roundabouts and Dutch cycling vocabulary, explained in English.",
     url: "/guide",
     type: "website",
   },
@@ -55,6 +55,38 @@ export default function GuideLandingPage() {
           subtitle="Free reference guides, glossary, and signs reference for cycling in the Netherlands."
         />
 
+        <p className="text-stone-600 text-sm leading-relaxed mb-6 max-w-2xl">
+          New to cycling in the Netherlands? Start with{" "}
+          <Link
+            href="/guide/fundamentals"
+            className="underline underline-offset-2 hover:text-stone-900 transition-colors"
+          >
+            the fundamentals
+          </Link>
+          , then{" "}
+          <Link
+            href="/guide/priority"
+            className="underline underline-offset-2 hover:text-stone-900 transition-colors"
+          >
+            priority rules and shark teeth
+          </Link>
+          ,{" "}
+          <Link
+            href="/guide/signs"
+            className="underline underline-offset-2 hover:text-stone-900 transition-colors"
+          >
+            Dutch road signs
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/guide/legal"
+            className="underline underline-offset-2 hover:text-stone-900 transition-colors"
+          >
+            cycling fines and legal rules
+          </Link>
+          .
+        </p>
+
         <div className="flex flex-col gap-3">
           {guides.map((guide, i) => (
             <Link
@@ -86,6 +118,47 @@ export default function GuideLandingPage() {
                       aria-hidden="true"
                     />
                   </div>
+                </div>
+              </Card>
+            </Link>
+          ))}
+          {[
+            {
+              href: "/guide/signs",
+              title: "Dutch road signs explained",
+              subtitle:
+                "Blue mandatory circles, red prohibitions, priority diamonds and uitgezonderd sub-signs",
+            },
+            {
+              href: "/guide/glossary",
+              title: "Dutch cycling glossary",
+              subtitle: "Dutch cycling terms translated, with pronunciation",
+            },
+          ].map((item, i) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 rounded-lg animate-fade-up"
+              style={{ animationDelay: `${(guides.length + i) * 60}ms` }}
+            >
+              <Card hover>
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex-1 min-w-0">
+                    <h2 className="font-display font-semibold text-stone-900 text-sm group-hover:text-orange transition-colors duration-150">
+                      {item.title}
+                    </h2>
+                    <p
+                      className="text-stone-600 text-xs mt-0.5 line-clamp-1"
+                      title={item.subtitle}
+                    >
+                      {item.subtitle}
+                    </p>
+                  </div>
+                  <ChevronRight
+                    size={16}
+                    className="text-stone-400 group-hover:text-orange transition-colors duration-150 flex-shrink-0"
+                    aria-hidden="true"
+                  />
                 </div>
               </Card>
             </Link>

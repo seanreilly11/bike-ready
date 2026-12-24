@@ -15,6 +15,7 @@ export async function generateMetadata({
     // Overrides the parent layout's /learn canonical, which would otherwise
     // point every module page at the index.
     alternates: { canonical: `/learn/${mod.id}` },
+    robots: { index: false, follow: true },
   };
 }
 

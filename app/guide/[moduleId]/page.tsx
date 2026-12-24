@@ -23,15 +23,16 @@ export async function generateMetadata({
   if (!guide) return {};
 
   const title = guide.seoTitle ?? guide.title;
+  const description = guide.seoDescription ?? guide.subtitle;
   const path = `/guide/${guide.moduleId}`;
   return {
     title,
-    description: guide.subtitle,
+    description,
     alternates: { canonical: path },
     openGraph: {
       ...OG_DEFAULTS,
       title,
-      description: guide.subtitle,
+      description,
       url: path,
       type: "article",
       publishedTime: guide.publishedAt,
@@ -68,7 +69,7 @@ export default async function ModuleGuidePage({
         data={[
           articleJsonLd({
             headline: `${guide.title} - Dutch Cycling Guide`,
-            description: guide.subtitle,
+            description: guide.seoDescription ?? guide.subtitle,
             path,
             datePublished: guide.publishedAt,
             dateModified: guide.updatedAt,
