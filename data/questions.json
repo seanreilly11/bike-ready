@@ -662,11 +662,11 @@
     "skill": "Dutch Words",
     "difficulty": "hard",
     "type": "multiple_choice",
-    "prompt": "An older sign at a path entrance reads 'Rijwielpad'. What kind of path is this, and who may use it?",
+    "prompt": "An older text board at a path entrance reads 'Rijwielpad', with no round blue or rectangular cycle-path sign. What does the word itself tell you?",
     "options": [
       {
         "id": "a",
-        "label": "A mandatory cycle path - cyclists must use it, motor vehicles prohibited"
+        "label": "It's a mandatory cycle path - cyclists must use it"
       },
       {
         "id": "b",
@@ -674,7 +674,7 @@
       },
       {
         "id": "c",
-        "label": "A cycle path you may use but don't have to - cars may not use it"
+        "label": "It's a cycle path, but the word alone doesn't say whether use is mandatory or who else may use it"
       },
       {
         "id": "d",
@@ -683,9 +683,9 @@
     ],
     "correct": "c",
     "feedback": {
-      "body": "'Rijwiel' is an old formal word for bicycle and 'pad' means path, so a rijwielpad is simply a cycle path (fietspad). Treat a text board like this the same as the rectangular 'fietspad' sign (G13): the path is for cyclists and cars may not use it, but you may ride on the road instead. Only the round blue bicycle sign (G11) makes a cycle path mandatory.",
-      "rule": "Vocabulary: rijwiel = bicycle (formal), pad = path. RVV 1990 Art. 5 - only the round blue G11/G12a signs make a cycle path mandatory.",
-      "tip": "Rijwielpad = old word for fietspad. No round blue sign = your choice."
+      "body": "'Rijwiel' is an old formal word for bicycle and 'pad' means path, so rijwielpad simply means cycle path. The word or text board alone does not make it mandatory, optional, or car-free - that depends on the sign: round blue G11/G12a is mandatory, rectangular G13 is optional. Check the actual sign and any sub-signs.",
+      "rule": "Vocabulary: rijwiel = bicycle (formal), pad = path. RVV 1990 Art. 5 - G11/G12a mandatory, G13 optional.",
+      "tip": "Rijwielpad = cycle path. The sign, not the word, sets the rules."
     },
     "status": "active"
   },
@@ -824,9 +824,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "A pedestrian not at a designated crossing does not have legal priority. However, you are still obligated to do everything possible to avoid a collision. Being legally in the right doesn't help anyone if there's an accident.",
-      "rule": "Pedestrians only have legal priority at designated crossings. Cyclists must still avoid collisions everywhere.",
-      "tip": "No crossing = no legal priority for them. But you still can't hit them."
+      "body": "A pedestrian crossing mid-block, away from a zebra, does not generally have priority - but that is not the whole picture. You must still let pedestrians go first when you turn across their path (Art. 18), give blind people and people who have difficulty moving priority anywhere (Art. 49(1)), and let boarding or alighting passengers pass (Art. 52); in an erf, pedestrians may use the full width (Art. 44). And everywhere, you must avoid hitting anyone.",
+      "rule": "RVV 1990 Art. 18, 44, 49(1) and 52 - pedestrian priority is not limited to zebra crossings.",
+      "tip": "No zebra usually means no priority for them - but you still can't hit them, and some pedestrians always go first."
     },
     "status": "active"
   },
@@ -836,7 +836,7 @@
     "skill": "Pedestrians",
     "difficulty": "medium",
     "type": "multiple_choice",
-    "prompt": "You're cycling through a busy market street. There's no cycle path, and people are walking in the road between the stalls. What should you do?",
+    "prompt": "You're cycling through a busy market street signed as an erf/shared street where cycling is allowed. There's no cycle path, and people are walking in the road between the stalls. What should you do?",
     "options": [
       {
         "id": "a",
@@ -857,9 +857,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "When pedestrians are legally using a shared road space, you must adapt your speed and behaviour to pass them safely. You don't have to dismount, but you do need to slow down and give them space. Continuous bell-ringing is not a solution.",
-      "rule": "Cyclists must not endanger other road users. Adapt speed to conditions.",
-      "tip": "Shared space = shared respect. Slow down, pass safely."
+      "body": "In an erf or shared street where cycling is allowed, pedestrians may use the full width of the road, so adapt your speed and pass safely. But check the signing first: many market streets are a voetgangersgebied (G7) or closed at market times, where you must dismount unless a sub-sign permits cycling.",
+      "rule": "RVV 1990 Art. 44 - in an erf, pedestrians may use the full width. A G7 market street means dismount unless a sub-sign allows cycling.",
+      "tip": "Shared street = slow down. G7 sign = get off and walk."
     },
     "status": "active"
   },
@@ -1006,7 +1006,7 @@
     "skill": "Roundabouts",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You arrive at a roundabout that has no separate cycle ring - just a normal roundabout with one lane. How do you use it?",
+    "prompt": "You arrive at a roundabout with no separate cycle ring - just one lane. Shark teeth and a B6 give-way sign face you at the entry. How do you use it?",
     "options": [
       {
         "id": "a",
@@ -1023,9 +1023,9 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "Without a separate cycle ring, cyclists join the main roundabout lane and follow the same rules as cars. There is no automatic cyclist priority. When entering, you give way to traffic already on the roundabout - the shark teeth and give-way sign at the entry tell you so.",
-      "rule": "Without a cycle ring, cyclists are regular traffic on the roundabout. Shark teeth at the entry (RVV art. 80) mean you give way to traffic already on it.",
-      "tip": "No cycle ring = you're a car in the roundabout. Same rules apply."
+      "body": "Without a separate cycle ring, cyclists join the main roundabout lane and follow the same rules as cars. There is no automatic cyclist priority. The shark teeth and B6 sign at your entry mean you give way to traffic already on the roundabout - that priority comes from the markings and sign, not from the roundabout itself.",
+      "rule": "RVV 1990 Art. 80 and sign B6 - shark teeth/give-way sign at the entry mean yield to traffic on the roundabout.",
+      "tip": "No cycle ring = you're regular traffic. Teeth at entry = yield."
     },
     "status": "active"
   },
@@ -1068,7 +1068,7 @@
     "skill": "Roundabouts",
     "difficulty": "medium",
     "type": "scenario_decision",
-    "prompt": "You're on a roundabout cycle ring. A pedestrian steps from the pavement onto the ring path directly in front of you. What do you do?",
+    "prompt": "You're on a roundabout cycle ring. A pedestrian steps onto a zebra crossing over the ring directly in front of you. What do you do?",
     "options": [
       {
         "id": "a",
@@ -1080,14 +1080,14 @@
       },
       {
         "id": "c",
-        "label": "Yield - the pedestrian is on a zebra crossing or has stepped into your path"
+        "label": "Yield - pedestrians have priority on a zebra crossing"
       }
     ],
     "correct": "c",
     "feedback": {
-      "body": "Any priority you have on the ring is over cars, not pedestrians. On a zebra crossing, pedestrians have priority (RVV art. 49(2)). Off a zebra they don't, but if someone steps into your path you must still stop or steer around them - never ride into anyone.",
-      "rule": "RVV 1990 Art. 49(2) - give way to pedestrians on a zebra. Elsewhere, you must still avoid hitting anyone (WVW 1994 Art. 5).",
-      "tip": "Ring priority = over cars. Pedestrians are a different story."
+      "body": "On a zebra crossing, pedestrians have priority over you (RVV art. 49(2)) - any priority you have on the ring is over cars, not pedestrians. Off a zebra they generally don't have priority, but if someone steps into your path you must still stop or steer around them.",
+      "rule": "RVV 1990 Art. 49(2) - give way to pedestrians on a zebra. Elsewhere, you must still avoid hitting anyone.",
+      "tip": "Zebra over the ring = pedestrian first."
     },
     "status": "active"
   },
@@ -1130,7 +1130,7 @@
       },
       {
         "id": "b",
-        "label": "Only if a sub-sign or painted marking explicitly permits cyclists"
+        "label": "Only if a sub-sign explicitly permits cyclists"
       },
       {
         "id": "c",
@@ -1139,9 +1139,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "'Voetgangersgebied' is a pedestrian-only zone. Cyclists are only permitted if a sub-sign (e.g. 'uitgezonderd fietsers') or a blue cycling symbol on the road explicitly allows it. Without that, you must dismount or find another route.",
-      "rule": "Voetgangersgebied = pedestrians only. Cyclists need explicit permission to enter.",
-      "tip": "Pedestrian zone = look for the exception sign. No sign = no cycling."
+      "body": "'Voetgangersgebied' (sign G7) is a pedestrian zone. Cycling is allowed only if a sub-sign, such as 'uitgezonderd fietsers' or 'fietsen toegestaan', permits it - paint on the road does not override the sign. Without that sub-sign, dismount and walk your bike through, which is allowed, or find another route.",
+      "rule": "RVV sign G7 - pedestrian zone. Cyclists need a sub-sign permitting them; walking a bike through is allowed.",
+      "tip": "Pedestrian zone = look for the exception sub-sign. No sub-sign = walk it."
     },
     "status": "active"
   },
@@ -1267,15 +1267,15 @@
     "skill": "Mixed Scenarios",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You approach a crossing. Shark teeth are on your side. Another cyclist approaches from your right on the crossing road. Who goes first?",
+    "prompt": "You approach a crossing. Shark teeth are on your side. Another cyclist approaches from your left on the crossing road. Who goes first?",
     "options": [
       {
         "id": "a",
-        "label": "You - the other cyclist is coming from the right, not a priority road"
+        "label": "You - the other cyclist is coming from your left, so right-before-left gives you priority"
       },
       {
         "id": "b",
-        "label": "The other cyclist - shark teeth override right-before-left"
+        "label": "The other cyclist - the shark teeth on your side override right-before-left"
       },
       {
         "id": "c",
@@ -1284,9 +1284,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "The shark teeth on your side override the right-before-left rule. Even though the other cyclist is on your right - which would normally give them priority anyway - the shark teeth are the deciding factor. Markings always take precedence over default rules.",
-      "rule": "Road markings override all default priority rules.",
-      "tip": "Markings first, defaults second. Shark teeth = yield, regardless of direction."
+      "body": "Without markings, right-before-left would give you priority over a cyclist from your left. But the shark teeth on your side override that default rule: you yield to traffic on the crossing road, whichever side it comes from.",
+      "rule": "RVV 1990 Art. 80 - shark teeth mean give way, overriding right-before-left.",
+      "tip": "Markings first, defaults second. Shark teeth = yield, even to your left."
     },
     "status": "active"
   },
@@ -1403,14 +1403,14 @@
       },
       {
         "id": "d",
-        "label": "Emergency vehicles, then traffic lights, then signs and markings, then the basic rules such as right-before-left"
+        "label": "Police/traffic-controller instructions, then traffic lights, then signs and markings, then the basic rules"
       }
     ],
     "correct": "d",
     "feedback": {
-      "body": "Emergency vehicles with blue lights and a siren always go first (RVV art. 50). Next come traffic lights, which take precedence over priority signs (art. 64). Signs and markings, such as the priority road diamond and shark teeth, take precedence over the basic rules (art. 63). Last come the basic rules: right-before-left, with an exception for trams, which you give way to at junctions (art. 15). Instructions from police or traffic controllers beat everything (art. 82).",
-      "rule": "Order: emergency vehicles > traffic lights > signs and markings > basic rules (right-before-left, with trams as the exception).",
-      "tip": "Blue lights > traffic lights > signs > right-before-left. Look for trams at every step."
+      "body": "Instructions from police or traffic controllers beat everything (RVV art. 82). Next come traffic lights, which take precedence over priority signs (art. 64), then signs and markings such as the priority-road diamond and shark teeth (art. 63). Last come the basic rules - not just right-before-left and giving way to trams (arts. 15, 18), but also turning traffic yielding, special manoeuvres, zebra crossings and unpaved roads. Emergency vehicles with blue lights and siren are not a rung in this ladder: you must always make way for them (art. 50).",
+      "rule": "Order: police/traffic controllers > traffic lights > signs and markings > basic rules. Always make way for emergency vehicles (Art. 50).",
+      "tip": "Police > lights > signs > basic rules. Blue lights: always make way."
     },
     "status": "active"
   },
@@ -1507,7 +1507,7 @@
     "skill": "Mixed Scenarios",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You're on a roundabout cycle ring. A car is exiting across your path. You look but see NO shark teeth or give-way signs at this exit. What do you do?",
+    "prompt": "You're on a close-in roundabout cycle ring, hugging the roundabout. A car is exiting across your path, and there are NO shark teeth or give-way signs at this exit. What do you do?",
     "options": [
       {
         "id": "a",
@@ -1519,14 +1519,14 @@
       },
       {
         "id": "c",
-        "label": "Slow down and be ready to stop - without markings, priority isn't clear"
+        "label": "Slow down and be ready to stop - don't rely on priority here"
       }
     ],
     "correct": "c",
     "feedback": {
-      "body": "Priority on a cycle ring comes from the markings: shark teeth and a give-way sign facing the cars (RVV art. 80, sign B6). Without them there's no clear answer. A car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18) - but whether a separate cycle ring counts as the same road depends on the layout. If the law isn't clear, the driver won't be sure either. Slow down, make eye contact and only go when you're sure they've seen you.",
-      "rule": "RVV 1990 Art. 80 - shark teeth mean give way. With no markings, priority on the ring isn't clear - don't assume it either way.",
-      "tip": "No teeth? Don't bet on priority. Slow down and read the driver."
+      "body": "No shark teeth does not automatically mean the car goes first. A car leaving the roundabout is turning, and turning drivers must let traffic continuing straight on go first (RVV art. 18) - on a close-in ring that usually gives the straight-on cyclist priority even without teeth. A set-back crossing, further from the roundabout, can work differently. Either way, don't bet your safety on it: slow down, make eye contact and only go when you're sure the driver has seen you and is yielding.",
+      "rule": "RVV 1990 Art. 18 - a turning (exiting) driver must yield to traffic going straight on; layout matters, so ride cautiously.",
+      "tip": "No teeth? You may still have priority - but don't bet on the driver knowing."
     },
     "status": "active"
   },
@@ -1718,7 +1718,7 @@
       },
       {
         "id": "b",
-        "label": "You should move to the right to let the car pass"
+        "label": "You must pull over and stop to let the car pass"
       },
       {
         "id": "c",
@@ -1727,9 +1727,9 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "A fietsstraat ('auto te gast') is a street designed for bikes, with cars as guests. It has no special legal status, so there's no overtaking ban: a car may pass you when there's room and it's safe. In practice most drivers stay behind and match your speed. You don't need to pull over or speed up - ride as you would on any road.",
-      "rule": "Fietsstraat - a design, not a legal category. Cars are expected to stay behind cyclists, but overtaking is not prohibited.",
-      "tip": "Fietsstraat: cars are guests. Most will wait - some will pass, legally."
+      "body": "A fietsstraat ('auto te gast') is designed for bikes, with cars as guests, but it has no special legal status and no overtaking ban: a car may pass when there's room and it's safe. You don't have to pull over and stop, but the normal keep-right rule still applies (RVV art. 3), so ride on the right as you would on any road rather than blocking the street.",
+      "rule": "Fietsstraat - a design, not a legal category. Overtaking is not prohibited; keep right (Art. 3).",
+      "tip": "Fietsstraat: cars are guests, but keep right and expect some to pass."
     },
     "status": "active"
   },
@@ -1761,9 +1761,9 @@
     ],
     "correct": "c",
     "feedback": {
-      "body": "'Uitgezonderd' means 'except' or 'exempt'. The sub-sign exempts cyclists from the no-entry restriction above it. This is common on one-way streets in Dutch cities - cars cannot enter from one end, but cyclists can ride in both directions.",
-      "rule": "Uitgezonderd fietsers - cyclists are exempt from the restriction on the main sign.",
-      "tip": "Uitgezonderd = exempted. If it says fietsers, the rule above does not apply to you."
+      "body": "'Uitgezonderd' means 'except'. The sub-sign shows a cyclist and a moped (OB54), so both are exempt from the no-entry restriction above it - as a cyclist, you may enter. That exemption applies at this sign; it does not by itself prove the whole street is two-way for cyclists, so check the signing at the other end too.",
+      "rule": "Sub-sign OB54 - cyclists and mopeds are exempt from the restriction on the main sign.",
+      "tip": "Uitgezonderd + bike/moped symbols = the ban above doesn't apply to you here."
     },
     "status": "active"
   },
@@ -2257,7 +2257,7 @@
       "rule": "Road markings override default priority rules.",
       "tip": "Always check for markings before applying right-before-left."
     },
-    "status": "draft"
+    "status": "archived"
   },
   {
     "id": "priority_004",
@@ -2817,7 +2817,7 @@
     "skill": "Roundabouts",
     "difficulty": "hard",
     "type": "scenario_decision",
-    "prompt": "You're on a roundabout cycle ring. A car is approaching to exit across your path. You look at the road surface and see NO shark teeth or give-way signs. What's the right call?",
+    "prompt": "You're on a close-in roundabout cycle ring, hugging the roundabout. A car is exiting across your path, and there are NO shark teeth or give-way signs at this exit. What do you do?",
     "options": [
       {
         "id": "a",
@@ -2825,7 +2825,7 @@
       },
       {
         "id": "b",
-        "label": "Slow down and be ready to give way - without markings, priority isn't clear"
+        "label": "Slow down and be ready to stop - don't rely on priority here"
       },
       {
         "id": "c",
@@ -2834,9 +2834,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "Priority on a cycle ring comes from the markings: shark teeth and a give-way sign facing the cars (RVV art. 80, sign B6). Without them there's no clear answer. A car leaving the roundabout is turning, and turning drivers must let traffic on the same road go first (art. 18) - but whether a separate cycle ring counts as the same road depends on the layout. If the law isn't clear, the driver won't be sure either. Slow down, make eye contact and only go when you're sure they've seen you.",
-      "rule": "RVV 1990 Art. 80 - shark teeth mean give way. With no markings, priority on the ring isn't clear - don't assume it either way.",
-      "tip": "No teeth? Don't bet on priority. Slow down and read the driver."
+      "body": "No shark teeth does not automatically mean the car goes first. A car leaving the roundabout is turning, and turning drivers must let traffic continuing straight on go first (RVV art. 18) - on a close-in ring that usually gives the straight-on cyclist priority even without teeth. A set-back crossing, further from the roundabout, can work differently. Either way, don't bet your safety on it: slow down, make eye contact and only go when you're sure the driver has seen you and is yielding.",
+      "rule": "RVV 1990 Art. 18 - a turning (exiting) driver must yield to traffic going straight on; layout matters, so ride cautiously.",
+      "tip": "No teeth? You may still have priority - but don't bet on the driver knowing."
     },
     "status": "draft"
   },
@@ -3148,9 +3148,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "Rijwiel is an older Dutch word for bicycle - rijwielpad and fietspad both refer to a cycle path. In everyday usage they mean the same thing. In some older or rural signage you may still encounter rijwielpad, but treat it the same as a fietspad in terms of your obligations.",
-      "rule": "Rijwiel = fiets = bicycle (rijwiel is the older formal term). Same path, same rules.",
-      "tip": "Rijwiel = old word for fiets. Same path, older name."
+      "body": "Rijwiel is an older Dutch word for bicycle - rijwielpad and fietspad both just mean cycle path. Neither word tells you whether the path is mandatory or optional; that depends on the sign (G11/G12a mandatory, G13 optional).",
+      "rule": "Rijwiel = fiets = bicycle (rijwiel is the older formal term). The sign sets the rules, not the word.",
+      "tip": "Rijwiel = old word for fiets. Check the sign for the rules."
     },
     "status": "draft"
   },
@@ -3463,14 +3463,14 @@
       },
       {
         "id": "c",
-        "label": "You may not cycle here - this road is for motorized vehicles only"
+        "label": "You may not cycle here - this is an autoweg (G3), closed to cyclists"
       }
     ],
     "correct": "c",
     "feedback": {
-      "body": "This sign designates the road for motorized vehicles only. As a cyclist you are not permitted to enter - you must find an alternative route. In the Netherlands you see this on urban expressways and some dual carriageways.",
-      "rule": "Roads signed for motorized vehicles only (G1, G3) are closed to cyclists, pedestrians, and all non-motorized road users.",
-      "tip": "No bike symbol on the sign = no bike on the road."
+      "body": "This is sign G3, autoweg. Cyclists and pedestrians may not use an autoweg, and neither may mopeds (bromfietsen) - it is for motor vehicles that can and may drive faster than 50 km/h. Find another route.",
+      "rule": "RVV sign G3 (autoweg) - closed to cyclists, pedestrians and mopeds.",
+      "tip": "Blue square, white car = autoweg G3. No bikes."
     },
     "status": "active"
   },
@@ -3483,8 +3483,14 @@
     "prompt": "You want to lock your bike to a lamp post under this sign for a few hours. The no-parking sign only covers cars, not bicycles.",
     "sign": "no_parking",
     "options": [
-      { "id": "a", "label": "True" },
-      { "id": "b", "label": "False" }
+      {
+        "id": "a",
+        "label": "True"
+      },
+      {
+        "id": "b",
+        "label": "False"
+      }
     ],
     "correct": "b",
     "feedback": {
@@ -3505,10 +3511,16 @@
     "options": [
       {
         "id": "a",
-        "label": "Cyclists and mopeds may travel in both directions on this path"
+        "label": "Warning: cyclists and mopeds can approach from both directions - look both ways"
       },
-      { "id": "b", "label": "Cyclists use one lane, mopeds the other" },
-      { "id": "c", "label": "The path is closed to mopeds coming toward you" },
+      {
+        "id": "b",
+        "label": "Cyclists use one lane, mopeds the other"
+      },
+      {
+        "id": "c",
+        "label": "The path is closed to mopeds coming toward you"
+      },
       {
         "id": "d",
         "label": "Cyclists and mopeds must give way to you from both sides"
@@ -3516,9 +3528,9 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "The two arrows point opposite ways - the path carries cyclists and mopeds in both directions. It is not one-way. Look both ways before crossing or joining, because traffic legitimately comes from the side you are not expecting.",
-      "rule": "Opposing arrows on a sub-sign mark two-way cycle and moped traffic (fietsers/bromfietsers in twee richtingen).",
-      "tip": "Two arrows, two directions. Look both ways."
+      "body": "This sub-sign (OB503) is a warning, not a permission: cyclists and mopeds can approach from both directions here, including the side you may not expect. It does not itself grant anyone the right to ride both ways - that comes from the path's own signing. Look both ways before crossing or joining.",
+      "rule": "Sub-sign OB503 - warning that cyclists/mopeds can approach from both directions.",
+      "tip": "Two arrows = look both ways, traffic can come from either side."
     },
     "status": "active"
   },
@@ -3531,10 +3543,22 @@
     "prompt": "You approach a junction and see this blue board. What is it warning you about?",
     "sign": "let_op",
     "options": [
-      { "id": "a", "label": "Let other traffic go first - you must give way" },
-      { "id": "b", "label": "Stop and wait here" },
-      { "id": "c", "label": "Watch out - a hazard ahead" },
-      { "id": "d", "label": "Slow down - lower speed limit ahead" }
+      {
+        "id": "a",
+        "label": "Let other traffic go first - you must give way"
+      },
+      {
+        "id": "b",
+        "label": "Stop and wait here"
+      },
+      {
+        "id": "c",
+        "label": "Watch out - a hazard ahead"
+      },
+      {
+        "id": "d",
+        "label": "Slow down - lower speed limit ahead"
+      }
     ],
     "correct": "c",
     "feedback": {
@@ -3552,8 +3576,14 @@
     "type": "true_false",
     "prompt": "You cycle at night with a rear light that flashes. This satisfies the Dutch lighting requirement.",
     "options": [
-      { "id": "a", "label": "True" },
-      { "id": "b", "label": "False" }
+      {
+        "id": "a",
+        "label": "True"
+      },
+      {
+        "id": "b",
+        "label": "False"
+      }
     ],
     "correct": "b",
     "feedback": {
@@ -3571,8 +3601,14 @@
     "type": "true_false",
     "prompt": "Dutch law requires yellow reflectors on your bicycle's pedals at all times, day and night.",
     "options": [
-      { "id": "a", "label": "True" },
-      { "id": "b", "label": "False" }
+      {
+        "id": "a",
+        "label": "True"
+      },
+      {
+        "id": "b",
+        "label": "False"
+      }
     ],
     "correct": "a",
     "feedback": {
@@ -3590,13 +3626,22 @@
     "type": "multiple_choice",
     "prompt": "What does Dutch law require for reflectors on a bicycle's wheels?",
     "options": [
-      { "id": "a", "label": "None - wheel reflectors are optional" },
+      {
+        "id": "a",
+        "label": "None - wheel reflectors are optional"
+      },
       {
         "id": "b",
         "label": "White or yellow reflectors on the tyre or wheel rim - spoke reflectors do not count"
       },
-      { "id": "c", "label": "Red reflectors on both wheels" },
-      { "id": "d", "label": "Any colour, as long as they are visible" }
+      {
+        "id": "c",
+        "label": "Red reflectors on both wheels"
+      },
+      {
+        "id": "d",
+        "label": "Any colour, as long as they are visible"
+      }
     ],
     "correct": "b",
     "feedback": {
@@ -3618,15 +3663,24 @@
         "id": "a",
         "label": "Anywhere on your body, as long as it faces forward"
       },
-      { "id": "b", "label": "Head or helmet only" },
-      { "id": "c", "label": "Upper torso only - not head, wrists, or ankles" },
-      { "id": "d", "label": "Never - lights must be fixed to the bike" }
+      {
+        "id": "b",
+        "label": "Head or helmet only"
+      },
+      {
+        "id": "c",
+        "label": "On your chest - not head, shoulder, wrists, or ankles"
+      },
+      {
+        "id": "d",
+        "label": "Never - lights must be fixed to the bike"
+      }
     ],
     "correct": "c",
     "feedback": {
-      "body": "RVV 1990 Art. 35 permits lights to be mounted on the rider rather than the bike, but restricts them to the upper body. Head lamps, wrist lights, and ankle lights do not comply. The upper torso position keeps the light at a height and angle that is useful to other road users.",
-      "rule": "RVV 1990 Art. 35 - rider-worn lights permitted on upper torso only. Head, wrists, and ankles excluded.",
-      "tip": "Body light = torso only. Not head, not ankles."
+      "body": "RVV 1990 Art. 35(2) allows a front light worn on your chest instead of fixed to the bike. A rear light worn on the body goes on your back (Art. 35(4)). Head, shoulder, wrist and ankle lights do not comply.",
+      "rule": "RVV 1990 Art. 35(2) and (4) - body-worn front light on the chest, rear light on the back.",
+      "tip": "Front light on chest, rear light on back. Not head or shoulder."
     },
     "status": "active"
   },
@@ -3642,9 +3696,18 @@
         "id": "a",
         "label": "No fine - the path is recommended but not enforced"
       },
-      { "id": "b", "label": "€45" },
-      { "id": "c", "label": "€75" },
-      { "id": "d", "label": "€120" }
+      {
+        "id": "b",
+        "label": "€45"
+      },
+      {
+        "id": "c",
+        "label": "€75"
+      },
+      {
+        "id": "d",
+        "label": "€120"
+      }
     ],
     "correct": "c",
     "feedback": {
