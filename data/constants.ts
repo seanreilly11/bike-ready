@@ -17,12 +17,12 @@ export const TRUST_LINE = "Based on Dutch traffic law (RVV 1990)";
 // Shown in every unlock surface so the price never disappears mid-flow.
 export const PRICE_TERMS = `${APP_PRICE} one-off, no subscription, via Paddle`;
 
-// 2026 cyclist fines (OM tariff list), excluding the €9 admin charge:
-// holding a phone €170, red light €120, no lights €75, ignoring a mandatory
-// cycle path €75. Tariffs are re-indexed every 1 January - update FINES_YEAR
+// 2027 cyclist fines (OM tariff list), excluding the €9 admin charge:
+// holding a phone €180, red light €130, no lights €80, ignoring a mandatory
+// cycle path €80. Tariffs are re-indexed every 1 January - update FINES_YEAR
 // and every amount in data/*.json together, misleading-advertising risk in NL/EU.
-export const FINES_YEAR = "2026";
-export const RED_LIGHT_FINE = "€120";
+export const FINES_YEAR = "2027";
+export const RED_LIGHT_FINE = "€130";
 
 // Price anchor: a real fine dwarfs the course price, so it sits next to
 // APP_PRICE (never a cost in isolation). Always carries the year.
