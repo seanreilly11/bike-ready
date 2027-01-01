@@ -19,7 +19,7 @@
     "correct": "a",
     "feedback": {
       "body": "A bell is legally required on all bicycles in the Netherlands. It must be in working order and audible. A horn or other sound device doesn't count.",
-      "rule": "Regeling voertuigen Art. 5.9.71 - a working bell is compulsory. Fine: €50 (2026 amount).",
+      "rule": "Regeling voertuigen Art. 5.9.71 - a working bell is compulsory. Fine: €50 (2027 amount).",
       "tip": "No bell = fine. Make sure yours actually rings."
     },
     "status": "active"
@@ -38,11 +38,11 @@
       },
       {
         "id": "b",
-        "label": "€75, whether one or both lights are missing"
+        "label": "€80, whether one or both lights are missing"
       },
       {
         "id": "c",
-        "label": "€75 per missing light, so €150 for both"
+        "label": "€80 per missing light, so €160 for both"
       },
       {
         "id": "d",
@@ -51,9 +51,9 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "It's one €75 fine (2026 amount) for riding without proper lights, whether the front, the rear or both are missing, plus €9 administration costs. Reflectors don't count as lights.",
-      "rule": "RVV 1990 Art. 35 - active lights required after dark. One €75 fine for front and/or rear (2026 amount).",
-      "tip": "No lights = €75, one or both missing. Reflectors don't count."
+      "body": "It's one €80 fine (2027 amount) for riding without proper lights, whether the front, the rear or both are missing, plus €9 administration costs. Reflectors don't count as lights.",
+      "rule": "RVV 1990 Art. 35 - active lights required after dark. One €80 fine for front and/or rear (2027 amount).",
+      "tip": "No lights = €80, one or both missing. Reflectors don't count."
     },
     "status": "draft"
   },
@@ -76,7 +76,7 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "There is no Dutch law banning headphones or earbuds while cycling - wearing both is legal. What is banned is holding a phone while you ride (€170 fine in 2026). You are still responsible for riding safely, so keep the volume low or use one earbud so you can hear traffic.",
+      "body": "There is no Dutch law banning headphones or earbuds while cycling - wearing both is legal. What is banned is holding a phone while you ride (€180 fine in 2027). You are still responsible for riding safely, so keep the volume low or use one earbud so you can hear traffic.",
       "rule": "No RVV 1990 article prohibits headphones. The phone ban (Art. 61a) covers holding a device, not listening through earbuds.",
       "tip": "Legal, but keep the volume low or use one earbud so you can hear bells and sirens."
     },
@@ -187,7 +187,7 @@
       },
       {
         "id": "c",
-        "label": "Illegal - same €120 fine as at any other time"
+        "label": "Illegal - same €130 fine as at any other time"
       },
       {
         "id": "d",
@@ -196,9 +196,9 @@
     ],
     "correct": "c",
     "feedback": {
-      "body": "Running a red cyclist light is illegal at all times, regardless of traffic conditions. The €120 fine applies 24 hours a day. There are no exemptions based on time or traffic.",
-      "rule": "RVV 1990 Art. 68 - red lights are mandatory at all times. €120 fine.",
-      "tip": "Red means stop. Always. €120 regardless of time."
+      "body": "Running a red cyclist light is illegal at all times, regardless of traffic conditions. The €130 fine applies 24 hours a day. There are no exemptions based on time or traffic.",
+      "rule": "RVV 1990 Art. 68 - red lights are mandatory at all times. €130 fine.",
+      "tip": "Red means stop. Always. €130 regardless of time."
     },
     "status": "active"
   },
@@ -1110,7 +1110,7 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "Bus lanes marked 'LIJNBUS' may only be used by scheduled buses and trams, and lanes marked 'BUS' by buses and trams. As a cyclist you may not ride in either. Riding in a bus lane is a €75 fine (2026 amount).",
+      "body": "Bus lanes marked 'LIJNBUS' may only be used by scheduled buses and trams, and lanes marked 'BUS' by buses and trams. As a cyclist you may not ride in either. Riding in a bus lane is a €80 fine (2027 amount).",
       "rule": "RVV 1990 Art. 81 - bus lanes are for buses and trams only.",
       "tip": "Bus lane = buses and trams only. Stay on your cycle path or the road."
     },
@@ -2950,7 +2950,7 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "Using a handheld phone while cycling is illegal at any speed. The fine is €170. Speed makes no difference - if you need to use your phone, stop your bike first.",
+      "body": "Using a handheld phone while cycling is illegal at any speed. The fine is €180. Speed makes no difference - if you need to use your phone, stop your bike first.",
       "rule": "RVV 1990 Art. 61a - handheld phone use is prohibited while cycling, regardless of speed.",
       "tip": "Speed doesn't matter. Stop your bike if you need to use your phone."
     },
@@ -3007,7 +3007,7 @@
       },
       {
         "id": "c",
-        "label": "€120"
+        "label": "€130"
       },
       {
         "id": "d",
@@ -3016,8 +3016,8 @@
     ],
     "correct": "c",
     "feedback": {
-      "body": "Running a red cyclist light carries a €120 fine. The fine applies regardless of the time of day or whether any traffic is present.",
-      "rule": "RVV 1990 - €120 fine for running a red light. Applies at all times.",
+      "body": "Running a red cyclist light carries a €130 fine. The fine applies regardless of the time of day or whether any traffic is present.",
+      "rule": "RVV 1990 - €130 fine for running a red light. Applies at all times.",
       "tip": "The fine is real. Follow the small bike light."
     },
     "status": "draft"
@@ -3231,7 +3231,7 @@
     ],
     "correct": "b",
     "feedback": {
-      "body": "Only a cycle path with the round blue bicycle sign (G11), or the shared cycle/moped path sign (G12a), is mandatory: there you must use the path, and riding on the road instead is a €75 fine (2026 amount). A path with the rectangular 'fietspad' sign (G13) is optional, so you may use the road instead.",
+      "body": "Only a cycle path with the round blue bicycle sign (G11), or the shared cycle/moped path sign (G12a), is mandatory: there you must use the path, and riding on the road instead is a €80 fine (2027 amount). A path with the rectangular 'fietspad' sign (G13) is optional, so you may use the road instead.",
       "rule": "RVV 1990 Art. 5 - a round blue G11 or G12a sign means the path is mandatory. The rectangular G13 'fietspad' sign means it's optional.",
       "tip": "Round blue sign = must use. 'Fietspad' text board = your choice."
     },
@@ -3314,7 +3314,7 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "Cyclists must stop at red lights, including the smaller cyclist-specific traffic lights shown with a bicycle symbol. Running a red light is illegal and carries a fine of €120.",
+      "body": "Cyclists must stop at red lights, including the smaller cyclist-specific traffic lights shown with a bicycle symbol. Running a red light is illegal and carries a fine of €130.",
       "rule": "All traffic signals apply to cyclists. Running a red light is a violation.",
       "tip": "The small cyclist light at the post near the stop line is the one that applies to you."
     },
@@ -3339,8 +3339,8 @@
     ],
     "correct": "a",
     "feedback": {
-      "body": "Since 2019, holding a phone while cycling has been illegal in the Netherlands. The fine is €170 (2026 amount). A phone fixed in a handlebar mount is allowed - if you need to hold it, stop first.",
-      "rule": "RVV 1990 Art. 61a - holding a phone while cycling is prohibited. Fine: €170.",
+      "body": "Since 2019, holding a phone while cycling has been illegal in the Netherlands. The fine is €180 (2027 amount). A phone fixed in a handlebar mount is allowed - if you need to hold it, stop first.",
+      "rule": "RVV 1990 Art. 61a - holding a phone while cycling is prohibited. Fine: €180.",
       "tip": "Mount your phone on your handlebars before you set off - do not hold it while riding."
     },
     "status": "active"
@@ -3372,8 +3372,8 @@
     ],
     "correct": "c",
     "feedback": {
-      "body": "Dutch law requires a white or yellow front light and a red rear light when cycling in the dark. Reflectors alone are not enough at night - active lights are required. Riding without proper lights is a €75 fine (2026 amount), whether one light or both are missing.",
-      "rule": "RVV 1990 Art. 35 - active front and rear lights required after dark. Fine: €75 (2026 amount), one fine whether one or both lights are missing.",
+      "body": "Dutch law requires a white or yellow front light and a red rear light when cycling in the dark. Reflectors alone are not enough at night - active lights are required. Riding without proper lights is a €80 fine (2027 amount), whether one light or both are missing.",
+      "rule": "RVV 1990 Art. 35 - active front and rear lights required after dark. Fine: €80 (2027 amount), one fine whether one or both lights are missing.",
       "tip": "No front light = illegal, even with a working rear. Both are required."
     },
     "status": "active"
@@ -3643,14 +3643,14 @@
         "label": "No fine - the path is recommended but not enforced"
       },
       { "id": "b", "label": "€45" },
-      { "id": "c", "label": "€75" },
-      { "id": "d", "label": "€120" }
+      { "id": "c", "label": "€80" },
+      { "id": "d", "label": "€130" }
     ],
     "correct": "c",
     "feedback": {
-      "body": "Ignoring a mandatory cycle path carries a €75 fine. The G11 sign (round blue with white bicycle) makes the adjacent path compulsory - you are not permitted to choose the road instead. The fine is the same as for a missing light.",
-      "rule": "RVV 1990 - G11 mandatory cycle path. Fine for non-compliance: €75.",
-      "tip": "G11 = compulsory. Road instead = €75 fine."
+      "body": "Ignoring a mandatory cycle path carries a €80 fine. The G11 sign (round blue with white bicycle) makes the adjacent path compulsory - you are not permitted to choose the road instead. The fine is the same as for a missing light.",
+      "rule": "RVV 1990 - G11 mandatory cycle path. Fine for non-compliance: €80.",
+      "tip": "G11 = compulsory. Road instead = €80 fine."
     },
     "status": "draft"
   }
